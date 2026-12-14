@@ -213,47 +213,32 @@ function App() {
 
   useEffect(() => {
     if (
-      !scenesReady ||
       reduceMotion ||
       !isPlaying ||
-      timelineHovered ||
       detailsOpen ||
       contactOpen
     )
       return;
-    const delay =
-      autoplayRemainingRef.current > 0
-        ? autoplayRemainingRef.current
-        : activeSceneDurationSeconds * 1000;
-    autoplayStartedAtRef.current = performance.now();
+
     const timer = window.setTimeout(() => {
       const nextSceneIndex = (activeSceneIndex + 1) % checkpoints.length;
-      autoplayRemainingRef.current = activeSceneDurationSeconds * 1000;
-      autoplayStartedAtRef.current = 0;
       document
         .querySelector(".journey-page")
         ?.dispatchEvent(
           new CustomEvent("journey:navigate", { detail: nextSceneIndex }),
         );
-    }, delay);
+    }, AUTOPLAY_SECONDS * 1000);
+
     return () => {
       window.clearTimeout(timer);
-      if (autoplayStartedAtRef.current) {
-        const elapsed = performance.now() - autoplayStartedAtRef.current;
-        autoplayRemainingRef.current = Math.max(0, delay - elapsed);
-        autoplayStartedAtRef.current = 0;
-      }
     };
   }, [
     activeSceneIndex,
-    activeSceneDurationSeconds,
     contactOpen,
     detailsOpen,
     isPlaying,
     playbackEpoch,
     reduceMotion,
-    scenesReady,
-    timelineHovered,
   ]);
 
   useEffect(() => {
@@ -2226,18 +2211,7 @@ function App() {
       );
       if (nextIndex === activeIndex) return;
 
-      if (pendingImageNavigation) return;
       const next = scenes[nextIndex];
-      const imageReadiness = sceneImageReadinessRef.current.get(next);
-      if (imageReadiness && !imageReadiness.ready) {
-        pendingImageNavigation = true;
-        imageReadiness.promise.then((ready) => {
-          pendingImageNavigation = false;
-          if (ready) navigate(nextIndex - activeIndex, true, false);
-        });
-        return;
-      }
-
       inputLocked = true;
       window.clearTimeout(lockTimer);
       lockTimer = window.setTimeout(() => {
