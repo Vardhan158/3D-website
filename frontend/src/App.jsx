@@ -213,13 +213,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (
-      reduceMotion ||
-      !isPlaying ||
-      detailsOpen ||
-      contactOpen
-    )
-      return;
+    if (detailsOpen || contactOpen) return;
 
     const timer = window.setTimeout(() => {
       const nextSceneIndex = (activeSceneIndex + 1) % checkpoints.length;
@@ -232,14 +226,7 @@ function App() {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [
-    activeSceneIndex,
-    contactOpen,
-    detailsOpen,
-    isPlaying,
-    playbackEpoch,
-    reduceMotion,
-  ]);
+  }, [activeSceneIndex, contactOpen, detailsOpen]);
 
   useEffect(() => {
     if (reduceMotionRef.current) return;
@@ -3085,10 +3072,8 @@ function App() {
       </div>
 
       <nav
-        className={`journey-timeline${isPlaying && !timelineHovered && !detailsOpen && !contactOpen ? " is-playing" : " is-paused"}`}
+        className={`journey-timeline${!detailsOpen && !contactOpen ? " is-playing" : " is-paused"}`}
         aria-label="Journey checkpoints"
-        onMouseEnter={() => setTimelineHovered(true)}
-        onMouseLeave={() => setTimelineHovered(false)}
       >
         <div
           className={`journey-mobile-walker${walkerMoving ? " is-moving" : ""}`}
@@ -3127,7 +3112,7 @@ function App() {
               >
                 <span className="journey-timeline__icon">
                   <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-                  {isActive && isPlaying && (
+                  {isActive && !detailsOpen && !contactOpen && (
                     <svg
                       className="journey-timeline__ring"
                       viewBox="0 0 40 40"
