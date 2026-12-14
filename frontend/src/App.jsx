@@ -2211,7 +2211,7 @@ function App() {
       if (!reduceMotionRef.current) {
         setWalkerMoving(true);
         window.clearTimeout(walkerTimer);
-        walkerTimer = window.setTimeout(() => setWalkerMoving(false), 600);
+        walkerTimer = window.setTimeout(() => setWalkerMoving(false), 850);
       }
       main.dataset.activeScene = String(activeIndex);
 
@@ -2224,7 +2224,7 @@ function App() {
       prepareScene(next);
 
       window.clearTimeout(finishTimer);
-      const transitionMs = reduceMotionRef.current ? 0 : 600;
+      const transitionMs = reduceMotionRef.current ? 0 : 850;
       finishTimer = window.setTimeout(() => {
         previous.classList.remove("is-visible", "is-leaving", "is-renderable");
       }, transitionMs);
