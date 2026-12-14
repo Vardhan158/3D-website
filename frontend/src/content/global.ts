@@ -1,0 +1,22 @@
+export const globalPresence = {
+  origin: "Bengaluru, India",
+  regions: [
+    "Canada",
+    "USA",
+    "Venezuela",
+    "United Kingdom",
+    "European Union",
+    "Greece",
+    "Egypt",
+    "Nigeria",
+    "Kenya",
+    "South Africa",
+    "Qatar",
+    "UAE",
+    "Saudi Arabia",
+    "Japan",
+    "Philippines",
+    "Singapore",
+    "Australia",
+  ],
+} as const;
