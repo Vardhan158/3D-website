@@ -105,6 +105,7 @@ function App() {
   const contactCloseRef = useRef(null);
   const restoreContactFocusRef = useRef(false);
   const playbackPauseRef = useRef(() => {});
+  const navigateRef = useRef(null);
   const autoplayRemainingRef = useRef(AUTOPLAY_SECONDS * 1000);
   const autoplayStartedAtRef = useRef(0);
   const previousRibbonIndexRef = useRef(0);
@@ -222,11 +223,10 @@ function App() {
 
     const timer = window.setTimeout(() => {
       const nextSceneIndex = (activeSceneIndex + 1) % checkpoints.length;
-      document
-        .querySelector(".journey-page")
-        ?.dispatchEvent(
-          new CustomEvent("journey:navigate", { detail: nextSceneIndex }),
-        );
+      if (navigateRef.current) {
+        const diff = nextSceneIndex - activeSceneIndex;
+        navigateRef.current(diff, true, false);
+      }
     }, AUTOPLAY_SECONDS * 1000);
 
     return () => {
@@ -2243,6 +2243,8 @@ function App() {
       }, transitionMs);
     };
 
+    navigateRef.current = navigate;
+
     const onKeyDown = (event) => {
       if (detailsOpenRef.current) return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -2311,6 +2313,7 @@ function App() {
     prepareScene(scenes[0]);
 
     return () => {
+      navigateRef.current = null;
       main.removeEventListener("touchstart", onTouchStart);
       main.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
@@ -3117,11 +3120,9 @@ function App() {
                 aria-current={isActive ? "step" : undefined}
                 onClick={() => {
                   playbackPauseRef.current();
-                  document
-                    .querySelector(".journey-page")
-                    ?.dispatchEvent(
-                      new CustomEvent("journey:navigate", { detail: index }),
-                    );
+                  if (navigateRef.current) {
+                    navigateRef.current(index - activeSceneIndex, true, true);
+                  }
                 }}
               >
                 <span className="journey-timeline__icon">
@@ -3272,11 +3273,9 @@ function App() {
                 type="button"
                 onClick={() => {
                   playbackPauseRef.current();
-                  document
-                    .querySelector(".journey-page")
-                    ?.dispatchEvent(
-                      new CustomEvent("journey:navigate", { detail: 2 }),
-                    );
+                  if (navigateRef.current) {
+                    navigateRef.current(2 - activeSceneIndex, true, true);
+                  }
                 }}
               >
                 Explore Career Opportunities <span aria-hidden="true">→</span>
@@ -3298,11 +3297,9 @@ function App() {
                   autoplayRemainingRef.current = AUTOPLAY_SECONDS * 1000;
                   setPlaybackEpoch((epoch) => epoch + 1);
                   setIsPlaying(!reduceMotion);
-                  document
-                    .querySelector(".journey-page")
-                    ?.dispatchEvent(
-                      new CustomEvent("journey:navigate", { detail: 0 }),
-                    );
+                  if (navigateRef.current) {
+                    navigateRef.current(0 - activeSceneIndex, true, false);
+                  }
                 }}
               >
                 Restart journey <span aria-hidden="true">↻</span>
@@ -3316,11 +3313,9 @@ function App() {
               autoplayRemainingRef.current = AUTOPLAY_SECONDS * 1000;
               setPlaybackEpoch((epoch) => epoch + 1);
               setIsPlaying(!reduceMotion);
-              document
-                .querySelector(".journey-page")
-                ?.dispatchEvent(
-                  new CustomEvent("journey:navigate", { detail: 0 }),
-                );
+              if (navigateRef.current) {
+                navigateRef.current(0 - activeSceneIndex, true, false);
+              }
             }}
           >
             Start Your Journey <span aria-hidden="true">→</span>
