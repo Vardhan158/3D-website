@@ -88,7 +88,9 @@ function App() {
   const [ribbonTransition, setRibbonTransition] = useState(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const [playbackEpoch, setPlaybackEpoch] = useState(0);
   const [timelineHovered, setTimelineHovered] = useState(false);
   const [scenesReady, setScenesReady] = useState(false);
@@ -159,7 +161,7 @@ function App() {
   useEffect(() => {
     autoplayRemainingRef.current = activeSceneDurationSeconds * 1000;
     autoplayStartedAtRef.current = 0;
-  }, [activeSceneDurationSeconds]);
+  }, [activeSceneIndex, activeSceneDurationSeconds]);
 
   useEffect(() => {
     let cancelled = false;
@@ -168,32 +170,44 @@ function App() {
     );
     const imagePromises = scenes.map((scene) => {
       const image = scene.querySelector("img");
-      const readiness = { ready: false, promise: null };
+      const readiness = { ready: true, promise: null };
       sceneImageReadinessRef.current.set(scene, readiness);
-      readiness.promise = image
-        ? (typeof image.decode === "function"
-            ? image.decode()
-            : new Promise((resolve, reject) => {
-                if (image.complete) {
-                  if (image.naturalWidth > 0) resolve();
-                  else reject(new Error("Scene image failed to load"));
-                  return;
-                }
-                image.addEventListener("load", resolve, { once: true });
-                image.addEventListener("error", reject, { once: true });
-              })
-          ).then(() => {
-            readiness.ready = image.naturalWidth > 0;
-            return readiness.ready;
-          }).catch(() => false)
-        : Promise.resolve(false);
+      if (!image) {
+        readiness.promise = Promise.resolve(true);
+        return readiness.promise;
+      }
+      readiness.ready = image.complete;
+      readiness.promise = (
+        typeof image.decode === "function"
+          ? image.decode()
+          : new Promise((resolve) => {
+              if (image.complete) {
+                resolve();
+                return;
+              }
+              image.addEventListener("load", resolve, { once: true });
+              image.addEventListener("error", resolve, { once: true });
+            })
+      )
+        .then(() => {
+          readiness.ready = true;
+          return true;
+        })
+        .catch(() => {
+          readiness.ready = true;
+          return true;
+        });
       return readiness.promise;
     });
-    Promise.all(imagePromises).then((results) => {
-      if (!cancelled) setScenesReady(results.length === scenes.length && results.every(Boolean));
+    Promise.all(imagePromises).then(() => {
+      if (!cancelled) setScenesReady(true);
     });
+    const fallbackTimer = window.setTimeout(() => {
+      if (!cancelled) setScenesReady(true);
+    }, 1000);
     return () => {
       cancelled = true;
+      window.clearTimeout(fallbackTimer);
     };
   }, []);
 
@@ -207,25 +221,26 @@ function App() {
       contactOpen
     )
       return;
+    const delay =
+      autoplayRemainingRef.current > 0
+        ? autoplayRemainingRef.current
+        : activeSceneDurationSeconds * 1000;
     autoplayStartedAtRef.current = performance.now();
     const timer = window.setTimeout(() => {
       const nextSceneIndex = (activeSceneIndex + 1) % checkpoints.length;
-      autoplayRemainingRef.current = AUTOPLAY_SECONDS * 1000;
+      autoplayRemainingRef.current = activeSceneDurationSeconds * 1000;
       autoplayStartedAtRef.current = 0;
       document
         .querySelector(".journey-page")
         ?.dispatchEvent(
           new CustomEvent("journey:navigate", { detail: nextSceneIndex }),
         );
-    }, autoplayRemainingRef.current);
+    }, delay);
     return () => {
       window.clearTimeout(timer);
       if (autoplayStartedAtRef.current) {
-        autoplayRemainingRef.current = Math.max(
-          0,
-          autoplayRemainingRef.current -
-            (performance.now() - autoplayStartedAtRef.current),
-        );
+        const elapsed = performance.now() - autoplayStartedAtRef.current;
+        autoplayRemainingRef.current = Math.max(0, delay - elapsed);
         autoplayStartedAtRef.current = 0;
       }
     };
@@ -242,11 +257,8 @@ function App() {
   ]);
 
   useEffect(() => {
-    if (!scenesReady || reduceMotionRef.current) return;
-    const timer = window.setTimeout(() => {
-      if (!reduceMotionRef.current) setIsPlaying(true);
-    }, 1000);
-    return () => window.clearTimeout(timer);
+    if (reduceMotionRef.current) return;
+    setIsPlaying(true);
   }, [scenesReady]);
 
   useEffect(() => {
