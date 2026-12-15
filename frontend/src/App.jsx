@@ -266,7 +266,13 @@ function App() {
 
     let inputLocked = false;
     let lockTimer;
-    let finishTimer;
+    let transition;
+    const doors = main.querySelector(".entrance-doors");
+    const cancelTransition = () => {
+      transition?.cancel();
+      doors.classList.remove("is-opening");
+      main.querySelector(".is-approaching")?.classList.remove("is-approaching");
+    };
     let walkerTimer;
 
     scenes.forEach((scene, index) => {
@@ -301,9 +307,10 @@ function App() {
       }, inputLockMs);
 
       const previous = scenes[activeIndex];
-      const isForward = direction > 0;
-      const transConfig = checkpointTransitions[activeIndex + 1] || checkpointTransitions[1];
-      const animClass = isForward ? transConfig.forwardClass : transConfig.reverseClass;
+      const looping = activeIndex === scenes.length - 1 && nextIndex === 0;
+      const forward = direction > 0 || looping;
+      const shot = checkpointTransitions[(forward ? activeIndex : nextIndex) + 1];
+      const motion = forward ? shot.forwardClass : shot.reverseClass;
 
       activeIndex = nextIndex;
       setActiveSceneIndex(nextIndex);
@@ -318,25 +325,52 @@ function App() {
         window.history.replaceState(null, "", `#${scenes[nextIndex].id}`);
       }
 
-      scenes.forEach((s, idx) => {
-        if (idx !== activeIndex && idx !== scenes.indexOf(previous)) {
-          s.className = "journey-scene";
-        }
-      });
+      cancelTransition();
+      for (const scene of scenes) {
+        if (scene !== previous) scene.classList.remove("is-visible", "is-current");
+      }
 
-      next.classList.add("is-visible", "is-current", animClass);
-      next.classList.remove("is-leaving");
-      next.setAttribute("aria-hidden", "false");
       previous.classList.remove("is-current");
-      previous.classList.add("is-leaving", animClass);
       previous.setAttribute("aria-hidden", "true");
+      next.classList.add("is-visible", "is-current");
+      next.setAttribute("aria-hidden", "false");
 
-      window.clearTimeout(finishTimer);
-      const transitionMs = reduceMotionRef.current ? 0 : 850;
-      finishTimer = window.setTimeout(() => {
-        previous.classList.remove("is-visible", "is-leaving", animClass);
-        next.classList.remove(animClass);
-      }, transitionMs);
+      // Keep the old image opaque beneath the incoming frame to avoid a white flash.
+      if (reduceMotionRef.current) {
+        previous.classList.remove("is-visible");
+        return;
+      }
+
+      next.dataset.motion = motion;
+      if (previous.id === "arrival" && next.id === "about-kgs") {
+        previous.classList.add("is-approaching");
+        doors.classList.add("is-opening");
+        // Reveal the interior through the gap, then pass the door frame.
+        transition = next.animate(
+          [
+            { clipPath: "inset(36% 25% 30% 75%)", offset: 0 },
+            { clipPath: "inset(36% 25% 30% 75%)", offset: 0.12 },
+            { clipPath: "inset(30% 13% 24% 63%)", offset: 0.45 },
+            { clipPath: "inset(0% 0% 0% 0%)", offset: 0.94 },
+            { clipPath: "inset(0%)" },
+          ],
+          { duration: 1350, easing: "cubic-bezier(.42,0,.22,1)" },
+        );
+      } else {
+        transition = next.animate(
+          [
+            { opacity: 0, transform: "var(--shot-start)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 720, easing: "cubic-bezier(0.22, 0.68, 0.28, 1)" },
+        );
+      }
+      transition.onfinish = () => {
+        if (next !== scenes[activeIndex]) return;
+        previous.classList.remove("is-visible", "is-approaching");
+        doors.classList.remove("is-opening");
+        transition = undefined;
+      };
     };
 
     navigateRef.current = navigate;
@@ -414,7 +448,8 @@ function App() {
       main.removeEventListener("click", onInternalLink);
       main.removeEventListener("journey:navigate", onProgrammaticNavigate);
       window.clearTimeout(lockTimer);
-      window.clearTimeout(finishTimer);
+      cancelTransition();
+      window.clearTimeout(walkerTimer);
     };
   }, []);
 
@@ -795,6 +830,10 @@ function App() {
         </div>
       </section>
 
+      <div className="entrance-doors" aria-hidden="true">
+        <div className="entrance-glass" />
+        <div className="entrance-glass" />
+      </div>
       <div className="journey-mobile-scene-space" aria-hidden="true" />
       <div
         className={`journey-fixed-copy${nextCheckpoint ? "" : " is-final"}`}
