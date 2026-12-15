@@ -1603,28 +1603,34 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
 }
 
 .fame-sign {
-  top: 2%;
-  left: 46%;
+  top: 4%;
+  left: 52%;
+  transform: translateX(-50%);
   display: flex;
-  width: 49%;
-  height: 17%;
+  width: auto;
   align-items: center;
   justify-content: center;
-  color: #08245c;
+  padding: 8px 24px;
+  border: 1px solid rgba(214, 181, 116, 0.45);
+  border-radius: 999px;
+  background: rgba(8, 36, 92, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px rgba(8, 36, 92, 0.22);
+  color: #ffffff;
   font-family: Poppins, Arial, sans-serif;
-  font-size: clamp(17px, 2.2vw, 31px);
+  font-size: clamp(13px, 1.3vw, 19px);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  z-index: 10;
 }
 
 .fame-sign span {
   margin-left: 8px;
-  color: #0056b3;
-  font-size: 0.77em;
-  font-weight: 400;
-  letter-spacing: 0.03em;
+  color: #f6d492;
+  font-size: 0.88em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: none;
 }
 
@@ -2948,24 +2954,42 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   text-align: center;
 }
 @media (max-width: 768px) {
+  .fame-sign {
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: 90vw;
+    padding: 6px 16px;
+    font-size: 12px;
+  }
   .fame-scene .deployment-gallery,
   .fame-scene .deployment-gallery:has(.deployment-dedication) {
-    top: 22%;
-    bottom: 4%;
-    right: auto;
-    left: 3%;
-    width: 54%;
-    max-height: none;
+    top: auto;
+    bottom: 95px;
+    right: 16px;
+    left: 16px;
+    width: calc(100% - 32px);
+    max-height: 44vh;
+    background: rgba(8, 36, 92, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(214, 181, 116, 0.35);
+    border-radius: 14px;
   }
   .deployment-dedication {
-    padding: 8px;
+    padding: 16px;
+    text-align: center;
   }
   .deployment-dedication svg {
-    display: none;
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
   }
   .deployment-gallery h2 {
-    font-size: clamp(16px, 4.5vw, 18px);
-    margin: 4px 0;
+    font-size: clamp(15px, 4vw, 18px);
+    margin: 6px 0 4px;
+    color: #ffffff;
   }
   .deployment-gallery p {
     font-size: 14px;
@@ -3022,25 +3046,34 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   }
   .fame-scene .deployment-gallery,
   .fame-scene .deployment-gallery:has(.deployment-dedication) {
-    top: 24%;
+    top: 18%;
     bottom: auto;
-    max-height: 62%;
-    left: 38%;
-    right: auto;
-    width: 23%;
+    max-height: 66%;
+    left: auto;
+    right: 5%;
+    width: min(32vw, 440px);
+    background: rgba(8, 36, 92, 0.90);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(214, 181, 116, 0.4);
+    border-radius: 16px;
+    box-shadow: 0 16px 44px rgba(8, 36, 92, 0.28);
   }
   .fame-scene .deployment-gallery:has(.deployment-dedication) {
-    top: 32%;
+    top: 24%;
   }
   .fame-scene .deployment-portrait {
     grid-template-columns: 1fr;
     gap: 10px;
   }
   .fame-scene .deployment-dedication {
-    padding: 1.5cqw;
+    padding: 24px;
+    text-align: center;
   }
-  .fame-scene .deployment-gallery h2 {
-    font-size: clamp(17px, 1.7cqw, 28px);
+  .fame-scene .deployment-dedication h2 {
+    font-size: clamp(18px, 1.6vw, 24px);
+    font-weight: 700;
+    color: #ffffff;
+    margin: 10px 0 6px;
   }
 }
 .scene-notes {
