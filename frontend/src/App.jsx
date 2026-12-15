@@ -1,3 +1,4 @@
+import { playWalkthrough } from "./walkthrough";
 import { useEffect, useRef, useState } from "react";
 import {
   Award,
@@ -145,7 +146,12 @@ function App() {
     autoplayStartedAtRef.current = 0;
   }, [activeSceneIndex, activeSceneDurationSeconds]);
 
+  const walkthrough = useRef(null);
   const autoplayActive = isPlaying && !detailsOpen && !contactOpen && !planOpen;
+
+  useEffect(() => {
+    walkthrough.current?.setPlaying(autoplayActive);
+  }, [autoplayActive]);
 
   useEffect(() => {
     if (!autoplayActive) return;
@@ -270,8 +276,7 @@ function App() {
     const doors = main.querySelector(".entrance-doors");
     const cancelTransition = () => {
       transition?.cancel();
-      doors.classList.remove("is-opening");
-      main.querySelector(".is-approaching")?.classList.remove("is-approaching");
+      walkthrough.current = null;
     };
     let walkerTimer;
 
@@ -325,7 +330,13 @@ function App() {
         window.history.replaceState(null, "", `#${scenes[nextIndex].id}`);
       }
 
-      cancelTransition();
+      const reverse = previous.id === "about-kgs" && next.id === "arrival";
+      const walking = reverse || (previous.id === "arrival" && next.id === "about-kgs");
+      const interrupted = walking && walkthrough.current;
+      const restScale = walking && !interrupted
+        ? new DOMMatrix(getComputedStyle(previous.firstElementChild).transform).a
+        : 1;
+      if (!interrupted) cancelTransition();
       for (const scene of scenes) {
         if (scene !== previous) scene.classList.remove("is-visible", "is-current");
       }
@@ -342,20 +353,10 @@ function App() {
       }
 
       next.dataset.motion = motion;
-      if (previous.id === "arrival" && next.id === "about-kgs") {
-        previous.classList.add("is-approaching");
-        doors.classList.add("is-opening");
-        // Reveal the interior through the gap, then pass the door frame.
-        transition = next.animate(
-          [
-            { clipPath: "inset(36% 25% 30% 75%)", offset: 0 },
-            { clipPath: "inset(36% 25% 30% 75%)", offset: 0.12 },
-            { clipPath: "inset(30% 13% 24% 63%)", offset: 0.45 },
-            { clipPath: "inset(0% 0% 0% 0%)", offset: 0.94 },
-            { clipPath: "inset(0%)" },
-          ],
-          { duration: 1350, easing: "cubic-bezier(.42,0,.22,1)" },
-        );
+      if (walking) {
+        if (interrupted) interrupted.turnBack();
+        else transition = playWalkthrough(main, doors, { reverse, restScale });
+        walkthrough.current = transition;
       } else {
         transition = next.animate(
           [
@@ -367,8 +368,8 @@ function App() {
       }
       transition.onfinish = () => {
         if (next !== scenes[activeIndex]) return;
-        previous.classList.remove("is-visible", "is-approaching");
-        doors.classList.remove("is-opening");
+        previous.classList.remove("is-visible");
+        walkthrough.current = null;
         transition = undefined;
       };
     };
@@ -831,9 +832,10 @@ function App() {
       </section>
 
       <div className="entrance-doors" aria-hidden="true">
-        <div className="entrance-glass" />
-        <div className="entrance-glass" />
+        <div className="entrance-glass"><i /></div>
+        <div className="entrance-glass"><i /></div>
       </div>
+      <div className="entrance-haze" aria-hidden="true" />
       <div className="journey-mobile-scene-space" aria-hidden="true" />
       <div
         className={`journey-fixed-copy${nextCheckpoint ? "" : " is-final"}`}
