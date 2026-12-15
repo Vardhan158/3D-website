@@ -2212,7 +2212,8 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   align-content: start;
   gap: 6px;
   min-height: 84px;
-  padding: 0 4px 4px;
+  min-width: 44px;
+  padding: 4px 6px;
   border: 0;
   border-radius: 12px;
   background: transparent;
