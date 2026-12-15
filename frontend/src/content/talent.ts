@@ -2,6 +2,8 @@ export type TalentRecord = {
   name: string;
   college: string;
   photo?: string;
+  role?: string;
+  achievement?: string;
   status: "deployed" | "directHire";
   section: "cp10" | "cp11";
   packageLPA?: number;

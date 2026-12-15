@@ -1,3 +1,5 @@
+import { globalPresence } from "./global";
+
 export type CheckpointDetailItem = {
   text: string;
   children?: CheckpointDetailItem[];
@@ -355,27 +357,24 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
     ],
   },
   "10": {
-    title: "KGS Hall of Fame — Deployment & Direct Hires",
+    title: "KGS Hall of Fame: Project Deployments",
     items: [
       {
-        text: "Successfully Deployed Through KGS — our deployed talent and KGS direct hires.",
+        text: "This gallery honours candidates who have started work on a client or internal KGS project.",
       },
       {
         text: "Profiles appear only with the person's consent and verified details.",
-      },
-      {
-        text: "Outcomes depend on individual performance and project availability.",
       },
     ],
   },
   "11": {
-    title: "KGS Hall of Fame — Talent Achievements",
+    title: "Your first project assignment",
     items: [
       {
-        text: "Our Top Talent Pool — additional deployed talent and documented achievements.",
+        text: "In this example, the graduate receives confirmation that he will join a project team.",
       },
       {
-        text: "Profiles appear only with the person's consent and verified details.",
+        text: "Before starting, confirm your role, start date and reporting contact with the team.",
       },
     ],
   },
@@ -383,10 +382,8 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
     title: "Our Global Presence",
     items: [
       {
-        text: "Continuous Innovation, Global Impact.",
-      },
-      {
-        text: "Regions (from Bengaluru, India): Canada, USA, Venezuela, United Kingdom, European Union, Greece, Egypt, Nigeria, Kenya, South Africa, Qatar, UAE, Saudi Arabia, Japan, Philippines, Singapore, Australia",
+        text: `From ${globalPresence.origin} to ${globalPresence.regions.length} regions`,
+        children: globalPresence.regions.map((region) => ({ text: region })),
       },
       {
         text: "Contact: Ph +91 91879 80031 · Tel 080-2314 3355 · enquiry@kaizentrixglobal.com · www.kaizentrixglobal.com",

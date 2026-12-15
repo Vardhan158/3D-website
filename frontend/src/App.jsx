@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import * as THREE from "three";
 import {
   Award,
   BrainCircuit,
   Building2,
   CalendarCheck,
+  CircleCheck,
   Code2,
   Compass,
   Database,
-  Footprints,
   Globe,
   Handshake,
   Mic,
@@ -21,13 +18,10 @@ import {
 import { checkpoints } from "./content/checkpoints";
 import { checkpointDetails } from "./content/details";
 import { talentRecords } from "./content/talent";
-import { globalPresence } from "./content/global";
 import { AUTOPLAY_SECONDS } from "./config";
 import "./App.css";
 
-const HERO_IMAGE = "/images/graduate-journey-hero.webp";
-
-gsap.registerPlugin(ScrollTrigger);
+const HERO_IMAGE = "/images/graduate-journey-hero-corporate.webp";
 
 const timelineSteps = [
   { label: "Journey Begins", Icon: Compass },
@@ -46,25 +40,17 @@ const timelineSteps = [
 const shortTimelineLabels = [
   "Start",
   "About",
-  "Hire",
+  "HTD",
   "Python",
   "Java",
   "AI & ML",
   "Data",
   "15 Days",
   "TechTalk",
-  "Hall",
+  "Hall of Fame",
   "Talent",
   "Global",
 ];
-
-function settleSceneAnimation(animation) {
-  if (typeof animation?.progress !== "function") return;
-  const targets = typeof animation.targets === "function" ? animation.targets() : [];
-  const isBackgroundZoom = targets.some((target) => Number.isFinite(target?.value));
-  animation.progress(isBackgroundZoom ? 0 : 1);
-  if (typeof animation.pause === "function") animation.pause();
-}
 
 function DetailItems({ items }) {
   return (
@@ -79,159 +65,85 @@ function DetailItems({ items }) {
   );
 }
 
+function TrainingScene({ id, label, src, alt }) {
+  return (
+    <section
+      className="training-scene"
+      id={id}
+      aria-label={label}
+    >
+      <div className="training-scene__stage">
+        <div className="training-scene__art">
+          <img className="training-scene__image" src={src} alt={alt} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   const [reduceMotion] = useState(() =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
-  const [walkerMoving, setWalkerMoving] = useState(false);
-  const [ribbonTransition, setRibbonTransition] = useState(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  const [playbackEpoch, setPlaybackEpoch] = useState(0);
-  const [timelineHovered, setTimelineHovered] = useState(false);
-  const [scenesReady, setScenesReady] = useState(false);
-  const [talentTab, setTalentTab] = useState("deployed");
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [planOpen, setPlanOpen] = useState(false);
   const detailsOpenRef = useRef(false);
   const reduceMotionRef = useRef(reduceMotion);
-  const sceneImageReadinessRef = useRef(new WeakMap());
   const detailsLinkRef = useRef(null);
   const detailsCloseRef = useRef(null);
   const restoreDetailsFocusRef = useRef(false);
   const contactButtonRef = useRef(null);
   const contactCloseRef = useRef(null);
   const restoreContactFocusRef = useRef(false);
-  const playbackPauseRef = useRef(() => {});
   const navigateRef = useRef(null);
-  const autoplayRemainingRef = useRef(AUTOPLAY_SECONDS * 1000);
-  const autoplayStartedAtRef = useRef(0);
-  const previousRibbonIndexRef = useRef(0);
   const activeCheckpoint = checkpoints[activeSceneIndex];
+  const nextCheckpoint = checkpoints[activeSceneIndex + 1];
   const activeDetails = checkpointDetails[activeCheckpoint.id];
   const activeSceneDurationSeconds = AUTOPLAY_SECONDS;
   const verifiedTalent = talentRecords.filter(
     (person) => person.consent && person.verified,
   );
   const cp10Talent = verifiedTalent.filter(
-    (person) => person.section === "cp10" && person.status === talentTab,
-  );
-  const cp11Talent = verifiedTalent.filter(
-    (person) => person.section === "cp11",
+    (person) => person.section === "cp10" && person.status === "deployed",
   );
   const timelineProgress = activeSceneIndex / (timelineSteps.length - 1);
-  const timelineWalkerLeft = `${100 / (timelineSteps.length * 2) + timelineProgress * (100 - 100 / timelineSteps.length)}%`;
   useEffect(() => {
-    if (!reduceMotion) return;
-    document.querySelectorAll(".journey-scene").forEach((scene) => {
-      ScrollTrigger.getAll()
-        .filter((trigger) => trigger.trigger === scene && trigger.animation)
-        .forEach((trigger) => settleSceneAnimation(trigger.animation));
-    });
-  }, [reduceMotion]);
-  useEffect(() => {
-    if (!window.matchMedia("(max-width: 768px)").matches) return;
     const timeline = document.querySelector(".journey-timeline");
     const step = timeline?.querySelector(
       `[data-step-index="${activeSceneIndex}"]`,
     );
     if (!timeline || !step) return;
-    const offset =
-      step.getBoundingClientRect().left -
-      timeline.getBoundingClientRect().left +
-      timeline.scrollLeft;
-    timeline.scrollTo({
-      left: offset - (timeline.clientWidth + step.clientWidth) / 2,
-      behavior: reduceMotionRef.current ? "instant" : "smooth",
-    });
-  }, [activeSceneIndex]);
+    const centerStep = () => {
+      if (timeline.scrollWidth <= timeline.clientWidth) return;
+      const target = step.getBoundingClientRect();
+      const viewport = timeline.getBoundingClientRect();
+      timeline.scrollTo({
+        left: timeline.scrollLeft + target.left + target.width / 2
+          - viewport.left - viewport.width / 2,
+        behavior: reduceMotion ? "instant" : "smooth",
+      });
+    };
+    centerStep();
+    window.addEventListener("resize", centerStep);
+    return () => window.removeEventListener("resize", centerStep);
+  }, [activeSceneIndex, reduceMotion]);
   useEffect(() => {
     detailsOpenRef.current = detailsOpen;
   }, [detailsOpen]);
 
-  useEffect(() => {
-    playbackPauseRef.current = () => {
-      autoplayRemainingRef.current = activeSceneDurationSeconds * 1000;
-      autoplayStartedAtRef.current = 0;
-      setIsPlaying(false);
-    };
-  }, [activeSceneDurationSeconds]);
+  const autoplayActive = isPlaying && !detailsOpen && !contactOpen && !planOpen;
 
   useEffect(() => {
-    autoplayRemainingRef.current = activeSceneDurationSeconds * 1000;
-    autoplayStartedAtRef.current = 0;
-  }, [activeSceneIndex, activeSceneDurationSeconds]);
-
-  useEffect(() => {
-    let cancelled = false;
-    const scenes = Array.from(
-      document.querySelectorAll(".journey-page > section"),
-    );
-    const imagePromises = scenes.map((scene) => {
-      const image = scene.querySelector("img");
-      const readiness = { ready: true, promise: null };
-      sceneImageReadinessRef.current.set(scene, readiness);
-      if (!image) {
-        readiness.promise = Promise.resolve(true);
-        return readiness.promise;
-      }
-      readiness.ready = image.complete;
-      readiness.promise = (
-        typeof image.decode === "function"
-          ? image.decode()
-          : new Promise((resolve) => {
-              if (image.complete) {
-                resolve();
-                return;
-              }
-              image.addEventListener("load", resolve, { once: true });
-              image.addEventListener("error", resolve, { once: true });
-            })
-      )
-        .then(() => {
-          readiness.ready = true;
-          return true;
-        })
-        .catch(() => {
-          readiness.ready = true;
-          return true;
-        });
-      return readiness.promise;
-    });
-    Promise.all(imagePromises).then(() => {
-      if (!cancelled) setScenesReady(true);
-    });
-    const fallbackTimer = window.setTimeout(() => {
-      if (!cancelled) setScenesReady(true);
-    }, 1000);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(fallbackTimer);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (detailsOpen || contactOpen) return;
-
+    if (!autoplayActive) return;
     const timer = window.setTimeout(() => {
-      const nextSceneIndex = (activeSceneIndex + 1) % checkpoints.length;
-      if (navigateRef.current) {
-        const diff = nextSceneIndex - activeSceneIndex;
-        navigateRef.current(diff, true, false);
-      }
+      const nextIndex = (activeSceneIndex + 1) % checkpoints.length;
+      navigateRef.current?.(nextIndex - activeSceneIndex, true);
     }, AUTOPLAY_SECONDS * 1000);
-
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [activeSceneIndex, contactOpen, detailsOpen]);
-
-  useEffect(() => {
-    if (reduceMotionRef.current) return;
-    setIsPlaying(true);
-  }, [scenesReady]);
+    return () => window.clearTimeout(timer);
+  }, [activeSceneIndex, autoplayActive]);
 
   useEffect(() => {
     if (!contactOpen) return;
@@ -255,7 +167,7 @@ function App() {
         event.metaKey
       )
         return;
-      if (reduceMotionRef.current) return;
+      if (detailsOpen || contactOpen || planOpen) return;
       const target = event.target;
       if (
         target instanceof HTMLElement &&
@@ -269,21 +181,7 @@ function App() {
     };
     window.addEventListener("keydown", onSpace);
     return () => window.removeEventListener("keydown", onSpace);
-  }, []);
-
-  useEffect(() => {
-    if (reduceMotion) {
-      previousRibbonIndexRef.current = activeSceneIndex;
-      return undefined;
-    }
-    const from = previousRibbonIndexRef.current;
-    const to = activeSceneIndex;
-    if (from === to) return;
-    previousRibbonIndexRef.current = to;
-    setRibbonTransition({ from, to });
-    const timer = window.setTimeout(() => setRibbonTransition(null), 300);
-    return () => window.clearTimeout(timer);
-  }, [activeSceneIndex, reduceMotion]);
+  }, [detailsOpen, contactOpen, planOpen]);
 
   const closeDetails = () => {
     restoreDetailsFocusRef.current = true;
@@ -318,1842 +216,7 @@ function App() {
     return () => window.removeEventListener("keydown", onEscape);
   }, [contactOpen, detailsOpen]);
 
-  const sectionRef = useRef(null);
-  const stageRef = useRef(null);
-  const canvasRef = useRef(null);
-  const fallbackRef = useRef(null);
-  const progressRef = useRef(null);
-  const aboutRef = useRef(null);
-  const aboutStageRef = useRef(null);
-  const aboutCanvasRef = useRef(null);
-  const aboutFallbackRef = useRef(null);
-  const hireRef = useRef(null);
-  const hireStageRef = useRef(null);
-  const hireCanvasRef = useRef(null);
-  const hireFallbackRef = useRef(null);
-  const pythonRef = useRef(null);
-  const pythonStageRef = useRef(null);
-  const pythonCanvasRef = useRef(null);
-  const pythonFallbackRef = useRef(null);
-  const javaRef = useRef(null);
-  const javaStageRef = useRef(null);
-  const javaCanvasRef = useRef(null);
-  const javaFallbackRef = useRef(null);
-  const aiRef = useRef(null);
-  const aiStageRef = useRef(null);
-  const aiCanvasRef = useRef(null);
-  const aiFallbackRef = useRef(null);
-  const dataRef = useRef(null);
-  const dataStageRef = useRef(null);
-  const dataCanvasRef = useRef(null);
-  const dataFallbackRef = useRef(null);
-  const deploymentRef = useRef(null);
-  const deploymentStageRef = useRef(null);
-  const deploymentCanvasRef = useRef(null);
-  const deploymentFallbackRef = useRef(null);
-  const countdownRef = useRef(null);
   const planDialogRef = useRef(null);
-  const cultureRef = useRef(null);
-  const cultureStageRef = useRef(null);
-  const cultureCanvasRef = useRef(null);
-  const cultureFallbackRef = useRef(null);
-  const fameRef = useRef(null);
-  const fameStageRef = useRef(null);
-  const fameCanvasRef = useRef(null);
-  const fameFallbackRef = useRef(null);
-  const achievementRef = useRef(null);
-  const achievementStageRef = useRef(null);
-  const achievementCanvasRef = useRef(null);
-  const achievementFallbackRef = useRef(null);
-  const globalRef = useRef(null);
-  const globalStageRef = useRef(null);
-  const globalCanvasRef = useRef(null);
-  const globalFallbackRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    const canvas = canvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-
-    const texture = new THREE.TextureLoader().load(
-      HERO_IMAGE,
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        const geometry = new THREE.PlaneGeometry(1, 1);
-        const material = new THREE.MeshBasicMaterial({
-          map: loadedTexture,
-          toneMapped: false,
-        });
-        imagePlane = new THREE.Mesh(geometry, material);
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the graduate journey hero image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (imagePlane) {
-          const width = window.innerWidth;
-          const height = window.innerHeight;
-          const viewAspect = width / height;
-          const coverWidth =
-            viewAspect > imageAspect ? width : height * imageAspect;
-          const coverHeight =
-            viewAspect > imageAspect ? width / imageAspect : height;
-          imagePlane.scale.set(
-            coverWidth * zoom.value,
-            coverHeight * zoom.value,
-            1,
-          );
-          imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-        }
-        if (progressRef.current) {
-          progressRef.current.style.transform = `scaleX(${(zoom.value - 1) / 0.03})`;
-        }
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.7,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    gsap.ticker.lagSmoothing(0);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = pythonRef.current;
-    const stage = pythonStageRef.current;
-    const canvas = pythonCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/python-full-stack.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the Python Full Stack image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const techBubbles = section.querySelectorAll(".tech-bubble");
-    const streamRibbon = section.querySelector(".stream-ribbon");
-    const reveal = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    techBubbles.forEach((bubble, index) => {
-      reveal.fromTo(
-        bubble,
-        { autoAlpha: 0, y: 14, scale: 0.78, rotate: -5 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          rotate: 0,
-          duration: 0.13,
-          ease: "back.out(1.7)",
-        },
-        0.06 + index * 0.12,
-      );
-    });
-    if (streamRibbon) {
-      reveal.fromTo(
-        streamRibbon,
-        { autoAlpha: 0, x: -18 },
-        { autoAlpha: 1, x: 0, duration: 0.18, ease: "power2.out" },
-        0.82,
-      );
-    }
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      reveal.scrollTrigger?.kill();
-      reveal.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = hireRef.current;
-    const stage = hireStageRef.current;
-    const canvas = hireCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/hire-train-deploy-interview.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the Hire, Train & Deploy image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const milestones = section.querySelectorAll(".roadmap-step");
-    const roadmap = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    milestones.forEach((milestone, index) => {
-      roadmap.fromTo(
-        milestone,
-        { autoAlpha: 0, y: 12, scale: 0.92 },
-        { autoAlpha: 1, y: 0, scale: 1, duration: 0.16, ease: "back.out(1.4)" },
-        0.08 + index * 0.2,
-      );
-    });
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      roadmap.scrollTrigger?.kill();
-      roadmap.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = aboutRef.current;
-    const stage = aboutStageRef.current;
-    const canvas = aboutCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-
-    const texture = new THREE.TextureLoader().load(
-      "/images/about-kgs-reception.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the About KGS reception image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (imagePlane) {
-          const width = window.innerWidth;
-          const height = window.innerHeight;
-          const viewAspect = width / height;
-          const coverWidth =
-            viewAspect > imageAspect ? width : height * imageAspect;
-          const coverHeight =
-            viewAspect > imageAspect ? width / imageAspect : height;
-          imagePlane.scale.set(
-            coverWidth * zoom.value,
-            coverHeight * zoom.value,
-            1,
-          );
-        }
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const screenContent = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    screenContent.fromTo(
-      ".about-screen-card--experience",
-      { autoAlpha: 0, y: 12, scale: 0.97 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 0.2, ease: "power2.out" },
-      0.08,
-    );
-    screenContent.fromTo(
-      ".about-screen-card--group",
-      { autoAlpha: 0, y: 12, scale: 0.97 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 0.2, ease: "power2.out" },
-      0.31,
-    );
-    screenContent.fromTo(
-      ".about-services__item",
-      { autoAlpha: 0, y: 8, scale: 0.85 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.12,
-        stagger: 0.06,
-        ease: "back.out(1.5)",
-      },
-      0.55,
-    );
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      screenContent.scrollTrigger?.kill();
-      screenContent.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = javaRef.current;
-    const stage = javaStageRef.current;
-    const canvas = javaCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/java-full-stack.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the Java Full Stack image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const bubbles = section.querySelectorAll(".java-tech-bubble");
-    const links = section.querySelectorAll(".architecture-link");
-    const reveal = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    bubbles.forEach((bubble, index) => {
-      reveal.fromTo(
-        bubble,
-        { autoAlpha: 0, y: 14, scale: 0.78, rotate: -5 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          rotate: 0,
-          duration: 0.13,
-          ease: "back.out(1.7)",
-        },
-        0.05 + index * 0.11,
-      );
-    });
-    reveal.fromTo(
-      links,
-      { strokeDashoffset: 400, opacity: 0.2 },
-      {
-        strokeDashoffset: 0,
-        opacity: 1,
-        duration: 0.13,
-        stagger: 0.055,
-        ease: "none",
-      },
-      0.34,
-    );
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      reveal.scrollTrigger?.kill();
-      reveal.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = aiRef.current;
-    const stage = aiStageRef.current;
-    const canvas = aiCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/ai-ml-lab.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the AI & ML image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const bubbles = section.querySelectorAll(".ai-tech-bubble");
-    const nodes = section.querySelectorAll(".neural-pulse-node");
-    const reveal = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    bubbles.forEach((bubble, index) => {
-      reveal.fromTo(
-        bubble,
-        { autoAlpha: 0, y: 14, scale: 0.78, rotate: -5 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          rotate: 0,
-          duration: 0.12,
-          ease: "back.out(1.7)",
-        },
-        0.04 + index * 0.1,
-      );
-    });
-    reveal.fromTo(
-      nodes,
-      { scale: 0.75, opacity: 0.4 },
-      {
-        scale: 1.4,
-        opacity: 1,
-        duration: 0.09,
-        stagger: 0.045,
-        yoyo: true,
-        repeat: 1,
-        ease: "sine.inOut",
-      },
-      0.42,
-    );
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      reveal.scrollTrigger?.kill();
-      reveal.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = dataRef.current;
-    const stage = dataStageRef.current;
-    const canvas = dataCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/data-engineering.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the Data Engineering image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const bubbles = section.querySelectorAll(".data-tech-bubble");
-    const stages = section.querySelectorAll(".pipeline-stage");
-    const reveal = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    stages.forEach((pipelineStage, index) => {
-      reveal.fromTo(
-        pipelineStage,
-        { autoAlpha: 0.35, scale: 0.92, y: 6 },
-        { autoAlpha: 1, scale: 1, y: 0, duration: 0.15, ease: "back.out(1.5)" },
-        0.06 + index * 0.18,
-      );
-    });
-    bubbles.forEach((bubble, index) => {
-      reveal.fromTo(
-        bubble,
-        { autoAlpha: 0, y: 14, scale: 0.78, rotate: -5 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          rotate: 0,
-          duration: 0.12,
-          ease: "back.out(1.7)",
-        },
-        0.12 + index * 0.11,
-      );
-    });
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      reveal.scrollTrigger?.kill();
-      reveal.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = deploymentRef.current;
-    const stage = deploymentStageRef.current;
-    const canvas = deploymentCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/deployment-readiness.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the deployment readiness image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const items = section.querySelectorAll(".deployment-check");
-    const reveal = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    reveal.fromTo(
-      items,
-      { autoAlpha: 0, x: -14, scale: 0.98 },
-      {
-        autoAlpha: 1,
-        x: 0,
-        scale: 1,
-        duration: 0.14,
-        stagger: 0.15,
-        ease: "power2.out",
-      },
-      0.2,
-    );
-
-    const countdown = { day: 15 };
-    const counterTween = gsap.to(countdown, {
-      day: 1,
-      ease: "none",
-      onUpdate: () => {
-        if (countdownRef.current)
-          countdownRef.current.textContent = String(Math.round(countdown.day));
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.6,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      reveal.scrollTrigger?.kill();
-      reveal.kill();
-      counterTween.scrollTrigger?.kill();
-      counterTween.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = cultureRef.current;
-    const stage = cultureStageRef.current;
-    const canvas = cultureCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/techtalk-friday.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the TechTalk Friday image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const card = section.querySelector(".culture-event-card");
-    const chips = section.querySelectorAll(".culture-photo-chip");
-    const reveal = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    if (card) {
-      reveal.fromTo(
-        card,
-        { autoAlpha: 0, y: 18, scale: 0.97 },
-        { autoAlpha: 1, y: 0, scale: 1, duration: 0.2, ease: "power2.out" },
-        0.12,
-      );
-    }
-    reveal.fromTo(
-      chips,
-      { autoAlpha: 0, y: 16, scale: 0.96 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.16,
-        stagger: 0.13,
-        ease: "power2.out",
-      },
-      0.42,
-    );
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      reveal.scrollTrigger?.kill();
-      reveal.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = fameRef.current;
-    const stage = fameStageRef.current;
-    const canvas = fameCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/hall-of-fame.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the Hall of Fame image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const emptyState = section.querySelector(".hall-talent-card--cp10");
-    const fameSign = section.querySelector(".fame-sign");
-    const reveal = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    if (fameSign) {
-      reveal.fromTo(
-        fameSign,
-        { autoAlpha: 0, y: -8 },
-        { autoAlpha: 1, y: 0, duration: 0.2, ease: "power2.out" },
-        0.12,
-      );
-    }
-    if (emptyState) {
-      reveal.fromTo(
-        emptyState,
-        { autoAlpha: 0, x: -18, scale: 0.97 },
-        { autoAlpha: 1, x: 0, scale: 1, duration: 0.2, ease: "power2.out" },
-        0.38,
-      );
-    }
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      reveal.scrollTrigger?.kill();
-      reveal.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = achievementRef.current;
-    const stage = achievementStageRef.current;
-    const canvas = achievementCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/talent-achievement.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the talent achievement image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const offer = section.querySelector(".offer-overlay");
-    const deployed = section.querySelector(".deployed-chip");
-    const reveal = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.45,
-        invalidateOnRefresh: true,
-      },
-    });
-    if (offer) {
-      reveal.fromTo(
-        offer,
-        { autoAlpha: 0, y: 18, scale: 0.9, rotate: 2 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          rotate: 0,
-          duration: 0.24,
-          ease: "back.out(1.5)",
-        },
-        0.2,
-      );
-    }
-    if (deployed) {
-      reveal.fromTo(
-        deployed,
-        { autoAlpha: 0, x: 20 },
-        { autoAlpha: 1, x: 0, duration: 0.18, ease: "power2.out" },
-        0.52,
-      );
-    }
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      reveal.scrollTrigger?.kill();
-      reveal.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
-
-  useEffect(() => {
-    const section = globalRef.current;
-    const stage = globalStageRef.current;
-    const canvas = globalCanvasRef.current;
-    if (!section || !stage || !canvas) return;
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: false,
-      powerPreference: "high-performance",
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
-    camera.position.z = 10;
-    const zoom = { value: 1 };
-    let imagePlane = null;
-    let imageAspect = 16 / 9;
-    const texture = new THREE.TextureLoader().load(
-      "/images/global-presence.webp",
-      (loadedTexture) => {
-        imageAspect = loadedTexture.image.width / loadedTexture.image.height;
-        imagePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({
-            map: loadedTexture,
-            toneMapped: false,
-          }),
-        );
-        scene.add(imagePlane);
-        stage.classList.add("is-ready");
-        resize();
-      },
-      undefined,
-      (error) => {
-        console.error("Could not load the Global Presence image.", error);
-      },
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    function resize() {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const viewAspect = width / height;
-      camera.left = -width / 2;
-      camera.right = width / 2;
-      camera.top = height / 2;
-      camera.bottom = -height / 2;
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-      renderer.setSize(width, height, false);
-      if (imagePlane) {
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      }
-    }
-
-    const zoomTween = gsap.to(zoom, {
-      value: 1.03,
-      ease: "none",
-      onUpdate: () => {
-        if (!imagePlane) return;
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        const viewAspect = width / height;
-        const coverWidth =
-          viewAspect > imageAspect ? width : height * imageAspect;
-        const coverHeight =
-          viewAspect > imageAspect ? width / imageAspect : height;
-        imagePlane.scale.set(
-          coverWidth * zoom.value,
-          coverHeight * zoom.value,
-          1,
-        );
-        imagePlane.position.x = width < 700 ? -width * 0.24 : 0;
-      },
-      scrollTrigger: {
-        trigger: section,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.65,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    const ticker = () => {
-      if (section.classList.contains("is-renderable"))
-        renderer.render(scene, camera);
-    };
-    gsap.ticker.add(ticker);
-    window.addEventListener("resize", resize);
-    resize();
-    ScrollTrigger.refresh();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      zoomTween.scrollTrigger?.kill();
-      zoomTween.kill();
-      gsap.ticker.remove(ticker);
-      texture.dispose();
-      imagePlane?.geometry.dispose();
-      imagePlane?.material.dispose();
-      renderer.dispose();
-    };
-  }, []);
 
   useEffect(() => {
     const main = document.querySelector(".journey-page");
@@ -2167,30 +230,17 @@ function App() {
     let inputLocked = false;
     let lockTimer;
     let finishTimer;
-    let walkerTimer;
-    let pendingImageNavigation = false;
-
-    const prepareScene = (scene) => {
-      gsap.set(scene.querySelectorAll("*"), {
-        clearProps: "opacity,visibility,transform",
-      });
-      ScrollTrigger.getAll()
-        .filter((trigger) => trigger.trigger === scene)
-        .forEach((trigger) => settleSceneAnimation(trigger.animation));
-    };
-
     scenes.forEach((scene, index) => {
       scene.classList.add("journey-scene");
       scene.setAttribute("aria-hidden", index === 0 ? "false" : "true");
       if (index === 0) {
-        scene.classList.add("is-visible", "is-current", "is-renderable");
+        scene.classList.add("is-visible", "is-current");
       }
     });
     main.dataset.activeScene = "0";
     window.scrollTo(0, 0);
 
-    const navigate = (direction, force = false, manual = true) => {
-      if (manual) playbackPauseRef.current();
+    const navigate = (direction, force = false) => {
       if (inputLocked && !force) return;
       const nextIndex = Math.max(
         0,
@@ -2208,25 +258,19 @@ function App() {
       const previous = scenes[activeIndex];
       activeIndex = nextIndex;
       setActiveSceneIndex(nextIndex);
-      if (!reduceMotionRef.current) {
-        setWalkerMoving(true);
-        window.clearTimeout(walkerTimer);
-        walkerTimer = window.setTimeout(() => setWalkerMoving(false), 850);
-      }
       main.dataset.activeScene = String(activeIndex);
 
-      next.classList.add("is-visible", "is-current", "is-renderable");
+      next.classList.add("is-visible", "is-current");
       next.classList.remove("is-leaving");
       next.setAttribute("aria-hidden", "false");
       previous.classList.remove("is-current");
       previous.classList.add("is-leaving");
       previous.setAttribute("aria-hidden", "true");
-      prepareScene(next);
 
       window.clearTimeout(finishTimer);
       const transitionMs = reduceMotionRef.current ? 0 : 850;
       finishTimer = window.setTimeout(() => {
-        previous.classList.remove("is-visible", "is-leaving", "is-renderable");
+        previous.classList.remove("is-visible", "is-leaving");
       }, transitionMs);
     };
 
@@ -2264,7 +308,7 @@ function App() {
     const onProgrammaticNavigate = (event) => {
       const nextIndex = Number(event.detail);
       if (!Number.isInteger(nextIndex)) return;
-      navigate(nextIndex - activeIndex, true, false);
+      navigate(nextIndex - activeIndex, true);
     };
 
     let touchStart = null;
@@ -2272,7 +316,7 @@ function App() {
       if (!window.matchMedia("(max-width: 768px)").matches) return;
       if (
         event.target.closest?.(
-          ".journey-timeline, .journey-fixed-copy, .journey-floating-actions, .journey-details-scrim",
+          ".journey-controls, .journey-fixed-copy, .journey-details-scrim, .scene-notes, .deployment-gallery",
         )
       )
         return;
@@ -2296,8 +340,6 @@ function App() {
     window.addEventListener("keydown", onKeyDown);
     main.addEventListener("click", onInternalLink);
     main.addEventListener("journey:navigate", onProgrammaticNavigate);
-    ScrollTrigger.refresh();
-    prepareScene(scenes[0]);
 
     return () => {
       navigateRef.current = null;
@@ -2308,30 +350,43 @@ function App() {
       main.removeEventListener("journey:navigate", onProgrammaticNavigate);
       window.clearTimeout(lockTimer);
       window.clearTimeout(finishTimer);
-      window.clearTimeout(walkerTimer);
     };
   }, []);
 
   return (
-    <main className="journey-page" data-reduce-motion={reduceMotion}>
+    <main
+      className="journey-page"
+      data-reduce-motion={reduceMotion}
+      style={{ "--shot-duration": `${AUTOPLAY_SECONDS}s` }}
+    >
       <section
         className="journey"
         id="arrival"
-        ref={sectionRef}
         aria-label="Checkpoint 1: Journey Begins"
       >
-        <div className="journey__stage" ref={stageRef}>
-          <img
-            className="journey__fallback"
-            ref={fallbackRef}
-            src={HERO_IMAGE}
-            alt="A graduate with a backpack walks toward the glass entrance of a bright Bengaluru office."
-          />
-          <canvas
-            className="journey__canvas"
-            ref={canvasRef}
-            aria-hidden="true"
-          />
+        <div className="journey__stage">
+          <div className="journey__entrance">
+            <img
+              src={HERO_IMAGE}
+              alt="A graduate approaches the glass doors beneath the KGS sign at Kaizentrix Global Solutions."
+            />
+            {/* Coordinates follow the fascia in the original photograph. */}
+            <svg viewBox="0 0 800 450" aria-hidden="true">
+              <defs>
+                <linearGradient id="kgs-fascia" x2="0" y2="1">
+                  <stop stopColor="#183965" />
+                  <stop offset="1" stopColor="#061937" />
+                </linearGradient>
+              </defs>
+              <path d="M425 77 L753 30 L755 97 L425 130 Z" fill="url(#kgs-fascia)" />
+              <g transform="matrix(1 -.121 .014 1 425 104)" fill="#fffaf0" fontFamily="Arial, sans-serif" fontWeight="900">
+                <text x="15" y="14" fontSize="40" textLength="94" lengthAdjust="spacingAndGlyphs">KGS</text>
+                <path d="M123 -19 V19" stroke="#ebc587" strokeWidth="2" />
+                <text x="139" y="-2" fontSize="19" letterSpacing="2" textLength="173" lengthAdjust="spacingAndGlyphs">KAIZENTRIX</text>
+                <text x="140" y="16" fontSize="12" letterSpacing="2" textLength="171" lengthAdjust="spacingAndGlyphs">GLOBAL SOLUTIONS</text>
+              </g>
+            </svg>
+          </div>
           <div className="journey__wash" />
         </div>
       </section>
@@ -2339,20 +394,13 @@ function App() {
       <section
         className="about-kgs"
         id="about-kgs"
-        ref={aboutRef}
         aria-label="Checkpoint 2: About KGS"
       >
-        <div className="about-kgs__stage" ref={aboutStageRef}>
+        <div className="about-kgs__stage">
           <img
             className="about-kgs__fallback"
-            ref={aboutFallbackRef}
-            src="/images/about-kgs-reception.webp"
+            src="/images/about-kgs-reception-corporate.webp"
             alt="Inside a bright corporate reception, the graduate looks at a screen as a receptionist welcomes him."
-          />
-          <canvas
-            className="about-kgs__canvas"
-            ref={aboutCanvasRef}
-            aria-hidden="true"
           />
           <div className="about-kgs__wash" />
 
@@ -2366,43 +414,7 @@ function App() {
               <i /> <span>StratNex</span>
               <i /> <span>GTV Power</span>
             </div>
-            <div className="about-services" aria-label="Six service icons">
-              <div className="about-services__item" aria-label="Service one">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 18.5h14a3.5 3.5 0 0 0 .3-7A6.2 6.2 0 0 0 7.5 9a4.8 4.8 0 0 0-2.5 9.5Z" />
-                  <path d="m9 14 2 2 4-4" />
-                </svg>
-              </div>
-              <div className="about-services__item" aria-label="Service two">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="4" y="4" width="16" height="16" rx="3" />
-                  <path d="M8 9h8M8 13h5M8 17h3" />
-                </svg>
-              </div>
-              <div className="about-services__item" aria-label="Service three">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8" />
-                  <path d="m9 12 2 2 4-5M12 4v2M20 12h-2M12 20v-2M4 12h2" />
-                </svg>
-              </div>
-              <div className="about-services__item" aria-label="Service four">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 19V9l8-5 8 5v10M8 19v-6h8v6M9 9h.01M15 9h.01" />
-                </svg>
-              </div>
-              <div className="about-services__item" aria-label="Service five">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3 4.5 7v5c0 4.5 3.1 7.6 7.5 9 4.4-1.4 7.5-4.5 7.5-9V7L12 3Z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
-              <div className="about-services__item" aria-label="Service six">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8" />
-                  <circle cx="12" cy="12" r="4" />
-                </svg>
-              </div>
-            </div>
+
           </div>
         </div>
       </section>
@@ -2410,20 +422,13 @@ function App() {
       <section
         className="hire-scene"
         id="hire-train-deploy"
-        ref={hireRef}
         aria-label="Checkpoint 3: Hire, Train and Deploy"
       >
-        <div className="hire-scene__stage" ref={hireStageRef}>
+        <div className="hire-scene__stage">
           <img
             className="hire-scene__fallback"
-            ref={hireFallbackRef}
-            src="/images/hire-train-deploy-interview.webp"
+            src="/images/hire-train-deploy-interview-corporate.webp"
             alt="A graduate and recruiter smile across a desk in a bright interview room."
-          />
-          <canvas
-            className="hire-scene__canvas"
-            ref={hireCanvasRef}
-            aria-hidden="true"
           />
           <div className="hire-scene__wash" />
 
@@ -2457,302 +462,95 @@ function App() {
         </div>
       </section>
 
-      <section
-        className="python-scene"
+      <TrainingScene
         id="python-full-stack"
-        ref={pythonRef}
-        aria-label="Checkpoint 4: Python Full Stack"
-      >
-        <div className="python-scene__stage" ref={pythonStageRef}>
-          <img
-            className="python-scene__fallback"
-            ref={pythonFallbackRef}
-            src="/images/python-full-stack.webp"
-            alt="The graduate, wearing a blue lanyard, codes happily at a laptop in a bright open office."
-          />
-          <canvas
-            className="python-scene__canvas"
-            ref={pythonCanvasRef}
-            aria-hidden="true"
-          />
-          <div className="python-scene__wash" />
-<div className="stream-ribbon">
-              Stream 1&nbsp;&nbsp; · &nbsp;&nbsp;One of four streams
-            </div>
+        label="Checkpoint 4: Python Full Stack"
+        src="/images/python-full-stack-corporate.webp"
+        alt="The graduate, wearing a blue lanyard, works at a laptop in a bright open office."
+      />
 
-          <div
-            className="tech-bubbles"
-            aria-label="Technologies: Python, Django, React, REST API, SQL, and Docker"
-          >
-            <span className="tech-bubble tech-bubble--python">Python</span>
-            <span className="tech-bubble tech-bubble--django">Django</span>
-            <span className="tech-bubble tech-bubble--react">React</span>
-            <span className="tech-bubble tech-bubble--rest">REST API</span>
-            <span className="tech-bubble tech-bubble--sql">SQL</span>
-            <span className="tech-bubble tech-bubble--docker">Docker</span>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="java-scene"
+      <TrainingScene
         id="java-full-stack"
-        ref={javaRef}
-        aria-label="Checkpoint 5: Java Full Stack"
-      >
-        <div className="java-scene__stage" ref={javaStageRef}>
-          <img
-            className="java-scene__fallback"
-            ref={javaFallbackRef}
-            src="/images/java-full-stack.webp"
-            alt="The graduate collaborates with a colleague on a microservice architecture in a bright engineering office."
-          />
-          <canvas
-            className="java-scene__canvas"
-            ref={javaCanvasRef}
-            aria-hidden="true"
-          />
-          <div className="java-scene__wash" />
+        label="Checkpoint 5: Java Full Stack"
+        src="/images/java-full-stack-corporate.webp"
+        alt="The graduate collaborates with a colleague on a microservice architecture in a bright engineering office."
+      />
 
-          <div
-            className="java-tech-bubbles"
-            aria-label="Technologies: Java, Spring Boot, Microservices, MySQL, and Kubernetes"
-          >
-            <span className="java-tech-bubble java-tech-bubble--java">
-              Java
-            </span>
-            <span className="java-tech-bubble java-tech-bubble--spring">
-              Spring Boot
-            </span>
-            <span className="java-tech-bubble java-tech-bubble--micro">
-              Microservices
-            </span>
-            <span className="java-tech-bubble java-tech-bubble--mysql">
-              MySQL
-            </span>
-            <span className="java-tech-bubble java-tech-bubble--kube">
-              Kubernetes
-            </span>
-          </div>
-
-          <svg
-            className="architecture-overlay"
-            viewBox="0 0 300 260"
-            role="img"
-            aria-label="Architecture diagram connections light up in sequence"
-          >
-            <path
-              className="architecture-link"
-              d="M150 38 C150 58 48 55 48 91"
-            />
-            <path className="architecture-link" d="M150 38 L150 91" />
-            <path
-              className="architecture-link"
-              d="M150 38 C150 58 252 55 252 91"
-            />
-            <path
-              className="architecture-link"
-              d="M48 113 C48 147 48 151 48 185"
-            />
-            <path className="architecture-link" d="M150 113 L150 185" />
-            <path
-              className="architecture-link"
-              d="M252 113 C252 147 252 151 252 185"
-            />
-            <path
-              className="architecture-link"
-              d="M48 101 C92 132 205 132 252 101"
-            />
-            <path
-              className="architecture-link"
-              d="M48 197 C95 228 203 228 252 197"
-            />
-          </svg>
-        </div>
-      </section>
-
-      <section
-        className="ai-scene"
+      <TrainingScene
         id="ai-ml"
-        ref={aiRef}
-        aria-label="Checkpoint 6: AI and ML"
-      >
-        <div className="ai-scene__stage" ref={aiStageRef}>
-          <img
-            className="ai-scene__fallback"
-            ref={aiFallbackRef}
-            src="/images/ai-ml-lab.webp"
-            alt="The graduate looks with wonder at a glowing neural network in an AI lab workspace."
-          />
-          <canvas
-            className="ai-scene__canvas"
-            ref={aiCanvasRef}
-            aria-hidden="true"
-          />
-          <div className="ai-scene__wash" />
+        label="Checkpoint 6: AI and ML"
+        src="/images/ai-ml-lab-corporate.webp"
+        alt="The graduate reviews a neural network diagram on a glass display."
+      />
 
-          <div
-            className="ai-tech-bubbles"
-            aria-label="Technologies: Python, TensorFlow, PyTorch, LangChain and RAG, AI Agents, and MLOps"
-          >
-            <span className="ai-tech-bubble ai-tech-bubble--python">
-              Python
-            </span>
-            <span className="ai-tech-bubble ai-tech-bubble--tensorflow">
-              TensorFlow
-            </span>
-            <span className="ai-tech-bubble ai-tech-bubble--pytorch">
-              PyTorch
-            </span>
-            <span className="ai-tech-bubble ai-tech-bubble--langchain">
-              LangChain &amp; RAG
-            </span>
-            <span className="ai-tech-bubble ai-tech-bubble--agents">
-              AI Agents
-            </span>
-            <span className="ai-tech-bubble ai-tech-bubble--mlops">MLOps</span>
-          </div>
-
-          <svg
-            className="neural-overlay"
-            viewBox="0 0 300 260"
-            aria-hidden="true"
-          >
-            <circle className="neural-pulse-node" cx="58" cy="108" r="8" />
-            <circle className="neural-pulse-node" cx="58" cy="151" r="8" />
-            <circle className="neural-pulse-node" cx="104" cy="74" r="9" />
-            <circle className="neural-pulse-node" cx="104" cy="119" r="9" />
-            <circle className="neural-pulse-node" cx="104" cy="164" r="9" />
-            <circle className="neural-pulse-node" cx="151" cy="49" r="10" />
-            <circle className="neural-pulse-node" cx="151" cy="104" r="10" />
-            <circle className="neural-pulse-node" cx="151" cy="161" r="10" />
-            <circle className="neural-pulse-node" cx="199" cy="79" r="9" />
-            <circle className="neural-pulse-node" cx="199" cy="132" r="9" />
-            <circle className="neural-pulse-node" cx="246" cy="98" r="8" />
-            <circle className="neural-pulse-node" cx="246" cy="151" r="8" />
-          </svg>
-        </div>
-      </section>
-
-      <section
-        className="data-scene"
+      <TrainingScene
         id="data-engineering"
-        ref={dataRef}
-        aria-label="Checkpoint 7: Data Engineering"
-      >
-        <div className="data-scene__stage" ref={dataStageRef}>
-          <img
-            className="data-scene__fallback"
-            ref={dataFallbackRef}
-            src="/images/data-engineering.webp"
-            alt="The graduate explains a data pipeline on a wall display to a mentor in a bright office."
-          />
-          <canvas
-            className="data-scene__canvas"
-            ref={dataCanvasRef}
-            aria-hidden="true"
-          />
-          <div className="data-scene__wash" />
-
-          <div
-            className="data-tech-bubbles"
-            aria-label="Technologies: SQL, Kafka, Spark, Snowflake, and Power BI"
-          >
-            <span className="data-tech-bubble data-tech-bubble--sql">SQL</span>
-            <span className="data-tech-bubble data-tech-bubble--kafka">
-              Kafka
-            </span>
-            <span className="data-tech-bubble data-tech-bubble--spark">
-              Spark
-            </span>
-            <span className="data-tech-bubble data-tech-bubble--snowflake">
-              Snowflake
-            </span>
-            <span className="data-tech-bubble data-tech-bubble--powerbi">
-              Power BI
-            </span>
-          </div>
-
-          <div
-            className="pipeline-stages"
-            aria-label="Pipeline: Ingest, Store, Process, Visualise"
-          >
-            <span className="pipeline-stage pipeline-stage--ingest">
-              Ingest
-            </span>
-            <span className="pipeline-stage pipeline-stage--store">Store</span>
-            <span className="pipeline-stage pipeline-stage--process">
-              Process
-            </span>
-            <span className="pipeline-stage pipeline-stage--visualise">
-              Visualise
-            </span>
-          </div>
-        </div>
-      </section>
+        label="Checkpoint 7: Data Engineering"
+        src="/images/data-engineering-corporate.webp"
+        alt="The graduate explains a data pipeline on a wall display to a mentor in a bright office."
+      />
 
       <section
         className="deployment-scene"
         id="deployment"
-        ref={deploymentRef}
         aria-label="Checkpoint 8: 15 Days to Deploy"
       >
-        <div className="deployment-scene__stage" ref={deploymentStageRef}>
+        <div className="deployment-scene__stage">
           <img
             className="deployment-scene__fallback"
-            ref={deploymentFallbackRef}
-            src="/images/deployment-readiness.webp"
-            alt="The graduate, now in a white shirt and navy tie, confidently presents on a video call in a bright meeting room."
-          />
-          <canvas
-            className="deployment-scene__canvas"
-            ref={deploymentCanvasRef}
-            aria-hidden="true"
+            src="/images/deployment-readiness-corporate.webp"
+            alt="The graduate, wearing his navy blazer and blue ID lanyard, confidently presents on a video call in a bright meeting room."
           />
           <div className="deployment-scene__wash" />
 
-          <div
-            className="deployment-countdown"
-            aria-label="Countdown from 15 days to 1 day"
-          >
-            <strong ref={countdownRef}>15</strong>
-            <span>→ 1 DAYS</span>
+          <div className="scene-notes">
+            <div
+              className="deployment-countdown"
+              aria-label="15 days of preparation"
+            >
+              <strong>15</strong>
+              <span>→ 1 DAY</span>
+            </div>
+
+            <ul
+              className="deployment-checklist"
+              aria-label="Preparation checklist"
+            >
+              <li className="deployment-check">
+                <i>✓</i>
+                <span>Communication &amp; meetings</span>
+              </li>
+              <li className="deployment-check">
+                <i>✓</i>
+                <span>Workplace readiness</span>
+              </li>
+              <li className="deployment-check">
+                <i>✓</i>
+                <span>Resume</span>
+              </li>
+              <li className="deployment-check">
+                <i>✓</i>
+                <span>Interview preparation</span>
+              </li>
+            </ul>
+
+            <button
+              className="deployment-plan-button"
+              type="button"
+              onClick={() => {
+                planDialogRef.current?.showModal();
+                setPlanOpen(true);
+              }}
+            >
+              VIEW FULL 15-DAY PLAN <span>↗</span>
+            </button>
           </div>
-
-          <ul
-            className="deployment-checklist"
-            aria-label="Preparation checklist"
-          >
-            <li className="deployment-check">
-              <i>✓</i>
-              <span>Communication &amp; meetings</span>
-            </li>
-            <li className="deployment-check">
-              <i>✓</i>
-              <span>Workplace readiness</span>
-            </li>
-            <li className="deployment-check">
-              <i>✓</i>
-              <span>Resume</span>
-            </li>
-            <li className="deployment-check">
-              <i>✓</i>
-              <span>Interview preparation</span>
-            </li>
-          </ul>
-
-          <button
-            className="deployment-plan-button"
-            type="button"
-            onClick={() => planDialogRef.current?.showModal()}
-          >
-            VIEW FULL 15-DAY PLAN <span>↗</span>
-          </button>
         </div>
 
         <dialog
           className="deployment-plan"
           ref={planDialogRef}
+          onClose={() => setPlanOpen(false)}
           aria-labelledby="deployment-plan-title"
         >
           <form method="dialog" className="deployment-plan__close-form">
@@ -2821,59 +619,31 @@ function App() {
       <section
         className="culture-scene"
         id="life-at-kgs"
-        ref={cultureRef}
         aria-label="Checkpoint 9: TechTalk and Life at KGS"
       >
-        <div className="culture-scene__stage" ref={cultureStageRef}>
+        <div className="culture-scene__stage">
           <img
             className="culture-scene__fallback"
-            ref={cultureFallbackRef}
-            src="/images/techtalk-friday.webp"
+            src="/images/techtalk-friday-corporate.webp"
             alt="The graduate listens with colleagues as a fictional speaker presents at a lively KGS event."
-          />
-          <canvas
-            className="culture-scene__canvas"
-            ref={cultureCanvasRef}
-            aria-hidden="true"
           />
           <div className="culture-scene__wash" />
 
-          <article className="culture-event-card">
-            <span className="culture-event-card__eyebrow">
-              KGS TECHTALK FRIDAY
-            </span>
-            <h3>
-              KGS TechTalk Friday
-              <br />
-              <em>&mdash; Insights from Industry</em>
-            </h3>
-            <span className="culture-event-card__link">
-              A place to learn from each other <b>↗</b>
-            </span>
-          </article>
+          <div className="scene-notes">
+            <article className="culture-event-card">
+              <span className="culture-event-card__eyebrow">
+                KGS TECHTALK FRIDAY
+              </span>
+              <h3>
+                KGS TechTalk Friday
+                <br />
+                <em>&mdash; Insights from Industry</em>
+              </h3>
+              <span className="culture-event-card__link">
+                A place to learn from each other <b>↗</b>
+              </span>
+            </article>
 
-          <div
-            className="culture-photo-chips"
-            aria-label="KGS events gallery photo placeholders"
-          >
-            <article className="culture-photo-chip culture-photo-chip--summit">
-              <div className="culture-photo-chip__art">
-                <span>PHOTO SLOT</span>
-              </div>
-              <h3>Bengaluru Tech Summit</h3>
-            </article>
-            <article className="culture-photo-chip culture-photo-chip--diwali">
-              <div className="culture-photo-chip__art">
-                <span>PHOTO SLOT</span>
-              </div>
-              <h3>Diwali @ KGS</h3>
-            </article>
-            <article className="culture-photo-chip culture-photo-chip--halloween">
-              <div className="culture-photo-chip__art">
-                <span>PHOTO SLOT</span>
-              </div>
-              <h3>Halloween</h3>
-            </article>
           </div>
         </div>
       </section>
@@ -2881,20 +651,13 @@ function App() {
       <section
         className="fame-scene"
         id="hall-of-fame"
-        ref={fameRef}
         aria-label="Checkpoint 10: Hall of Fame"
       >
-        <div className="fame-scene__stage" ref={fameStageRef}>
+        <div className="fame-scene__stage">
           <img
             className="fame-scene__fallback"
-            ref={fameFallbackRef}
-            src="/images/hall-of-fame.webp"
+            src="/images/hall-of-fame-corporate.webp"
             alt="The graduate walks in awe through a warm gallery with framed silhouette achievements."
-          />
-          <canvas
-            className="fame-scene__canvas"
-            ref={fameCanvasRef}
-            aria-hidden="true"
           />
           <div className="fame-scene__wash" />
 
@@ -2902,124 +665,49 @@ function App() {
             KGS <span>Hall of Fame</span>
           </div>
 
-          <article
-            className="hall-talent-card hall-talent-card--cp10"
-            aria-label="Successfully Deployed Through KGS"
-          >
-            <h2>Successfully Deployed Through KGS</h2>
-            <div
-              className="hall-talent-card__tabs"
-              role="tablist"
-              aria-label="Talent category"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={talentTab === "deployed"}
-                onClick={() => setTalentTab("deployed")}
-              >
-                Deployed
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={talentTab === "directHire"}
-                onClick={() => setTalentTab("directHire")}
-              >
-                KGS Direct Hires
-              </button>
-            </div>
-            <div className="hall-talent-card__list" role="tabpanel">
-              {cp10Talent.length === 0 ? (
-                <p className="hall-talent-card__empty">
-                  Your story starts here
-                </p>
-              ) : (
-                cp10Talent.map((person) => (
-                  <article
-                    className="hall-talent-person"
-                    key={`${person.section}-${person.status}-${person.name}`}
-                  >
-                    {person.photo && <img src={person.photo} alt="" />}
-                    <div>
-                      <strong>{person.name}</strong>
-                      <span>{person.college}</span>
-                      {person.showPackage &&
-                        person.packageLPA !== undefined && (
-                          <span>{person.packageLPA} LPA</span>
-                        )}
-                    </div>
-                  </article>
-                ))
-              )}
-            </div>
-          </article>
+          <div className="deployment-gallery" aria-label="KGS project deployments" role="region">
+            {cp10Talent.length ? (
+              cp10Talent.map((person) => (
+                <article className="deployment-portrait" key={person.name + person.college}>
+                  {person.photo ? (
+                    <img src={person.photo} alt="" />
+                  ) : (
+                    <Trophy aria-hidden="true" size={56} />
+                  )}
+                  <div>
+                    <small>Successfully deployed</small>
+                    <h2>{person.name}</h2>
+                    {person.role && <strong>{person.role}</strong>}
+                    <p>{person.college}</p>
+                    {person.achievement && <p>{person.achievement}</p>}
+                  </div>
+                </article>
+              ))
+            ) : (
+              <div className="deployment-dedication">
+                <Trophy aria-hidden="true" size={36} />
+                <h2>Celebrating our deployed candidates</h2>
+                <p>Honouring those who joined project teams through KGS.</p>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
       <section
         className="achievement-scene"
         id="talent-achievements"
-        ref={achievementRef}
         aria-label="Checkpoint 11: Talent Achievements"
       >
-        <div className="achievement-scene__stage" ref={achievementStageRef}>
+        <div className="achievement-scene__stage">
           <img
-            className="achievement-scene__fallback"
-            ref={achievementFallbackRef}
-            src="/images/talent-achievement.webp"
-            alt="The graduate celebrates a new achievement in the Hall of Fame gallery, holding his phone."
+            className="achievement-scene__portrait"
+            src="/images/deployment-confirmation-corporate.webp"
+            alt="The graduate smiles as he reads the project confirmation on his phone."
           />
-          <canvas
-            className="achievement-scene__canvas"
-            ref={achievementCanvasRef}
-            aria-hidden="true"
-          />
-          <div className="achievement-scene__wash" />
-          <article
-            className="hall-talent-card hall-talent-card--cp11"
-            aria-label="Our Top Talent Pool"
-          >
-            <h2>Our Top Talent Pool</h2>
-            <div className="hall-talent-card__list">
-              {cp11Talent.length === 0 ? (
-                <p className="hall-talent-card__empty">
-                  Your story starts here
-                </p>
-              ) : (
-                cp11Talent.map((person) => (
-                  <article
-                    className="hall-talent-person"
-                    key={`${person.section}-${person.status}-${person.name}`}
-                  >
-                    {person.photo && <img src={person.photo} alt="" />}
-                    <div>
-                      <strong>{person.name}</strong>
-                      <span>{person.college}</span>
-                      {person.showPackage &&
-                        person.packageLPA !== undefined && (
-                          <span>{person.packageLPA} LPA</span>
-                        )}
-                    </div>
-                  </article>
-                ))
-              )}
-            </div>
-          </article>
-
-          <article
-            className="offer-overlay"
-            aria-label="Illustrative offer letter"
-          >
-            <span className="offer-overlay__eyebrow">OFFER LETTER</span>
-            <div className="offer-overlay__check" aria-hidden="true">
-              ✓
-            </div>
-            <span className="offer-overlay__caption">A new chapter begins</span>
-          </article>
-
-          <div className="deployed-chip">
-            <span aria-hidden="true">✓</span> Deployed to Client Project
+          <div className="achievement-confirmation">
+            <CircleCheck aria-hidden="true" strokeWidth={1.5} />
+            <h2>Deployment confirmed</h2>
           </div>
         </div>
       </section>
@@ -3027,148 +715,22 @@ function App() {
       <section
         className="global-scene"
         id="global-presence"
-        ref={globalRef}
         aria-label="Checkpoint 12: Global Presence"
       >
-        <div className="global-scene__stage" ref={globalStageRef}>
+        <div className="global-scene__stage">
           <img
             className="global-scene__fallback"
-            ref={globalFallbackRef}
-            src="/images/global-presence.webp"
+            src="/images/global-presence-corporate.webp"
             alt="The graduate looks out over a golden-hour skyline as a glowing globe connects India to the world."
-          />
-          <canvas
-            className="global-scene__canvas"
-            ref={globalCanvasRef}
-            aria-hidden="true"
           />
           <div className="global-scene__wash" />
         </div>
       </section>
 
       <div className="journey-mobile-scene-space" aria-hidden="true" />
-      <div className="journey-top-ribbon" aria-live="polite" aria-atomic="true">
-        {!reduceMotion && ribbonTransition ? (
-          <>
-            <span
-              key={`ribbon-out-${ribbonTransition.from}`}
-              className="journey-top-ribbon__label is-outgoing"
-              aria-hidden="true"
-            >
-              {timelineSteps[ribbonTransition.from].label}
-            </span>
-            <span
-              key={`ribbon-in-${ribbonTransition.to}`}
-              className="journey-top-ribbon__label is-incoming"
-            >
-              {timelineSteps[ribbonTransition.to].label}
-            </span>
-          </>
-        ) : (
-          <span className="journey-top-ribbon__label">
-            {timelineSteps[activeSceneIndex].label}
-          </span>
-        )}
-      </div>
-
-      <nav
-        className={`journey-timeline${!detailsOpen && !contactOpen ? " is-playing" : " is-paused"}`}
-        aria-label="Journey checkpoints"
-      >
-        <div
-          className={`journey-mobile-walker${walkerMoving ? " is-moving" : ""}`}
-          aria-hidden="true"
-        >
-          <Footprints size={20} strokeWidth={1.8} />
-        </div>
-        <div className="journey-timeline__steps">
-          <div className="journey-timeline__line" aria-hidden="true">
-            <span style={{ transform: `scaleX(${timelineProgress})` }} />
-          </div>
-          <div
-            className={`journey-timeline__walker${walkerMoving ? " is-moving" : ""}`}
-            style={{ left: timelineWalkerLeft }}
-            aria-hidden="true"
-          >
-            <Footprints size={20} strokeWidth={1.8} />
-          </div>
-          {timelineSteps.map(({ label, Icon }, index) => {
-            const isActive = index === activeSceneIndex;
-            const isDone = index < activeSceneIndex;
-            return (
-              <button
-                key={label}
-                type="button"
-                className={`journey-timeline__step${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}`}
-                data-step-index={index}
-                aria-label={`Go to checkpoint ${index + 1}: ${label}`}
-                aria-current={isActive ? "step" : undefined}
-                onClick={() => {
-                  playbackPauseRef.current();
-                  if (navigateRef.current) {
-                    navigateRef.current(index - activeSceneIndex, true, true);
-                  }
-                }}
-              >
-                <span className="journey-timeline__icon">
-                  <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-                  {isActive && !detailsOpen && !contactOpen && (
-                    <svg
-                      className="journey-timeline__ring"
-                      viewBox="0 0 40 40"
-                      aria-hidden="true"
-                    >
-                      <circle
-                        cx="20"
-                        cy="20"
-                        r="18"
-                        style={{
-                          animationDuration: `${activeSceneDurationSeconds}s`,
-                        }}
-                      />
-                    </svg>
-                  )}
-                </span>
-                <span className="journey-timeline__label">
-                  <span className="journey-timeline__label-full">{label}</span>
-                  <span className="journey-timeline__label-short">
-                    {shortTimelineLabels[index]}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
-
-      <div className="journey-floating-actions" aria-label="Contact KGS">
-        <a
-          className="journey-floating-actions__button journey-floating-actions__button--whatsapp"
-          href="https://wa.me/919187980031"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat with KGS on WhatsApp"
-        >
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path
-              fill="currentColor"
-              d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.6 12.6 0 1 0 16 3.2Zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.4 10.4 0 1 1 16 26.1Zm5.7-7.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.3 3.5 5.5 4.8c.8.4 1.5.6 2 .7.8.2 1.6.2 2.2.1.7-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.4Z"
-            />
-          </svg>
-        </a>
-        <button
-          type="button"
-          className="journey-floating-actions__button journey-floating-actions__button--contact"
-          ref={contactButtonRef}
-          aria-label="Contact KGS"
-          onClick={() => setContactOpen(true)}
-        >
-          <MessageCircle size={21} aria-hidden="true" />
-        </button>
-      </div>
-
       <div
-        className={`journey-fixed-copy${activeSceneIndex === checkpoints.length - 1 ? " is-final" : ""}`}
+        className={`journey-fixed-copy${nextCheckpoint ? "" : " is-final"}`}
+        inert={detailsOpen || contactOpen}
       >
         <span className="journey-fixed-copy__eyebrow">
           HIRE <i>•</i> TRAIN <i>•</i> DEPLOY
@@ -3178,135 +740,147 @@ function App() {
           <br />
           Shape Your <em>Future</em>
         </h1>
-        <p className="journey-fixed-copy__subtitle">
-          A company-led journey that turns emerging talent into industry-ready
-          technology professionals.
-        </p>
         <div
           className="journey-caption"
           key={activeCheckpoint.id}
           aria-live="polite"
           aria-atomic="true"
         >
-          <strong>{activeCheckpoint.title}</strong>
+          <small>Checkpoint {activeCheckpoint.id} of {checkpoints.length}</small>
+          <h2>{activeCheckpoint.title}</h2>
           <span>{activeCheckpoint.caption}</span>
+          {activeCheckpoint.technologies && (
+            <ul className="journey-technologies" aria-label="Key technologies">
+              {activeCheckpoint.technologies.map((technology) => (
+                <li key={technology}>{technology}</li>
+              ))}
+            </ul>
+          )}
           <button
             className="journey-details-link"
             ref={detailsLinkRef}
             onClick={() => setDetailsOpen(true)}
           >
-            Details <span aria-hidden="true">→</span>
+            {nextCheckpoint ? "Details" : "View regions and contact details"}{" "}
+            <span aria-hidden="true">→</span>
           </button>
         </div>
-        {activeSceneIndex === checkpoints.length - 1 ? (
-          <section
-            className="journey-final-card"
-            aria-label="Our Global Presence and contact information"
-          >
-            <div className="global-presence-card journey-final-card__presence">
-              <span className="global-presence-card__eyebrow">
-                OUR GLOBAL PRESENCE
-              </span>
-              <strong>Continuous Innovation, Global Impact</strong>
-            </div>
-            <div
-              className="global-regions journey-final-card__regions"
-              aria-label="17 global regions"
-            >
-              <div className="global-regions__heading">
-                <span>ORIGIN: {globalPresence.origin} · 17 REGIONS</span>
-              </div>
-              <div className="global-regions__grid">
-                {globalPresence.regions.map((region) => (
-                  <span className="global-region-chip" key={region}>
-                    {region}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div
-              className="journey-final-card__contact-details"
-              aria-label="KGS contact details"
-            >
-              <a href="tel:+919187980031">Ph +91 91879 80031</a>
-              <a href="tel:08023143355">Tel 080-2314 3355</a>
-              <a href="mailto:enquiry@kaizentrixglobal.com">
-                enquiry@kaizentrixglobal.com
-              </a>
-              <a
-                href="https://www.kaizentrixglobal.com"
-                target="_blank"
-                rel="noreferrer"
-              >
-                www.kaizentrixglobal.com
-              </a>
-            </div>
-            <div
-              className="journey-final-card__actions"
-              aria-label="Journey actions"
-            >
-              <a
-                className="journey-final-action is-primary"
-                href="https://www.kaizentrixglobal.com"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Explore KGS <span aria-hidden="true">↗</span>
-              </a>
-              <button
-                className="journey-final-action"
-                type="button"
-                onClick={() => {
-                  playbackPauseRef.current();
-                  if (navigateRef.current) {
-                    navigateRef.current(2 - activeSceneIndex, true, true);
-                  }
-                }}
-              >
-                Explore Career Opportunities <span aria-hidden="true">→</span>
-              </button>
-              <button
-                className="journey-final-action"
-                type="button"
-                onClick={() => setContactOpen(true)}
-              >
-                Contact Us <span aria-hidden="true">→</span>
-              </button>
-              <button
-                className="journey-final-action"
-                type="button"
-                aria-label={
-                  reduceMotion ? "Restart journey" : "Restart journey and play"
-                }
-                onClick={() => {
-                  autoplayRemainingRef.current = AUTOPLAY_SECONDS * 1000;
-                  setPlaybackEpoch((epoch) => epoch + 1);
-                  setIsPlaying(!reduceMotion);
-                  if (navigateRef.current) {
-                    navigateRef.current(0 - activeSceneIndex, true, false);
-                  }
-                }}
-              >
-                Restart journey <span aria-hidden="true">↻</span>
-              </button>
-            </div>
-          </section>
-        ) : (
+        {nextCheckpoint ? (
           <button
+            type="button"
             className="journey-start-button"
-            onClick={() => {
-              autoplayRemainingRef.current = AUTOPLAY_SECONDS * 1000;
-              setPlaybackEpoch((epoch) => epoch + 1);
-              setIsPlaying(!reduceMotion);
-              if (navigateRef.current) {
-                navigateRef.current(0 - activeSceneIndex, true, false);
-              }
-            }}
+            onClick={() => navigateRef.current?.(1, true)}
           >
-            Start Your Journey <span aria-hidden="true">→</span>
+            {activeSceneIndex === 0
+              ? "Start Your Journey"
+              : `Next: ${nextCheckpoint.title}`}
+            <span aria-hidden="true">?</span>
           </button>
+        ) : (
+          <div className="journey-conversion">
+            <a
+              className="journey-start-button"
+              href="mailto:enquiry@kaizentrixglobal.com?subject=Career%20opportunities%20at%20KGS"
+            >
+              Email KGS about careers <span aria-hidden="true">?</span>
+            </a>
+            <button
+              type="button"
+              className="journey-details-link"
+              onClick={() => {
+                setIsPlaying(true);
+                navigateRef.current?.(-activeSceneIndex, true);
+              }}
+            >
+              Restart journey <span aria-hidden="true">?</span>
+            </button>
+          </div>
         )}
       </div>
+
+      <footer className="journey-controls" inert={detailsOpen || contactOpen}>
+        <nav
+          className={`journey-timeline${autoplayActive ? " is-playing" : " is-paused"}`}
+          aria-label="Journey checkpoints"
+        >
+          <div
+            className="journey-timeline__steps"
+            style={{ "--step-count": timelineSteps.length }}
+          >
+            <div className="journey-timeline__line" aria-hidden="true">
+              <span style={{ transform: `scaleX(${timelineProgress})` }} />
+            </div>
+            {timelineSteps.map(({ label, Icon }, index) => {
+              const isActive = index === activeSceneIndex;
+              const isDone = index < activeSceneIndex;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  className={`journey-timeline__step${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}`}
+                  data-step-index={index}
+                  title={label}
+                  aria-label={`Go to checkpoint ${index + 1}: ${label}`}
+                  aria-current={isActive ? "step" : undefined}
+                  onClick={() => navigateRef.current?.(index - activeSceneIndex, true)}
+                >
+                  <span className="journey-timeline__icon">
+                    <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+                    {isActive && autoplayActive && (
+                      <svg
+                        className="journey-timeline__ring"
+                        viewBox="0 0 40 40"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx="20"
+                          cy="20"
+                          r="18"
+                          style={{
+                            animationDuration: `${activeSceneDurationSeconds}s`,
+                          }}
+                        />
+                      </svg>
+                    )}
+                  </span>
+                  <span className="journey-timeline__label">
+                    <span className="journey-timeline__label-full">{label}</span>
+                    <span className="journey-timeline__label-short">
+                      {shortTimelineLabels[index]}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        <div className="journey-floating-actions" role="group" aria-label="Contact KGS">
+          <a
+            className="journey-floating-actions__button journey-floating-actions__button--whatsapp"
+            href="https://wa.me/919187980031"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat with KGS on WhatsApp"
+          >
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.6 12.6 0 1 0 16 3.2Zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.4 10.4 0 1 1 16 26.1Zm5.7-7.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.3 3.5 5.5 4.8c.8.4 1.5.6 2 .7.8.2 1.6.2 2.2.1.7-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.4Z"
+              />
+            </svg>
+          </a>
+          <button
+            type="button"
+            className="journey-floating-actions__button journey-floating-actions__button--contact"
+            ref={contactButtonRef}
+            aria-label="Contact KGS"
+            onClick={() => setContactOpen(true)}
+          >
+            <MessageCircle size={21} aria-hidden="true" />
+          </button>
+        </div>
+      </footer>
 
       {detailsOpen && (
         <div
@@ -3335,7 +909,7 @@ function App() {
             <h2 id="journey-details-title" tabIndex={-1}>
               {activeDetails.title}
             </h2>
-            <div className="journey-details-section">
+            <div className={`journey-details-section${nextCheckpoint ? "" : " region-directory"}`}>
               <DetailItems items={activeDetails.items} />
             </div>
           </aside>
