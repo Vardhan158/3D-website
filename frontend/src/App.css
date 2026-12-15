@@ -2138,23 +2138,24 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 }
 .journey-timeline {
   min-width: 0;
-  padding: 8px 10px 10px;
+  padding: 10px 14px 12px;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
   scrollbar-color: #97afca transparent;
-  border: 1px solid #dce5ef;
-  border-radius: 12px;
+  border: 1px solid #d0deee;
+  border-radius: 16px;
   background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 6px 26px rgba(8, 36, 92, 0.1);
+  box-shadow: 0 8px 30px rgba(8, 36, 92, 0.12);
+  backdrop-filter: blur(12px);
 }
 .journey-timeline__steps {
-  --marker: 44px;
-  --marker-inset: 14px;
+  --marker: 42px;
+  --marker-inset: 24px;
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--step-count), minmax(0, 1fr));
-  min-width: calc(var(--step-count) * 96px);
+  min-width: calc(var(--step-count) * 92px);
   padding-top: var(--marker-inset);
 }
 .journey-timeline__line {
@@ -2165,7 +2166,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   height: 5px;
   overflow: hidden;
   border-radius: 99px;
-  background: #c5d3e2;
+  background: #d4e0ee;
 }
 .journey-timeline__line > span {
   display: block;
@@ -2173,25 +2174,69 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   height: 100%;
   transform: scaleX(0);
   transform-origin: left center;
-  background: #0056b3;
+  background: linear-gradient(90deg, #0056b3 0%, #65b32e 100%);
   transition: transform 850ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+.journey-timeline__walker {
+  position: absolute;
+  z-index: 10;
+  top: -2px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  color: #08245c;
+  background: #fff;
+  border: 2px solid #0056b3;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(8, 36, 92, 0.22);
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: left 850ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+.journey-timeline__walker.is-moving {
+  animation: walker-step 250ms ease-in-out infinite alternate;
+}
+@keyframes walker-step {
+  0% {
+    transform: translateX(-50%) translateY(0) rotate(-4deg);
+  }
+  100% {
+    transform: translateX(-50%) translateY(-3px) rotate(4deg);
+  }
 }
 .journey-timeline__step {
   position: relative;
   display: grid;
   justify-items: center;
   align-content: start;
-  gap: 13px;
-  min-height: 86px;
+  gap: 6px;
+  min-height: 84px;
   padding: 0 4px 4px;
   border: 0;
   border-radius: 12px;
   background: transparent;
   cursor: pointer;
+  transition: background 200ms ease;
+}
+.journey-timeline__step:hover {
+  background: rgba(0, 86, 179, 0.04);
 }
 .journey-timeline__step:focus-visible {
   outline: 3px solid #0056b3;
-  outline-offset: -2px;
+  outline-offset: 2px;
+}
+.journey-timeline__number {
+  color: #64748b;
+  font: 700 11px/1 Poppins, Arial, sans-serif;
+  letter-spacing: 0.05em;
+  transition: color 200ms ease;
+}
+.journey-timeline__step.is-active .journey-timeline__number {
+  color: #0056b3;
+}
+.journey-timeline__step.is-done .journey-timeline__number {
+  color: #65b32e;
 }
 .journey-timeline__icon {
   position: relative;
@@ -2200,9 +2245,25 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   height: var(--marker);
   place-items: center;
   border-radius: 50%;
-  color: #334e71;
-  background: #e3ebf4;
-  transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease;
+  color: #475569;
+  background: #e2e8f0;
+  transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+.journey-timeline__badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  background: #65b32e;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 .journey-timeline__step:hover .journey-timeline__icon {
   box-shadow: 0 0 0 4px #c5dcf5;
@@ -2210,19 +2271,20 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 .journey-timeline__ring {
   position: absolute;
   inset: -6px;
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   overflow: visible;
   transform: rotate(-90deg);
   pointer-events: none;
 }
 .journey-timeline__ring circle {
   fill: none;
-  stroke: #3b799c;
-  stroke-width: 2;
+  stroke: #0056b3;
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 113.1;
   stroke-dashoffset: 113.1;
+  filter: drop-shadow(0 0 4px rgba(0, 86, 179, 0.4));
   animation: timeline-ring-fill linear forwards;
 }
 .journey-timeline.is-paused .journey-timeline__ring circle {
@@ -2234,23 +2296,27 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   }
 }
 .journey-timeline__label {
-  color: #334e71;
-  font: 500 clamp(14px, 1vw, 16px)/1.25 Poppins, Arial, sans-serif;
+  color: #475569;
+  font: 500 clamp(12px, 0.85vw, 14px)/1.2 Poppins, Arial, sans-serif;
   text-align: center;
   text-wrap: balance;
+  transition: color 200ms ease, font-weight 200ms ease;
 }
 .journey-timeline__step.is-done .journey-timeline__icon {
   color: #fff;
   background: #0056b3;
 }
+.journey-timeline__step.is-done .journey-timeline__label {
+  color: #1e293b;
+}
 .journey-timeline__step.is-active .journey-timeline__icon {
-  transform: scale(1.14);
+  transform: scale(1.12);
   color: white;
-  background: #063e85;
-  box-shadow: 0 0 0 6px #d4e7fc;
+  background: #08245c;
+  box-shadow: 0 0 0 5px rgba(8, 36, 92, 0.15);
 }
 .journey-timeline__step.is-active .journey-timeline__label {
-  color: #063e85;
+  color: #08245c;
   font-weight: 700;
 }
 .journey-floating-actions {
