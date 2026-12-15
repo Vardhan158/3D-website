@@ -41,7 +41,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Python Full Stack",
     caption:
       "Build a web app that takes a customer request from a React form to a Django service.",
-    highlight: "Full Stack Stream 1 of 4",
+    highlight: "Python Web & Cloud Stream",
   },
   {
     id: 5,
@@ -50,7 +50,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Java Full Stack",
     caption:
       "Split an application into services so teams can release updates independently.",
-    highlight: "Full Stack Stream 2 of 4",
+    highlight: "Java Microservices Stream",
   },
   {
     id: 6,
@@ -59,7 +59,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "AI & ML",
     caption:
       "Build an assistant that finds answers in company documents and shows where they came from.",
-    highlight: "Full Stack Stream 3 of 4",
+    highlight: "AI & ML Engineering Stream",
   },
   {
     id: 7,
@@ -68,7 +68,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Data Engineering",
     caption:
       "Collect live events with Kafka and process them with Spark to produce reliable reports.",
-    highlight: "Full Stack Stream 4 of 4",
+    highlight: "Data Pipeline & Analytics Stream",
   },
   {
     id: 8,
@@ -76,7 +76,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "15 Days to Deploy",
     caption:
       "Practise a client call, write a project update and prepare for your first team meeting.",
-    highlight: "Intensive Workplace Readiness",
+    highlight: "Workplace Readiness Glimpse",
   },
   {
     id: 9,
