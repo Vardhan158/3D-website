@@ -842,15 +842,22 @@ function App() {
             {activeSceneIndex === 0
               ? "Start Your Journey"
               : `Next: ${nextCheckpoint.title}`}
-            <span aria-hidden="true">?</span>
+            <span aria-hidden="true">→</span>
           </button>
         ) : (
           <div className="journey-conversion">
-            <a
+            <button
+              type="button"
               className="journey-start-button"
+              onClick={() => setContactOpen(true)}
+            >
+              Connect with KGS <span aria-hidden="true">→</span>
+            </button>
+            <a
+              className="journey-start-button journey-start-button--secondary"
               href="mailto:enquiry@kaizentrixglobal.com?subject=Career%20opportunities%20at%20KGS"
             >
-              Email KGS about careers <span aria-hidden="true">?</span>
+              Email KGS Careers <span aria-hidden="true">↗</span>
             </a>
             <button
               type="button"
@@ -860,7 +867,7 @@ function App() {
                 navigateRef.current?.(-activeSceneIndex, true);
               }}
             >
-              Restart journey <span aria-hidden="true">?</span>
+              Replay the journey <span aria-hidden="true">↻</span>
             </button>
           </div>
         )}

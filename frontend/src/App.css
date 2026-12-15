@@ -2891,6 +2891,15 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   padding: 10px 18px;
   text-decoration: none;
 }
+.journey-start-button--secondary {
+  background: rgba(8, 36, 92, 0.08);
+  color: #08245c;
+  border: 1px solid rgba(8, 36, 92, 0.2);
+}
+.journey-start-button--secondary:hover {
+  background: rgba(8, 36, 92, 0.14);
+  color: #08245c;
+}
 .journey-conversion {
   display: flex;
   flex-wrap: wrap;
