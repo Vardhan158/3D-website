@@ -426,6 +426,9 @@ function App() {
           <div className="journey__entrance">
             <img
               src={HERO_IMAGE}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               alt="A graduate approaches the glass doors beneath the KGS sign at Kaizentrix Global Solutions."
             />
             {/* Coordinates follow the fascia in the original photograph. */}
