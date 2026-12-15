@@ -42,6 +42,8 @@ function buildFrames(main, reception, restScale, reverse) {
   const imageX = 0.72 * (W - imageW);
   const subjectX = parseFloat(getComputedStyle(reception).getPropertyValue("--subject-x")) / 100;
   const graduateX = RECEPTION_GRADUATE * imageW + subjectX * (W - imageW);
+  const [originX, originY] = reception.firstElementChild.style
+    .getPropertyValue("--camera-origin").split(" ").map(value => parseFloat(value) / 100);
 
   const halfW = ((DOORWAY.right - DOORWAY.left) / 2) * imageW;
   const halfH = ((DOORWAY.bottom - DOORWAY.top) / 2) * imageH;
@@ -83,8 +85,8 @@ function buildFrames(main, reception, restScale, reverse) {
       // Leave from wherever the CP02 ambient push had reached.
       const rest = (restScale - 1) * smooth(OPENED, WALKTHROUGH_MS, t);
       roomScale += rest;
-      roomX -= 0.65 * W * rest;
-      roomY -= 0.45 * H * rest;
+      roomX -= originX * W * rest;
+      roomY -= originY * H * rest;
     }
 
     const open = 101 * smooth(APPROACH, OPENED, t);

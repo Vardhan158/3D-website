@@ -218,6 +218,61 @@
 .global-scene__stage.is-ready .global-scene__fallback {
   opacity: 0;
 }
+#global-presence :is(.global-scene__fallback, .global-effects) {
+  position: absolute;
+  inset: 0 auto auto var(--subject-x);
+  translate: calc(-1 * var(--subject-x)) 0;
+  width: clamp(100cqw, calc(100cqh * 1672 / 941), 250cqw);
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 3/4) {
+  #global-presence { --subject-x: 71%; }
+  #global-presence .global-scene__fallback {
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+}
+.global-effects { z-index: 1; }
+.global-effects .sunlight { mask-image: radial-gradient(ellipse closest-side, black 60%, transparent); }
+.globe-routes {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  fill: none;
+  stroke: #fff6cc;
+  filter: drop-shadow(0 0 4px #ffb84e);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-current .globe-routes { display: block; }
+  .globe-routes path {
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: .09 2;
+    animation: globe-flight 1.25s ease-in-out var(--departure) both;
+  }
+  .globe-routes circle {
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: globe-arrival 1s ease-out calc(var(--departure) + 1s) both;
+  }
+  .global-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
+  .global-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) .globe-routes * {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes globe-flight {
+  from { stroke-dashoffset: .09; opacity: 0; }
+  12%, 88% { opacity: 1; }
+  to { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes globe-arrival {
+  from { transform: scale(.35); opacity: 0; }
+  18% { opacity: 1; }
+  to { transform: scale(2.5); opacity: 0; }
+}
 .global-scene__canvas {
   z-index: 1;
   display: block;
@@ -662,6 +717,25 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
   font-size: clamp(7px, 0.75vw, 10px);
   font-weight: 700;
 }
+.about-company-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.about-company-logo {
+  width: clamp(12px, 1.1vw, 18px);
+  height: clamp(12px, 1.1vw, 18px);
+  flex-shrink: 0;
+}
+.about-company-logo--infystrat {
+  color: #0056b3;
+}
+.about-company-logo--stratnex {
+  color: #65b32e;
+}
+.about-company-logo--gtv {
+  color: #d28e48;
+}
 .about-screen-card--group i {
   width: 1px;
   height: 13px;
@@ -802,82 +876,71 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
   line-height: 1.8;
 }
 
-.roadmap-layer {
-  top: 7%;
-  right: 6.5%;
-  width: 37%;
-  height: 34%;
-  z-index: 4;
-  transform: perspective(1000px) rotateY(-1deg) skewY(-1.5deg);
-  transform-origin: center;
+/* The artwork and its pin labels share one 1672 x 941 coordinate system. */
+.hire-scene__stage {
+  --map-width: max(100cqw, calc(100cqh * 1672 / 941));
+}
+main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) {
+  inset: 0 auto auto min(0px, calc(97% - .917 * var(--map-width)), calc(65% - .65 * var(--map-width)));
+  width: var(--map-width);
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  top: min(0px, calc(12% - .067536 * var(--map-width)));
   pointer-events: none;
 }
-
+.roadmap-layer {
+  container-type: inline-size;
+  z-index: 4;
+}
 .roadmap-step {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  max-width: 46%;
-  min-height: 24px;
-  padding: 5px 8px 5px 5px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 4px 12px rgba(8, 36, 92, 0.2);
+  translate: -50% -100%;
+  padding: .3cqw .48cqw;
+  border-radius: .3cqw;
+  background: white;
+  box-shadow: 0 2px 6px #08245c33;
   color: #08245c;
-  font-size: clamp(7px, 0.72vw, 10px);
+  font-size: .78cqw;
   font-weight: 650;
-  line-height: 1.15;
+  line-height: 1.2;
+  text-align: center;
   white-space: nowrap;
 }
-
-.roadmap-step b {
-  display: grid;
-  width: 17px;
-  height: 17px;
-  flex: 0 0 17px;
-  place-items: center;
-  border-radius: 50%;
-  background: #0056b3;
-  color: white;
-  font-size: 7px;
-}
-
-.roadmap-step--interview {
-  left: 1%;
-  bottom: 8%;
-}
-.roadmap-step--hired {
-  left: 20%;
-  bottom: 31%;
-}
-.roadmap-step--training {
-  left: 43%;
-  top: 30%;
-}
+.roadmap-step--interview { left: 63.94%; top: 25.95%; }
+.roadmap-step--hired { left: 71.77%; top: 20.55%; }
+.roadmap-step--training { left: 79.72%; top: 15.25%; }
 .roadmap-step--projects {
-  right: 0;
-  top: 3%;
-  max-width: 49%;
+  left: 87.05%;
+  top: 19.3%;
+  translate: -50% 0;
+  width: 8.6cqw;
   white-space: normal;
+  text-wrap: balance;
 }
 .roadmap-step--complete {
-  top: -2%;
-  right: -1%;
-  width: 28px;
-  height: 28px;
-  min-height: 28px;
-  justify-content: center;
-  border: 2px solid white;
+  left: 87.05%;
+  top: 13.6%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 1.86cqw;
+  aspect-ratio: 1;
+  padding: 0;
   border-radius: 50%;
   background: #25796e;
   color: white;
-  font-size: 17px;
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgba(8, 36, 92, 0.24);
 }
-
+.roadmap-step--complete svg { width: 75%; }
+@media (max-aspect-ratio: 3/2) {
+  .hire-scene__stage {
+    --map-width: min(311cqw, calc(100cqh * 1672 / 941));
+  }
+}
+@media (max-aspect-ratio: 9/16) {
+  main.journey-page #hire-train-deploy .hire-scene__fallback {
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+}
 .hire-scene__footer .journey__track {
   background: rgba(8, 36, 92, 0.28);
 }
@@ -909,49 +972,6 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
   }
   .hire-scene__copy p {
     font-size: 10px;
-  }
-  .roadmap-layer {
-    top: 8%;
-    right: 2%;
-    width: 46%;
-    height: 25%;
-  }
-  .roadmap-step {
-    gap: 3px;
-    min-height: 17px;
-    padding: 3px 4px 3px 3px;
-    border-radius: 3px;
-    font-size: 5px;
-  }
-  .roadmap-step b {
-    width: 11px;
-    height: 11px;
-    flex-basis: 11px;
-    font-size: 5px;
-  }
-  .roadmap-step--interview {
-    left: 0;
-    bottom: 7%;
-  }
-  .roadmap-step--hired {
-    left: 18%;
-    bottom: 30%;
-  }
-  .roadmap-step--training {
-    left: 39%;
-    top: 30%;
-  }
-  .roadmap-step--projects {
-    max-width: 50%;
-  }
-  .roadmap-step--complete {
-    top: -2%;
-    right: -1%;
-    width: 19px;
-    height: 19px;
-    min-height: 19px;
-    padding: 0;
-    font-size: 12px;
   }
 }
 
@@ -1024,6 +1044,53 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
 }
 .deployment-scene__stage.is-ready .deployment-scene__fallback {
   opacity: 0;
+}
+#deployment :is(.deployment-effects, .deployment-scene__fallback) {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: clamp(100cqw, calc(100cqh * 1671 / 941), 175cqw);
+  aspect-ratio: 1671 / 941;
+  height: auto;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 9/10) {
+  #deployment .deployment-scene__fallback {
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+}
+.deployment-effects { z-index: 1; }
+.deployment-effects .sunlight {
+  mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
+}
+.calendar-marks {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #748529;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #deployment.is-current .calendar-marks { display: block; }
+  .calendar-marks path {
+    animation: roadmap-check .17s ease-out var(--mark-at) both;
+  }
+  .calendar-marks path + path {
+    animation-delay: calc(var(--mark-at) + .16s);
+  }
+  #deployment.is-current .deployment-check i {
+    animation: roadmap-arrive .38s ease-out var(--tick-at, .75s) both;
+  }
+  .deployment-check:nth-child(2) { --tick-at: 1.43s; }
+  .deployment-check:nth-child(3) { --tick-at: 2.11s; }
+  .deployment-check:nth-child(4) { --tick-at: 2.79s; }
+  #deployment .deployment-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
+  #deployment .deployment-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) :is(.calendar-marks path, .deployment-check i) {
+    animation-play-state: paused !important;
+  }
 }
 .deployment-scene__canvas {
   z-index: 1;
@@ -1347,6 +1414,49 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
 }
 .culture-scene__stage.is-ready .culture-scene__fallback {
   opacity: 0;
+}
+#life-at-kgs :is(.culture-scene__fallback, .talk-art) {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: clamp(100cqw, calc(100cqh * 1672 / 941), 177cqw);
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  #life-at-kgs .culture-scene__fallback {
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+}
+@media (max-width: 768px) and (max-aspect-ratio: 1/2) {
+  #life-at-kgs .scene-notes { top: 60cqw; }
+}
+.talk-art { z-index: 1; }
+.talk-art .sunlight { mask-image: radial-gradient(ellipse closest-side, black 65%, transparent); }
+.talk-art .spot--lineRun path { stroke-width: 10; stroke-dasharray: 12 120; }
+.talk-slide { display: block; width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  #life-at-kgs.is-current .talk-slide g {
+    transform-box: fill-box;
+    animation: talk-title .9s ease-out .4s both;
+  }
+  #life-at-kgs.is-current .talk-slide rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: talk-beat var(--beat) ease-in-out infinite alternate;
+  }
+  #life-at-kgs .culture-scene__stage:has([data-playing="false"], [data-hidden="true"]),
+  #life-at-kgs .talk-art:is([data-playing="false"], :has([data-hidden="true"])) .talk-slide * {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes talk-title {
+  from { opacity: 0; clip-path: inset(-10% 100% -10% -5%); }
+  to { opacity: 1; clip-path: inset(-10% -5% -10% -5%); }
+}
+@keyframes talk-beat {
+  from { transform: scaleY(.3); }
+  to { transform: scaleY(1.12); }
 }
 .culture-scene__canvas {
   z-index: 1;
@@ -1820,10 +1930,94 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
     top: 56%;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .achievement-scene.is-current .achievement-confirmation {
-    animation: confirmation-in 480ms ease-out 320ms both;
+.assignment-effects {
+  position: absolute;
+  width: max(100cqw, calc(100cqh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  top: 12%;
+  left: var(--subject-x);
+  translate: calc(-1 * var(--subject-x)) -12%;
+  pointer-events: none;
+}
+.assignment-effects .sunlight { mask-image: radial-gradient(ellipse closest-side, black 55%, transparent); }
+.assignment-effects .spot--shimmer::before { animation-iteration-count: 1; animation-fill-mode: both; }
+.phone-alert, .assignment-seal i { display: none; }
+.assignment-seal {
+  position: relative;
+  width: fit-content;
+  margin: auto;
+}
+.assignment-seal svg { display: block; }
+@media (max-width: 768px) and (orientation: portrait) {
+  #talent-achievements .achievement-confirmation {
+    left: 5%;
+    right: auto;
+    width: 43%;
+    top: 43%;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-current .phone-alert {
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke: #baffea;
+    stroke-width: 3;
+  }
+  .phone-alert circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: phone-ping 1.2s ease-out .4s both;
+  }
+  .phone-alert circle + circle { animation-delay: .78s; }
+  .achievement-scene.is-current .achievement-confirmation {
+    animation: confirmation-in .4s ease-out 1s both;
+  }
+  .is-current .assignment-seal circle {
+    stroke-dasharray: 64;
+    animation: seal-ring .7s ease-out 1s both;
+  }
+  .is-current .assignment-seal path {
+    stroke-dasharray: 16;
+    animation: seal-check .42s ease-out 1.6s both;
+  }
+  .is-current .assignment-seal i {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .assignment-seal i::before {
+    content: "";
+    display: block;
+    margin: auto;
+    width: 3px;
+    height: 8px;
+    border-radius: 4px;
+    background: #f2cf87;
+    animation: seal-ray .85s ease-out 1.94s both;
+  }
+  .assignment-seal i:nth-child(even)::before { background: #a2e4c2; animation-delay: 2.05s; }
+  .achievement-scene.is-current .achievement-confirmation h2 {
+    animation: confirmation-in .55s ease-out 2.15s both;
+  }
+  .achievement-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
+  .achievement-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) *::before,
+  .achievement-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) * {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes phone-ping {
+  from { opacity: 0; transform: scale(.8); }
+  16% { opacity: .8; }
+  to { opacity: 0; transform: scale(2.05); }
+}
+@keyframes seal-ring { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
+@keyframes seal-check { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+@keyframes seal-ray {
+  from { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-26px) scale(.45); }
 }
 @keyframes confirmation-in {
   from {
@@ -2143,7 +2337,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   gap: clamp(12px, 1.5vw, 24px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-.journey-controls :is(.journey-timeline__label, .journey-timeline__number) {
+.journey-controls .journey-timeline__label {
   text-shadow: 0 0 5px white, 0 0 2px white;
 }
 .journey-timeline {
@@ -2158,6 +2352,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 .journey-timeline__steps {
   --marker: 42px;
   --marker-inset: 24px;
+  --step-padding: 4px;
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--step-count), minmax(0, 1fr));
@@ -2166,7 +2361,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 }
 .journey-timeline__line {
   position: absolute;
-  top: calc(var(--marker-inset) + var(--marker) / 2);
+  top: calc(var(--marker-inset) + var(--step-padding) + var(--marker) / 2);
   transform: translateY(-50%);
   inset-inline: calc(50% / var(--step-count));
   height: 5px;
@@ -2219,7 +2414,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   gap: 6px;
   min-height: 84px;
   min-width: 44px;
-  padding: 4px 6px;
+  padding: var(--step-padding) 6px;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -2232,18 +2427,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 .journey-timeline__step:focus-visible {
   outline: 3px solid #0056b3;
   outline-offset: 2px;
-}
-.journey-timeline__number {
-  color: #64748b;
-  font: 700 11px/1 Poppins, Arial, sans-serif;
-  letter-spacing: 0.05em;
-  transition: color 200ms ease;
-}
-.journey-timeline__step.is-active .journey-timeline__number {
-  color: #0056b3;
-}
-.journey-timeline__step.is-done .journey-timeline__number {
-  color: #65b32e;
 }
 .journey-timeline__icon {
   position: relative;
@@ -3118,6 +3301,158 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
 .achievement-scene { --subject-x: 53%; }
 .training-scene__image { object-position: 55% 20%; }
 
+/* Training photos use the same source dimensions. */
+.training-effects {
+  position: absolute;
+  width: max(100cqw, calc(100cqh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  left: 55%;
+  top: 20%;
+  translate: -55% -20%;
+  pointer-events: none;
+}
+.training-scene__stage:has([data-playing="false"], [data-hidden="true"]) {
+  animation-play-state: paused !important;
+}
+#data-engineering { --training-width: 144cqw; }
+#ai-ml { --training-width: 175cqw; }
+:is(#java-full-stack, #ai-ml, #data-engineering) :is(.training-scene__image, .training-effects) {
+  position: absolute;
+  width: clamp(100cqw, calc(100cqh * 1672 / 941), var(--training-width, 200cqw));
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  left: 100%;
+  top: 0;
+  translate: -100% 0;
+}
+@media (max-aspect-ratio: 8/9) {
+  :is(#java-full-stack, #ai-ml, #data-engineering) .training-scene__image {
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+}
+@media (min-aspect-ratio: 8/9) {
+  #data-engineering :is(.training-scene__image, .training-effects) {
+    width: clamp(74cqw, calc(155cqw - 900px), 91cqw);
+    top: 50%;
+    translate: -100% -50%;
+  }
+  #data-engineering .training-scene__image {
+    mask-image: linear-gradient(90deg, transparent, black 24%),
+      linear-gradient(transparent, black 6%, black 90%, transparent);
+    mask-composite: intersect;
+  }
+}
+#data-engineering .sunlight, #ai-ml .sunlight, #java-full-stack .sunlight {
+  mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
+}
+.service-flow, .neural-flow, .pipeline-flow {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-current :is(.service-flow, .neural-flow, .pipeline-flow) { display: block; }
+  :is(.neural-flow, .pipeline-flow) path {
+    fill: none;
+    stroke: #a5ffff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: .23 2;
+    filter: drop-shadow(0 0 3px #13ccff);
+    animation: service-signal .72s linear var(--signal) both;
+  }
+  :is(.neural-flow, .pipeline-flow) .learning-curve {
+    stroke: #afffe3;
+    stroke-dasharray: 1;
+    animation: trace-learning-curve 1.45s ease-in-out 2.45s both;
+  }
+  :is(.neural-flow, .pipeline-flow) circle {
+    fill: white;
+    filter: drop-shadow(0 0 7px #95ffed);
+    animation: service-flash .8s ease-out var(--signal) both;
+  }
+  .pipeline-flow g:has(> path:only-child) path {
+    animation-duration: .36s;
+  }
+  .pipeline-flow .learning-curve {
+    animation-delay: 3.35s;
+    animation-duration: 1.15s;
+    stroke: #23886d;
+  }
+  .pipeline-flow rect {
+    fill: white;
+    animation: service-flash .7s ease-out var(--signal) both;
+  }
+  .neural-flow .reply-dot {
+    animation: typing-dot .65s ease-in-out var(--signal) 2 both;
+  }
+  .service-flow path {
+    fill: none;
+    stroke: #86fbff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: .23 2;
+    filter: drop-shadow(0 0 3px #0098ee);
+    animation: service-signal .85s linear var(--signal) both;
+  }
+  .service-flow g:has(path:nth-child(3)) path:not(:first-child) {
+    animation-delay: calc(var(--signal) + .35s);
+    animation-duration: .62s;
+  }
+  .service-flow ellipse {
+    fill: white;
+    filter: blur(6px);
+    animation: service-flash 1s ease-out var(--signal, .35s) both;
+  }
+  .training-effects:is([data-playing="false"], :has([data-hidden="true"])) :is(.service-flow, .neural-flow, .pipeline-flow) * {
+    animation-play-state: paused;
+  }
+}
+@keyframes trace-learning-curve {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes typing-dot {
+  0%, 100% { opacity: 0; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+@keyframes service-signal {
+  from { stroke-dashoffset: .23; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  to { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes service-flash {
+  0%, 100% { opacity: 0; }
+  32% { opacity: .65; }
+}
+.spot--steam {
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 45%, black 90%, transparent);
+}
+.spot--steam path {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 6;
+  filter: blur(3px);
+  animation: steam-rise 3s ease-in-out infinite;
+}
+.spot--steam path + path { animation-delay: -1.5s; }
+@keyframes steam-rise {
+  from { opacity: 0; transform: translateY(72px); }
+  40% { opacity: .48; }
+  to { opacity: 0; transform: translate(7px, -42px); }
+}
+#python-full-stack .sunlight {
+  mask-image: radial-gradient(ellipse closest-side, black 65%, transparent);
+}
+#python-full-stack .spot--lineRun path {
+  stroke-width: 10;
+  stroke-dasharray: 12 120;
+  filter: drop-shadow(0 0 3px #ffd292);
+}
+
 /* Crop the sign and photograph as one 16:9 image. */
 .journey__stage .journey__entrance {
   inset: 0 auto auto 72%;
@@ -3129,8 +3464,7 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
 .journey-controls {
   background: transparent;
 }
-.journey-controls .journey-timeline__step .journey-timeline__label,
-.journey-controls .journey-timeline__step .journey-timeline__number {
+.journey-controls .journey-timeline__step .journey-timeline__label {
   color: white;
   text-shadow: 0 1px 4px #061930, 0 0 8px #061930;
 }
@@ -3254,7 +3588,7 @@ main.journey-page::after {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .journey-scene.is-current > div[class$="__stage"] {
+  .journey-scene.is-current > div[class$="__stage"]:not([data-camera]) {
     animation: camera-push var(--shot-duration) ease-out both;
     transform-origin: 65% 45%;
   }
@@ -3267,9 +3601,12 @@ main.journey-page::after {
 
 /* The reception display sits above the graduate's head in the artwork. */
 .about-kgs .about-screen {
-  top: 14%;
-  right: 7%;
-  width: 35%;
+  top: 15%;
+  left: 76%;
+  right: auto;
+  translate: -50% 0;
+  width: min(33%, 81cqw);
+  container-type: inline-size;
   height: 18%;
   justify-content: center;
   padding: 0;
@@ -3286,18 +3623,10 @@ main.journey-page::after {
   box-shadow: none;
 }
 .about-kgs .about-screen-card span {
-  font-size: 1.32cqw;
+  font-size: 3.85cqw;
 }
 .about-kgs .about-screen-card .about-screen-card__number {
-  font-size: 2.6cqw;
-}
-@container (max-width: 640px) {
-  .about-kgs .about-screen-card--group {
-    display: none;
-  }
-  .about-kgs .about-screen-card span {
-    font-size: 2cqw;
-  }
+  font-size: 7.6cqw;
 }
 
 
@@ -3317,7 +3646,7 @@ main.journey-page.is-walking > #about-kgs { z-index: 2; }
 .is-walking :is(#arrival, #about-kgs) > div { animation: none !important; }
 .is-walking > :is(#arrival, #about-kgs),
 .is-walking > #about-kgs > div { transform-origin: 0 0; }
-.is-walking > #arrival > div { transform-origin: 65% 45%; }
+.is-walking > #arrival > div { transform-origin: var(--camera-origin); }
 /* Let the camera pan onto artwork that the resting crop hides. */
 main.journey-page.is-walking > #arrival,
 main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visible; }
@@ -3371,5 +3700,358 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 @media (max-aspect-ratio: 1/1) {
   #about-kgs { --subject-x: 85%; }
-  #about-kgs .about-screen { right: 37%; width: 58%; }
+  #about-kgs .about-screen { left: max(76%, calc(85% - 35cqw)); }
+}
+
+/* Keep CP01 highlights inside the photograph, independent of the fixed copy. */
+.arrival-trace { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .journey-page:not(.is-walking) #arrival.is-current {
+    .arrival-glint {
+      animation: arrival-light-pass 2.35s linear infinite;
+    }
+
+    .arrival-trace {
+      stroke-dasharray: 1;
+      animation: arrival-sign-line 2.35s ease-in-out infinite;
+    }
+    [data-playing="false"] :is(.arrival-glint, .arrival-trace) {
+      animation-play-state: paused;
+    }
+  }
+}
+@keyframes arrival-light-pass {
+  from { transform: translateX(35px); }
+  to { transform: translateX(510px); }
+}
+
+@keyframes arrival-sign-line {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  20% { opacity: 1; }
+  82% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.scene-effects { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .journey-page:not(.is-walking) .is-current > [data-camera] {
+    animation: scene-push var(--camera-time) linear both;
+    transform-origin: var(--camera-origin);
+  }
+  .journey-page:not(.is-walking) .is-current .scene-effects {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+}
+@keyframes scene-push {
+  from { transform: translateZ(0) scale(1); }
+  to { transform: translateZ(0) scale(var(--camera-scale)); }
+}
+.spot, .sunlight { position: absolute; }
+.spot--glow {
+  background: radial-gradient(ellipse closest-side, #ffbf69, transparent);
+  mix-blend-mode: screen;
+  animation: lobby-light 3.8s ease-in-out infinite alternate;
+}
+@keyframes lobby-light {
+  from { opacity: .09; }
+  to { opacity: .36; }
+}
+.spot--shimmer, .sunlight {
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+.spot--shimmer { clip-path: polygon(0 6%,100% 0,100% 100%,0 98%); }
+.spot--shimmer::before, .sunlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(113deg, transparent 30%, #fff9de 49%, transparent 56%, #fff 59%, transparent 61%);
+  opacity: .21;
+  animation: glass-pass 2.5s ease-in-out infinite;
+}
+.sunlight::before {
+  background: linear-gradient(120deg, transparent, #ffedba, transparent);
+  opacity: .08;
+  animation: glass-pass 7s linear -2s infinite;
+}
+@keyframes glass-pass {
+  from { transform: translateX(-100%); }
+  85%, to { transform: translateX(100%); }
+}
+.spot--sway {
+  transform-origin: right 90%;
+  filter: blur(2px);
+  opacity: .84;
+  animation: palm 4s ease-in-out infinite alternate;
+}
+.spot--sway + .spot--sway {
+  filter: blur(5px);
+  animation-duration: 5.3s;
+  animation-delay: -4s;
+}
+@keyframes palm {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+.sunlight i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff8da;
+  box-shadow: 0 0 5px 1px #ffe59c;
+  animation: mote linear infinite;
+}
+@keyframes mote {
+  0%, 100% { opacity: 0; }
+  35%, 65% { opacity: .72; }
+  to { transform: translate3d(18px,-12vh,0); }
+}
+.scene-effects[data-hidden="true"] *,
+.scene-effects[data-hidden="true"] *::before,
+[data-playing="false"] .scene-effects *,
+[data-playing="false"] .scene-effects *::before,
+.journey__stage:has([data-playing="false"], [data-hidden="true"]) {
+  animation-play-state: paused !important;
+}
+
+/* Follow the visible right edge of the 72%-aligned cover crop. */
+#arrival .spot--sway {
+  left: auto !important;
+  right: calc(28% - 28cqw - 2%);
+}
+#arrival .spot--sway + .spot--sway {
+  right: calc(28% - 28cqw - 3%);
+}
+@media (max-aspect-ratio: 1/1) {
+  #arrival .spot--sway { width: 17cqw !important; height: 6% !important; }
+  #arrival .spot--sway + .spot--sway { width: 32cqw !important; }
+  #arrival .spot--glow { width: 13% !important; height: 17% !important; }
+}
+
+/* Match the reception photo's cover dimensions and object-position. */
+.reception-motion, .reception-board {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: max(100cqw, calc(100cqh * 1671 / 941));
+  aspect-ratio: 1671 / 941;
+  left: var(--subject-x);
+  top: 12%;
+  translate: calc(-1 * var(--subject-x)) -12%;
+}
+.reception-board { z-index: 3; }
+.about-kgs .about-screen-card .board-letter {
+  font: inherit;
+  color: inherit;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey-page:not(.is-walking) #about-kgs.is-current .reception-board :is(.board-letter, i) {
+    animation: board-write 80ms ease-out var(--write-at) both;
+  }
+  .is-walking #about-kgs.is-current .about-screen { visibility: hidden; }
+  .reception-board[data-playing="false"] :is(.board-letter, i),
+  .reception-motion:has([data-hidden="true"]) ~ .reception-board :is(.board-letter, i) {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes board-write {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.spot--screenPulse {
+  background: radial-gradient(ellipse, white, #e2f6ff);
+  mix-blend-mode: screen;
+  animation: screen-pulse 2.5s ease-in-out infinite;
+}
+@keyframes screen-pulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: .45; }
+}
+.spot--lineRun path {
+  fill: none;
+  stroke: white;
+  stroke-width: .24;
+  stroke-linecap: round;
+  stroke-dasharray: 3 105;
+  filter: drop-shadow(0 0 3px white);
+  animation: desk-highlight 3.8s ease-in-out 1s both;
+}
+@keyframes desk-highlight {
+  from { stroke-dashoffset: 4; opacity: 0; }
+  12%, 88% { opacity: .9; }
+  to { stroke-dashoffset: -101; opacity: 0; }
+}
+.about-kgs__stage:has([data-playing="false"], [data-hidden="true"]) {
+  animation-play-state: paused !important;
+}
+.reception-motion .sunlight::before {
+  display: none;
+}
+
+.roadmap-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  display: none;
+}
+.roadmap-route mask { fill: black; }
+.roadmap-trail {
+  --start: 1000px;
+  stroke: #7aece1;
+  stroke-width: 3;
+  stroke-dasharray: 1000;
+  opacity: .8;
+}
+.roadmap-light {
+  --start: 0px;
+  stroke: white;
+  stroke-width: 9;
+  stroke-dasharray: .01 2000;
+  filter: drop-shadow(0 0 4px #53fff3);
+}
+/* Each 900ms leg reaches the next pin as its label appears. */
+@keyframes follow-road {
+  from { stroke-dashoffset: var(--start); }
+  33.333% { stroke-dashoffset: calc(var(--start) - 354px); }
+  66.667% { stroke-dashoffset: calc(var(--start) - 631px); }
+  to { stroke-dashoffset: calc(var(--start) - 1000px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hire-scene.is-current .roadmap-route { display: block; }
+  .hire-scene.is-current .roadmap-route use {
+    animation: follow-road 2.7s linear .45s both;
+  }
+  .hire-scene.is-current .roadmap-step {
+    animation: roadmap-arrive .62s cubic-bezier(.2,.75,.3,1) var(--reveal, .45s) both;
+  }
+  .roadmap-step--hired { --reveal: 1.35s; }
+  .roadmap-step--training { --reveal: 2.25s; }
+  .roadmap-step--projects { --reveal: 3.15s; }
+  .roadmap-step--complete { --reveal: 4s; }
+  .hire-scene.is-current .roadmap-step--complete path {
+    stroke-dasharray: 1;
+    animation: roadmap-check .5s ease-out 4.25s both;
+  }
+  .hire-scene.is-current .roadmap-layer[data-playing="false"] * {
+    animation-play-state: paused;
+  }
+}
+@keyframes roadmap-arrive {
+  from { opacity: 0; transform: translateY(10px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes roadmap-check {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Keep the sign and frame reflections in the Hall of Fame photo coordinates. */
+#hall-of-fame :is(.fame-scene__fallback, .hall-art) {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: clamp(100cqw, calc(100cqh * 1672 / 941), 169cqw);
+  height: auto;
+  aspect-ratio: 1672 / 941;
+  pointer-events: none;
+}
+.hall-art { z-index: 3; container-type: inline-size; }
+.hall-art .sunlight { mask-image: radial-gradient(ellipse closest-side, black 60%, transparent); }
+.hall-art .fame-sign {
+  inset: 14% auto auto 70.3%;
+  transform: translate(-50%, -50%) skewY(-4deg);
+  width: max-content;
+  height: auto;
+  padding: .6cqw 2cqw;
+  font-size: 2.6cqw;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.hall-art .fame-sign span { font-size: .88em; margin-left: .8cqw; }
+.hall-frames {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.hall-frames rect {
+  opacity: 0;
+  fill: #ffeaa632;
+  stroke: #ffe9af;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px #ffbd4d);
+}
+@media (min-width: 769px) {
+  #hall-of-fame .deployment-gallery {
+    top: 47%;
+    max-height: 32%;
+    bottom: auto;
+  }
+  #hall-of-fame .deployment-gallery:has(.deployment-dedication) {
+    top: 62%;
+    width: min(39cqw, 570px);
+    max-height: 17cqh;
+  }
+  #hall-of-fame .deployment-dedication {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: center;
+    column-gap: 12px;
+    text-align: left;
+  }
+  #hall-of-fame .deployment-dedication svg { grid-row: span 2; }
+  #hall-of-fame .deployment-dedication h2 { font-size: 17px; margin: 0; }
+  #hall-of-fame .deployment-dedication p { font-size: 14px; }
+}
+@media (max-width: 768px) {
+  #hall-of-fame .deployment-gallery {
+    top: min(62cqw, 35cqh);
+    bottom: auto;
+    max-height: 15cqh;
+  }
+  #hall-of-fame .deployment-dedication {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 10px;
+    text-align: left;
+  }
+  #hall-of-fame .deployment-dedication svg { grid-row: span 2; }
+  #hall-of-fame .deployment-dedication h2 { margin: 0; font-size: 14px; }
+  #hall-of-fame .deployment-dedication p { margin: 0; font-size: 12px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  #hall-of-fame .fame-scene__fallback {
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hall-of-fame.is-current .hall-frames rect { animation: hall-light 1.15s ease-in-out var(--frame-delay) both; }
+  #hall-of-fame.is-current .hall-frames g + g > rect { animation-delay: calc(var(--frame-delay) + .25s); }
+  #hall-of-fame.is-current .fame-sign::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, #fff0b96b, transparent 65%);
+    animation: glass-pass 2s ease-in-out .3s both;
+  }
+  #hall-of-fame.is-current .deployment-gallery {
+    animation: roadmap-arrive .65s ease-out .45s both;
+  }
+  #hall-of-fame .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
+  #hall-of-fame .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) :is(.deployment-gallery, rect),
+  #hall-of-fame .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) .fame-sign::after {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes hall-light {
+  0%, 100% { opacity: 0; }
+  45% { opacity: .95; }
 }

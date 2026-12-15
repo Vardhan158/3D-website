@@ -1,4 +1,5 @@
 import { playWalkthrough } from "./walkthrough";
+import { SceneEffects, cameraStyle } from "./SceneEffects";
 import { useEffect, useRef, useState } from "react";
 import {
   Award,
@@ -68,16 +69,164 @@ function DetailItems({ items }) {
   );
 }
 
-function TrainingScene({ id, label, src, alt }) {
+function BoardText({ children, start, className }) {
+  return (
+    <span className={className} aria-label={children}>
+      {Array.from(children, (letter, index) => (
+        <span key={index} className="board-letter" aria-hidden="true"
+          style={{ "--write-at": `${start + index * 48}ms` }}>
+          {letter}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function ServiceFlow() {
+  return (
+    <svg className="service-flow" viewBox="0 0 1672 941" aria-hidden="true">
+      <ellipse cx="1484" cy="335" rx="35" ry="15" transform="rotate(-7 1484 335)" />
+      <g style={{ "--signal": ".85s" }}>
+        <path pathLength="1" d="M1481 357L1475 409" />
+        <path pathLength="1" d="M1478 381L1401 386Q1397 386 1396 390L1394 411" />
+        <path pathLength="1" d="M1478 381L1566 376Q1571 376 1570 381L1567 405" />
+      </g>
+      <g style={{ "--signal": "1.55s" }}>
+        <ellipse cx="1472" cy="436" rx="24" ry="17" />
+        <ellipse cx="1391" cy="437" rx="21" ry="16" />
+        <ellipse cx="1565" cy="435" rx="27" ry="18" />
+      </g>
+      <g style={{ "--signal": "2s" }}>
+        <path pathLength="1" d="M1440 436H1420" />
+        <path pathLength="1" d="M1504 435H1527" />
+      </g>
+      <g style={{ "--signal": "2.65s" }}>
+        <path pathLength="1" d="M1469 458L1464 513" />
+        <path pathLength="1" d="M1467 484L1398 482Q1394 482 1394 486L1390 510" />
+        <path pathLength="1" d="M1467 484L1549 486Q1553 486 1552 491L1549 517" />
+      </g>
+      <g style={{ "--signal": "3.4s" }}>
+        <ellipse cx="1387" cy="533" rx="21" ry="14" />
+        <ellipse cx="1461" cy="538" rx="25" ry="15" />
+        <ellipse cx="1547" cy="544" rx="28" ry="16" />
+      </g>
+    </svg>
+  );
+}
+
+// Node centres on the 1672 × 941 glass display photograph.
+const networkLayers = [
+  [[1094, 260], [1096, 303], [1097, 345]],
+  [[1153, 223], [1157, 281], [1158, 339]],
+  [[1239, 189], [1241, 261], [1242, 333]],
+  [[1351, 243], [1352, 303]],
+];
+
+function NeuralFlow() {
+  return (
+    <svg className="neural-flow" viewBox="0 0 1672 941" aria-hidden="true">
+      {networkLayers.map((nodes, layer) => (
+        <g key={layer} style={{ "--signal": `${.45 + layer * .65}s` }}>
+          {nodes.map(([x, y], index) => (
+            <g key={x}>
+              {networkLayers[layer + 1]?.map(([endX, endY], target) => (
+                Math.abs(target - index) <= 1 && (
+                  <path key={endX} d={`M${x} ${y}L${endX} ${endY}`} pathLength="1" />
+                )
+              ))}
+              <circle cx={x} cy={y} r={layer === 0 ? 8 : 11} />
+            </g>
+          ))}
+        </g>
+      ))}
+      <path className="learning-curve" pathLength="1"
+        d="M1346 507 L1382 481 1411 462 1442 444 1482 421 1525 404 1573 392 1623 383" />
+      <circle cx="1623" cy="383" r="8" style={{ "--signal": "3.85s" }} />
+      {[1382, 1393, 1404].map((x, i) => (
+        <circle key={x} className="reply-dot" cx={x} cy={658 + i} r="4"
+          style={{ "--signal": `${3.25 + i * .16}s` }} />
+      ))}
+    </svg>
+  );
+}
+
+// The three inputs converge on the processor, then feed the report panel.
+const pipelineStages = [
+  [.45, ["M1118 264H1127Q1140 264 1140 279V318Q1140 330 1153 330",
+    "M1118 400H1127Q1140 400 1140 386V343Q1140 331 1153 331"]],
+  [.78, ["M1118 332L1154 331"]],
+  [1.35, ["M1206 329L1218 328"]],
+  [1.8, ["M1270 326L1283 325"]],
+  [2.25, ["M1338 322L1352 321"]],
+  [2.7, ["M1411 317L1436 315"]],
+  [3, ["M1429 315V241Q1429 230 1437 226", "M1429 318V386Q1429 396 1437 400"]],
+];
+
+function PipelineFlow() {
+  return (
+    <svg className="pipeline-flow" viewBox="0 0 1672 941" aria-hidden="true">
+      {pipelineStages.map(([time, paths]) => (
+        <g key={time} style={{ "--signal": `${time}s` }}>
+          {paths.map(d => <path key={d} d={d} pathLength="1" />)}
+        </g>
+      ))}
+      {[[1089, 266, .2], [1090, 331, .45], [1090, 399, .2], [1181, 330, 1],
+        [1244, 327, 1.5], [1311, 323, 1.95], [1381, 319, 2.4]].map(([x, y, time]) => (
+        <circle key={y} cx={x} cy={y} r="23" style={{ "--signal": `${time}s` }} />
+      ))}
+      <path className="learning-curve" pathLength="1"
+        d="M1456 253 C1480 200 1486 256 1507 218 S1544 235 1565 194 Q1582 163 1600 171" />
+      {[16, 27, 43, 58].map((height, i) => (
+        <rect key={height} x={1456 + i * 19.3} y={338 - height} width="13" height={height}
+          style={{ "--signal": `${3.55 + i * .18}s` }} />
+      ))}
+    </svg>
+  );
+}
+
+// Follow the six arcs already drawn on the 1672 × 941 globe.
+const globeRoutes = [
+  [1276, 171, "M1198 232 Q1238 171"],
+  [1307, 331, "M1206 247 Q1288 260"],
+  [1068, 116, "M1175 222 Q1156 125"],
+  [1069, 303, "M1170 243 Q1114 254"],
+  [886, 301, "M1169 241 C1070 216 948 250"],
+  [837, 167, "M1171 235 C1072 173 927 137"],
+];
+
+function GlobeRoutes() {
+  return (
+    <svg className="globe-routes" viewBox="0 0 1672 941" aria-hidden="true">
+      {globeRoutes.map(([x, y, arc], i) => (
+        <g key={x} style={{ "--departure": `${.55 + i * .78}s` }}>
+          <path d={`${arc} ${x} ${y}`} pathLength="1" />
+          <circle cx={x} cy={y} r="8" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function TrainingScene({ id, label, src, alt, motion, active, playing, children }) {
   return (
     <section
       className="training-scene"
       id={id}
       aria-label={label}
     >
-      <div className="training-scene__stage">
+      <div
+        className="training-scene__stage"
+        data-camera={motion ? "" : undefined}
+        style={motion && cameraStyle(motion)}
+      >
         <div className="training-scene__art">
           <img className="training-scene__image" src={src} alt={alt} />
+          {motion && (
+            <div className="training-effects" data-playing={playing}>
+              {children}
+              {active && <SceneEffects checkpoint={motion.id} />}
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -465,8 +614,8 @@ function App() {
         id="arrival"
         aria-label="Checkpoint 1: Journey Begins"
       >
-        <div className="journey__stage">
-          <div className="journey__entrance">
+        <div className="journey__stage" data-camera="" style={cameraStyle(checkpoints[0])}>
+          <div className="journey__entrance" data-playing={autoplayActive}>
             <img
               src={HERO_IMAGE}
               loading="eager"
@@ -477,19 +626,42 @@ function App() {
             {/* Coordinates follow the fascia in the original photograph. */}
             <svg viewBox="0 0 800 450" aria-hidden="true">
               <defs>
+                <clipPath id="arrival-sign">
+                  <path d="M425 77 L753 30 L755 97 L425 130 Z" />
+                </clipPath>
+                <linearGradient id="arrival-light">
+                  <stop stopColor="white" stopOpacity="0" />
+                  <stop offset=".45" stopColor="#fff5d8" stopOpacity=".55" />
+                  <stop offset=".52" stopColor="white" stopOpacity=".96" />
+                  <stop offset=".59" stopColor="#fff5d8" stopOpacity=".55" />
+                  <stop offset="1" stopColor="white" stopOpacity="0" />
+                </linearGradient>
                 <linearGradient id="kgs-fascia" x2="0" y2="1">
                   <stop stopColor="#183965" />
                   <stop offset="1" stopColor="#061937" />
                 </linearGradient>
               </defs>
               <path d="M425 77 L753 30 L755 97 L425 130 Z" fill="url(#kgs-fascia)" />
+              <g clipPath="url(#arrival-sign)">
+                <g transform="matrix(1 -.121 .014 1 425 104)">
+                  <rect x="0" y="-34" width="123" height="68" fill="white" />
+                  {/* Show the emblem above the company text in the square logo file. */}
+                  <image href="/images/LOGO.webp" x="1" y="-45" width="121" height="121" />
+                </g>
+              </g>
               <g transform="matrix(1 -.121 .014 1 425 104)" fill="#fffaf0" fontFamily="Arial, sans-serif" fontWeight="900">
-                <text x="15" y="14" fontSize="40" textLength="94" lengthAdjust="spacingAndGlyphs">KGS</text>
-                <path d="M123 -19 V19" stroke="#ebc587" strokeWidth="2" />
+                <path d="M123 -29 V21" stroke="#ebc587" strokeWidth="2" />
                 <text x="139" y="-2" fontSize="19" letterSpacing="2" textLength="173" lengthAdjust="spacingAndGlyphs">KAIZENTRIX</text>
                 <text x="140" y="16" fontSize="12" letterSpacing="2" textLength="171" lengthAdjust="spacingAndGlyphs">GLOBAL SOLUTIONS</text>
               </g>
+              <g fill="url(#arrival-light)" pointerEvents="none">
+                <path className="arrival-trace" d="M426 129 L754 96" fill="none" stroke="#ffdf97" strokeWidth="2" pathLength="1" />
+                <g clipPath="url(#arrival-sign)">
+                  <path className="arrival-glint" d="M310 20 H386 L336 135 H260 Z" />
+                </g>
+              </g>
             </svg>
+            {activeSceneIndex === 0 && <SceneEffects checkpoint={1} />}
           </div>
           <div className="journey__wash" />
         </div>
@@ -500,25 +672,48 @@ function App() {
         id="about-kgs"
         aria-label="Checkpoint 2: About KGS"
       >
-        <div className="about-kgs__stage">
+        <div className="about-kgs__stage" data-camera="" style={cameraStyle(checkpoints[1])}>
           <img
             className="about-kgs__fallback"
             src="/images/about-kgs-reception-corporate.webp"
             alt="Inside a bright corporate reception, the graduate looks at a screen as a receptionist welcomes him."
           />
+          {activeSceneIndex === 1 && (
+            <div className="reception-motion" data-playing={autoplayActive}>
+              <SceneEffects checkpoint={2} />
+            </div>
+          )}
           <div className="about-kgs__wash" />
 
-          <div className="about-screen" aria-label="About KGS highlights">
-            <div className="about-screen-card about-screen-card--experience">
-              <span className="about-screen-card__number">11+</span>
-              <span>years of group technology expertise</span>
+          <div className="reception-board" data-playing={autoplayActive}>
+            <div className="about-screen" aria-label="About KGS highlights">
+              <div className="about-screen-card about-screen-card--experience">
+                <BoardText className="about-screen-card__number" start={350}>11+</BoardText>
+                <BoardText start={550}>years of group technology expertise</BoardText>
+              </div>
+              <div className="about-screen-card about-screen-card--group">
+                <div className="about-company-brand">
+                  <svg className="about-company-logo about-company-logo--infystrat" viewBox="0 0 40 40" aria-hidden="true">
+                    <path fill="currentColor" d="M12 24c-3.3 0-6-2.7-6-6s2.7-6 6-6c4.2 0 7.8 4 10 7 2.2-3 5.8-7 10-7 3.3 0 6 2.7 6 6s-2.7 6-6 6c-4.2 0-7.8-4-10-7-2.2 3-5.8 7-10 7zm0-8c-1.1 0-2 .9-2 2s.9 2 2 2 4.1-2.4 6-4c-1.9-1.6-4.9-4-6-4zm16 8c1.1 0 2-.9 2-2s-.9-2-2-2-4.1 2.4-6 4c1.9 1.6 4.9 4 6 4z" />
+                  </svg>
+                  <BoardText start={2450}>InfyStrat</BoardText>
+                </div>
+                <i style={{ "--write-at": "2900ms" }} />
+                <div className="about-company-brand">
+                  <svg className="about-company-logo about-company-logo--stratnex" viewBox="0 0 40 40" aria-hidden="true">
+                    <path fill="currentColor" d="M10 28L20 10l10 18h-6l-4-7.5L16 28h-6zm8-4h8l-4-7.5L18 24z" />
+                  </svg>
+                  <BoardText start={3000}>StratNex</BoardText>
+                </div>
+                <i style={{ "--write-at": "3400ms" }} />
+                <div className="about-company-brand">
+                  <svg className="about-company-logo about-company-logo--gtv" viewBox="0 0 40 40" aria-hidden="true">
+                    <path fill="currentColor" d="M22 8L12 22h8l-2 10 10-14h-8l2-10z" />
+                  </svg>
+                  <BoardText start={3500}>GTV Power</BoardText>
+                </div>
+              </div>
             </div>
-            <div className="about-screen-card about-screen-card--group">
-              <span>InfyStrat</span>
-              <i /> <span>StratNex</span>
-              <i /> <span>GTV Power</span>
-            </div>
-
           </div>
         </div>
       </section>
@@ -537,30 +732,46 @@ function App() {
           <div className="hire-scene__wash" />
 
           <div
-            className="roadmap-layer"
+            className="roadmap-layer" data-playing={autoplayActive}
             aria-label="Hire, train and deploy journey"
           >
+            <svg className="roadmap-route" viewBox="0 0 1672 941" aria-hidden="true">
+              <defs>
+                <path id="hire-road" pathLength="1000"
+                  d="M1070 347 C1140 324 1257 313 1257 293 C1257 284 1234 282 1205 277 C1175 270 1164 262 1195 251 C1220 240 1286 228 1334 220 C1392 213 1455 205 1455 194 C1455 181 1390 182 1390 175 C1390 169 1426 163 1456 163" />
+                <mask id="hire-road-pins" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+                  <rect width="1672" height="941" fill="white" />
+                  <ellipse cx="1070" cy="349" rx="32" ry="11" />
+                  <ellipse cx="1206" cy="280" rx="28" ry="9" />
+                  <path d="M1173 225a27 27 0 1 1 54 0q0 12-12 26l-10 27-16-27q-16-12-16-26" />
+                  <ellipse cx="1334" cy="215" rx="22" ry="6" />
+                  <ellipse cx="1456" cy="163" rx="6" ry="6" />
+                </mask>
+              </defs>
+              <g mask="url(#hire-road-pins)">
+                <use href="#hire-road" className="roadmap-trail" />
+                <use href="#hire-road" className="roadmap-light" />
+              </g>
+            </svg>
             <div className="roadmap-step roadmap-step--interview">
-              <b>01</b>
               <span>Interview</span>
             </div>
             <div className="roadmap-step roadmap-step--hired">
-              <b>02</b>
               <span>Selected &amp; Hired ✓</span>
             </div>
             <div className="roadmap-step roadmap-step--training">
-              <b>03</b>
               <span>CWDP / CSAP</span>
             </div>
             <div className="roadmap-step roadmap-step--projects">
-              <b>04</b>
               <span>Client &amp; In-house Projects</span>
             </div>
             <div
               className="roadmap-step roadmap-step--complete"
               aria-label="Journey complete"
             >
-              ✓
+              <svg viewBox="0 0 20 20" width="75%" aria-hidden="true">
+                <path d="M3 10l5 5L17 5" pathLength="1" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </div>
           </div>
         </div>
@@ -568,43 +779,83 @@ function App() {
 
       <TrainingScene
         id="python-full-stack"
+        motion={checkpoints[3]}
+        active={activeSceneIndex === 3}
+        playing={autoplayActive}
         label="Checkpoint 4: Python Full Stack"
         src="/images/python-full-stack-corporate.webp"
-        alt="The graduate, wearing a blue lanyard, works at a laptop in a bright open office."
-      />
+        alt="The graduate, wearing a KGS ID card on a blue lanyard, works at a laptop in a bright open office."
+      >
+        <svg width="100%" height="100%" viewBox="0 0 1672 941" aria-hidden="true"
+          style={{ mixBlendMode: "multiply" }}>
+          <image href="/images/LOGO.webp" x="949" y="583" width="34" height="34"
+            transform="rotate(-2 966 600)" />
+        </svg>
+      </TrainingScene>
 
       <TrainingScene
         id="java-full-stack"
+        motion={checkpoints[4]}
+        active={activeSceneIndex === 4}
+        playing={autoplayActive}
         label="Checkpoint 5: Java Full Stack"
         src="/images/java-full-stack-corporate.webp"
         alt="The graduate collaborates with a colleague on a microservice architecture in a bright engineering office."
-      />
+      >
+        {activeSceneIndex === 4 && <ServiceFlow />}
+      </TrainingScene>
 
       <TrainingScene
         id="ai-ml"
+        motion={checkpoints[5]}
+        active={activeSceneIndex === 5}
+        playing={autoplayActive}
         label="Checkpoint 6: AI and ML"
         src="/images/ai-ml-lab-corporate.webp"
         alt="The graduate reviews a neural network diagram on a glass display."
-      />
+      >
+        {activeSceneIndex === 5 && <NeuralFlow />}
+      </TrainingScene>
 
       <TrainingScene
         id="data-engineering"
+        motion={checkpoints[6]}
+        active={activeSceneIndex === 6}
+        playing={autoplayActive}
         label="Checkpoint 7: Data Engineering"
         src="/images/data-engineering-corporate.webp"
         alt="The graduate explains a data pipeline on a wall display to a mentor in a bright office."
-      />
+      >
+        {activeSceneIndex === 6 && <PipelineFlow />}
+      </TrainingScene>
 
       <section
         className="deployment-scene"
         id="deployment"
         aria-label="Checkpoint 8: 15 Days to Deploy"
       >
-        <div className="deployment-scene__stage">
+        <div className="deployment-scene__stage" data-camera="" style={cameraStyle(checkpoints[7])}
+          data-playing={autoplayActive}>
           <img
             className="deployment-scene__fallback"
             src="/images/deployment-readiness-corporate.webp"
             alt="The graduate, wearing his navy blazer and blue ID lanyard, confidently presents on a video call in a bright meeting room."
           />
+          {activeSceneIndex === 7 && (
+            <div className="deployment-effects" aria-hidden="true">
+              <SceneEffects checkpoint={8} />
+              <svg className="calendar-marks" viewBox="0 0 1671 941">
+                {/* Ten days are already marked in the photograph. */}
+                {[[1435, 265], [1483, 262], [1534, 258], [1587, 255], [1303, 322]].map(([x, y], i) => (
+                  <g key={x} transform={`translate(${x} ${y}) rotate(-4)`}
+                    style={{ "--mark-at": `${.45 + .68 * i}s` }}>
+                    <path pathLength="1" d="M-10 -10L10 10" />
+                    <path pathLength="1" d="M10 -10L-10 10" />
+                  </g>
+                ))}
+              </svg>
+            </div>
+          )}
           <div className="deployment-scene__wash" />
 
           <div className="scene-notes">
@@ -725,12 +976,25 @@ function App() {
         id="life-at-kgs"
         aria-label="Checkpoint 9: TechTalk and Life at KGS"
       >
-        <div className="culture-scene__stage">
+        <div className="culture-scene__stage" data-camera="" style={cameraStyle(checkpoints[8])}>
           <img
             className="culture-scene__fallback"
             src="/images/techtalk-friday-corporate.webp"
             alt="The graduate listens with colleagues as a fictional speaker presents at a lively KGS event."
           />
+          <div className="talk-art" data-playing={autoplayActive}>
+            {activeSceneIndex === 8 && <SceneEffects checkpoint={9} />}
+            <svg className="talk-slide" viewBox="0 0 1672 941" aria-hidden="true">
+              <g transform="translate(1192 265) skewY(-5)" fill="#082e62">
+                <text fontSize="35" fontWeight="800" textLength="158" lengthAdjust="spacingAndGlyphs">TechTalk</text>
+                <text x="3" y="20" fontSize="15" fontWeight="700" letterSpacing="3">FRIDAY</text>
+                {[6, 14, 10, 21, 13, 17, 8].map((height, i) => (
+                  <rect key={i} x={99 + i * 8} y={15 - height / 2} width="5" height={height}
+                    rx="2.5" fill="#147767" style={{ "--beat": `${420 + i * 47}ms` }} />
+                ))}
+              </g>
+            </svg>
+          </div>
           <div className="culture-scene__wash" />
 
           <div className="scene-notes">
@@ -757,16 +1021,41 @@ function App() {
         id="hall-of-fame"
         aria-label="Checkpoint 10: Hall of Fame"
       >
-        <div className="fame-scene__stage">
+        <div className="fame-scene__stage" data-camera="" style={cameraStyle(checkpoints[9])}
+          data-playing={autoplayActive}>
           <img
             className="fame-scene__fallback"
             src="/images/hall-of-fame-corporate.webp"
-            alt="The graduate walks in awe through a warm gallery with framed silhouette achievements."
+            alt="The graduate walks through the KGS Hall of Fame, lined with 24 framed portraits."
           />
           <div className="fame-scene__wash" />
 
-          <div className="fame-sign">
-            KGS <span>Hall of Fame</span>
+          <div className="hall-art">
+            {activeSceneIndex === 9 && <SceneEffects checkpoint={10} />}
+            <div className="fame-sign">
+              KGS <span>Hall of Fame</span>
+            </div>
+            <svg className="hall-frames" viewBox="0 0 1672 941" aria-hidden="true">
+              {[
+                // Inner frame bounds in photo pixels: x, width, upper and lower row limits.
+                [797, 35, 383, 462, 488, 568], [849, 28, 400, 471, 495, 565],
+                [891, 23, 414, 478, 500, 563], [926, 20, 426, 486, 505, 562],
+                [957, 17, 437, 490, 508, 560], [985, 14, 447, 495, 512, 559],
+                [1424, 12, 449, 496, 513, 559], [1442, 15, 440, 491, 510, 560],
+                [1464, 17, 428, 485, 505, 562], [1490, 20, 415, 478, 501, 563],
+                [1522, 25, 400, 470, 494, 565], [1560, 31, 378, 460, 488, 568],
+              ].map(([x, width, top, bottom, lowerTop, lowerBottom], i) => (
+                <g key={x} style={{ "--frame-delay": `${.9 + i * .28}s` }}>
+                  {[[top, bottom], [lowerTop, lowerBottom]].map(([y, end], row) => (
+                    <g key={y} transform={`translate(${x + width / 2} ${y}) skewY(${row ? 0 : i < 6 ? 15 : -17})`}>
+                      <image href={`/images/hall-of-fame/${String(row * 12 + i + 1).padStart(2, "0")}.jpg`}
+                        x={-width / 2} width={width} height={end - y} preserveAspectRatio="xMidYMin slice" />
+                      <rect x={-width / 2} width={width} height={end - y} />
+                    </g>
+                  ))}
+                </g>
+              ))}
+            </svg>
           </div>
 
           <div className="deployment-gallery" aria-label="KGS project deployments" role="region">
@@ -803,14 +1092,29 @@ function App() {
         id="talent-achievements"
         aria-label="Checkpoint 11: Talent Achievements"
       >
-        <div className="achievement-scene__stage">
+        <div className="achievement-scene__stage" data-camera="" style={cameraStyle(checkpoints[10])}
+          data-playing={autoplayActive}>
           <img
             className="achievement-scene__portrait"
             src="/images/deployment-confirmation-corporate.webp"
             alt="The graduate smiles as he reads the project confirmation on his phone."
           />
+          {activeSceneIndex === 10 && (
+            <div className="assignment-effects" aria-hidden="true">
+              <SceneEffects checkpoint={11} />
+              <svg viewBox="0 0 1672 941" className="phone-alert">
+                <circle cx="970" cy="457" r="50" />
+                <circle cx="970" cy="457" r="50" />
+              </svg>
+            </div>
+          )}
           <div className="achievement-confirmation">
-            <CircleCheck aria-hidden="true" strokeWidth={1.5} />
+            <div className="assignment-seal" aria-hidden="true">
+              <CircleCheck strokeWidth={1.5} />
+              {Array.from({ length: 12 }, (_, i) => (
+                <i key={i} style={{ rotate: `${i * 30}deg` }} />
+              ))}
+            </div>
             <h2>Deployment confirmed</h2>
           </div>
         </div>
@@ -821,12 +1125,19 @@ function App() {
         id="global-presence"
         aria-label="Checkpoint 12: Global Presence"
       >
-        <div className="global-scene__stage">
+        <div className="global-scene__stage" data-camera="" style={cameraStyle(checkpoints[11])}
+          data-playing={autoplayActive}>
           <img
             className="global-scene__fallback"
             src="/images/global-presence-corporate.webp"
             alt="The graduate looks out over a golden-hour skyline as a glowing globe connects India to the world."
           />
+          {activeSceneIndex === 11 && (
+            <div className="global-effects">
+              <SceneEffects checkpoint={12} />
+              <GlobeRoutes />
+            </div>
+          )}
           <div className="global-scene__wash" />
         </div>
       </section>
@@ -856,7 +1167,6 @@ function App() {
           aria-atomic="true"
         >
           <div className="journey-caption__header">
-            <small>Checkpoint {String(activeCheckpoint.id).padStart(2, "0")} of {checkpoints.length}</small>
             {activeCheckpoint.highlight && (
               <span className="journey-caption__badge">
                 {activeCheckpoint.highlight}
@@ -971,9 +1281,6 @@ function App() {
                   aria-current={isActive ? "step" : undefined}
                   onClick={() => navigateRef.current?.(index - activeSceneIndex, true)}
                 >
-                  <span className="journey-timeline__number" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <span className="journey-timeline__icon">
                     <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
                     {isDone && (
@@ -1058,9 +1365,6 @@ function App() {
             >
               ×
             </button>
-            <span className="journey-details-panel__eyebrow">
-              CHECKPOINT {String(activeCheckpoint.id).padStart(2, "0")} / 12
-            </span>
             <h2 id="journey-details-title" tabIndex={-1}>
               {activeDetails.title}
             </h2>
