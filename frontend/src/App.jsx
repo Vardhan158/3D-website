@@ -807,7 +807,14 @@ function App() {
           aria-live="polite"
           aria-atomic="true"
         >
-          <small>Checkpoint {activeCheckpoint.id} of {checkpoints.length}</small>
+          <div className="journey-caption__header">
+            <small>Checkpoint {String(activeCheckpoint.id).padStart(2, "0")} of {checkpoints.length}</small>
+            {activeCheckpoint.highlight && (
+              <span className="journey-caption__badge">
+                {activeCheckpoint.highlight}
+              </span>
+            )}
+          </div>
           <h2>{activeCheckpoint.title}</h2>
           <span>{activeCheckpoint.caption}</span>
           {activeCheckpoint.technologies && (

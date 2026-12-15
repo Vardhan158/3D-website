@@ -2852,12 +2852,28 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   grid-template-columns: 1fr;
   gap: 6px;
 }
+.journey-caption__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
 .journey-caption small {
   color: #0056b3;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+.journey-caption__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(8, 36, 92, 0.07);
+  color: #08245c;
+  font: 600 11px/1.2 Poppins, Arial, sans-serif;
+  letter-spacing: 0.02em;
 }
 .journey-caption h2 {
   margin: 0;

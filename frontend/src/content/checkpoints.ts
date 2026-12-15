@@ -5,6 +5,7 @@ export type CheckpointCaption = {
   title: string;
   caption: string;
   durationSeconds: number;
+  highlight?: string;
   technologies?: [string, string];
 };
 
@@ -15,6 +16,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Journey Begins",
     caption:
       "Follow a graduate from the first KGS interview to training and a first project.",
+    highlight: "Selection to Deputation",
   },
   {
     id: 2,
@@ -22,6 +24,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "About KGS",
     caption:
       "Meet the companies behind KGS and see how their teams work in software, data and AI.",
+    highlight: "11+ Years of Group Technology Expertise",
   },
   {
     id: 3,
@@ -29,6 +32,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Hire · Train · Deploy",
     caption:
       "See how KGS selects candidates, trains them with engineering teams and matches them to projects.",
+    highlight: "Company-Led Talent Model",
   },
   {
     id: 4,
@@ -37,6 +41,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Python Full Stack",
     caption:
       "Build a web app that takes a customer request from a React form to a Django service.",
+    highlight: "Full Stack Stream 1 of 4",
   },
   {
     id: 5,
@@ -45,6 +50,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Java Full Stack",
     caption:
       "Split an application into services so teams can release updates independently.",
+    highlight: "Full Stack Stream 2 of 4",
   },
   {
     id: 6,
@@ -53,6 +59,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "AI & ML",
     caption:
       "Build an assistant that finds answers in company documents and shows where they came from.",
+    highlight: "Full Stack Stream 3 of 4",
   },
   {
     id: 7,
@@ -61,6 +68,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Data Engineering",
     caption:
       "Collect live events with Kafka and process them with Spark to produce reliable reports.",
+    highlight: "Full Stack Stream 4 of 4",
   },
   {
     id: 8,
@@ -68,6 +76,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "15 Days to Deploy",
     caption:
       "Practise a client call, write a project update and prepare for your first team meeting.",
+    highlight: "Intensive Workplace Readiness",
   },
   {
     id: 9,
@@ -75,6 +84,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "TechTalk & Life at KGS",
     caption:
       "Learn from industry speakers at monthly TechTalk Fridays and meet colleagues at KGS events.",
+    highlight: "Monthly TechTalk Friday Sessions",
   },
   {
     id: 10,
@@ -82,6 +92,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Hall of Fame",
     caption:
       "These candidates have joined client teams or taken on roles in KGS projects.",
+    highlight: "Verified Candidate Deployments",
   },
   {
     id: 11,
@@ -89,6 +100,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Talent Achievements",
     caption:
       "The graduate receives his first project assignment. Next, he meets the team and reviews his role.",
+    highlight: "First Project Assignment Confirmed",
   },
   {
     id: 12,
@@ -96,5 +108,6 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Global Presence",
     caption:
       `Based in ${globalPresence.origin}. Connected across ${globalPresence.regions.length} regions.`,
+    highlight: "Continuous Innovation, Global Impact",
   },
 ];
