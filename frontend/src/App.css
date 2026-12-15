@@ -25,7 +25,6 @@
 }
 
 .journey__entrance img,
-.journey__entrance video,
 .journey__entrance svg,
 .journey__wash {
   position: absolute;
@@ -33,18 +32,6 @@
   width: 100%;
   height: 100%;
   max-width: none;
-}
-
-.journey__video {
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 400ms ease;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.journey__video.is-ready {
-  opacity: 1;
 }
 
 .journey__wash {

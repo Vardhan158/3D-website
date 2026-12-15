@@ -93,8 +93,6 @@ function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [planOpen, setPlanOpen] = useState(false);
-  const [cp01VideoReady, setCp01VideoReady] = useState(false);
-  const cp01VideoRef = useRef(null);
   const detailsOpenRef = useRef(false);
   const reduceMotionRef = useRef(reduceMotion);
   const detailsLinkRef = useRef(null);
@@ -174,20 +172,6 @@ function App() {
       }
     };
   }, [activeSceneIndex, activeSceneDurationSeconds, autoplayActive]);
-
-  useEffect(() => {
-    const video = cp01VideoRef.current;
-    if (!video) return;
-
-    if (activeSceneIndex === 0 && autoplayActive && cp01VideoReady) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-      if (activeSceneIndex !== 0) {
-        video.currentTime = 0;
-      }
-    }
-  }, [activeSceneIndex, autoplayActive, cp01VideoReady]);
 
   useEffect(() => {
     if (!contactOpen) return;
@@ -454,21 +438,6 @@ function App() {
               decoding="async"
               alt="A graduate approaches the glass doors beneath the KGS sign at Kaizentrix Global Solutions."
             />
-            {!reduceMotion && (
-              <video
-                className={`journey__video${cp01VideoReady ? " is-ready" : ""}`}
-                ref={cp01VideoRef}
-                poster={HERO_IMAGE}
-                muted
-                playsInline
-                preload="auto"
-                onCanPlayThrough={() => setCp01VideoReady(true)}
-                onError={() => setCp01VideoReady(false)}
-              >
-                <source src="/images/cp01-arrival-motion.webm" type="video/webm" />
-                <source src="/images/cp01-arrival-motion.mp4" type="video/mp4" />
-              </video>
-            )}
             {/* Coordinates follow the fascia in the original photograph. */}
             <svg viewBox="0 0 800 450" aria-hidden="true">
               <defs>
