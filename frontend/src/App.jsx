@@ -103,7 +103,7 @@ function App() {
   const activeCheckpoint = checkpoints[activeSceneIndex];
   const nextCheckpoint = checkpoints[activeSceneIndex + 1];
   const activeDetails = checkpointDetails[activeCheckpoint.id];
-  const activeSceneDurationSeconds = AUTOPLAY_SECONDS;
+  const activeSceneDurationSeconds = activeCheckpoint.durationSeconds || AUTOPLAY_SECONDS;
   const verifiedTalent = talentRecords.filter(
     (person) => person.consent && person.verified,
   );
@@ -142,9 +142,9 @@ function App() {
     const timer = window.setTimeout(() => {
       const nextIndex = (activeSceneIndex + 1) % checkpoints.length;
       navigateRef.current?.(nextIndex - activeSceneIndex, true);
-    }, AUTOPLAY_SECONDS * 1000);
+    }, activeSceneDurationSeconds * 1000);
     return () => window.clearTimeout(timer);
-  }, [activeSceneIndex, autoplayActive]);
+  }, [activeSceneIndex, activeSceneDurationSeconds, autoplayActive]);
 
   useEffect(() => {
     if (!contactOpen) return;
