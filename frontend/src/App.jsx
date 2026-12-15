@@ -225,20 +225,36 @@ function App() {
     const scenes = Array.from(main.querySelectorAll(":scope > section"));
     if (!scenes.length) return;
 
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
     const inputLockMs = 700;
-    let activeIndex = 0;
+    const initialHash = window.location.hash.replace("#", "");
+    let activeIndex = initialHash
+      ? Math.max(0, scenes.findIndex((scene) => scene.id === initialHash))
+      : 0;
+    if (activeIndex < 0) activeIndex = 0;
+
     let inputLocked = false;
     let lockTimer;
     let finishTimer;
+
     scenes.forEach((scene, index) => {
       scene.classList.add("journey-scene");
-      scene.setAttribute("aria-hidden", index === 0 ? "false" : "true");
-      if (index === 0) {
+      scene.setAttribute("aria-hidden", index === activeIndex ? "false" : "true");
+      if (index === activeIndex) {
         scene.classList.add("is-visible", "is-current");
+      } else {
+        scene.classList.remove("is-visible", "is-current", "is-leaving");
       }
     });
-    main.dataset.activeScene = "0";
+    main.dataset.activeScene = String(activeIndex);
     window.scrollTo(0, 0);
+
+    if (activeIndex !== 0) {
+      setActiveSceneIndex(activeIndex);
+    }
 
     const navigate = (direction, force = false) => {
       if (inputLocked && !force) return;
@@ -259,6 +275,16 @@ function App() {
       activeIndex = nextIndex;
       setActiveSceneIndex(nextIndex);
       main.dataset.activeScene = String(activeIndex);
+
+      if (scenes[nextIndex]?.id) {
+        window.history.replaceState(null, "", `#${scenes[nextIndex].id}`);
+      }
+
+      scenes.forEach((s, idx) => {
+        if (idx !== activeIndex && idx !== scenes.indexOf(previous)) {
+          s.classList.remove("is-visible", "is-leaving", "is-current");
+        }
+      });
 
       next.classList.add("is-visible", "is-current");
       next.classList.remove("is-leaving");
