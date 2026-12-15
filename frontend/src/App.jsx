@@ -18,6 +18,7 @@ import {
 import { checkpoints } from "./content/checkpoints";
 import { checkpointDetails } from "./content/details";
 import { talentRecords } from "./content/talent";
+import { TechLogo, techNames } from "./components/TechLogos";
 import { AUTOPLAY_SECONDS } from "./config";
 import "./App.css";
 
@@ -818,11 +819,22 @@ function App() {
           <h2>{activeCheckpoint.title}</h2>
           <span>{activeCheckpoint.caption}</span>
           {activeCheckpoint.technologies && (
-            <ul className="journey-technologies" aria-label="Key technologies">
-              {activeCheckpoint.technologies.map((technology) => (
-                <li key={technology}>{technology}</li>
+            <div className="journey-tech-strip" aria-label="Key technologies">
+              {activeCheckpoint.technologies.map((techKey, index) => (
+                <div
+                  key={techKey}
+                  className="journey-tech-icon"
+                  title={techNames[techKey] || techKey}
+                  aria-label={techNames[techKey] || techKey}
+                  style={{ "--i": index }}
+                >
+                  <TechLogo id={techKey} size={22} />
+                  <span className="journey-tech-icon__tooltip">
+                    {techNames[techKey] || techKey}
+                  </span>
+                </div>
               ))}
-            </ul>
+            </div>
           )}
           <button
             className="journey-details-link"

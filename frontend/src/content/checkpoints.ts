@@ -6,7 +6,7 @@ export type CheckpointCaption = {
   caption: string;
   durationSeconds: number;
   highlight?: string;
-  technologies?: [string, string];
+  technologies?: string[];
 };
 
 export const checkpoints: CheckpointCaption[] = [
@@ -37,7 +37,7 @@ export const checkpoints: CheckpointCaption[] = [
   {
     id: 4,
     durationSeconds: 5,
-    technologies: ["Django", "React"],
+    technologies: ["python", "django", "react", "docker"],
     title: "Python Full Stack",
     caption:
       "Build a web app that takes a customer request from a React form to a Django service.",
@@ -46,7 +46,7 @@ export const checkpoints: CheckpointCaption[] = [
   {
     id: 5,
     durationSeconds: 5,
-    technologies: ["Spring Boot", "React"],
+    technologies: ["java", "springboot", "react", "docker"],
     title: "Java Full Stack",
     caption:
       "Split an application into services so teams can release updates independently.",
@@ -55,7 +55,7 @@ export const checkpoints: CheckpointCaption[] = [
   {
     id: 6,
     durationSeconds: 5,
-    technologies: ["LangChain", "RAG"],
+    technologies: ["python", "pytorch", "langchain", "rag"],
     title: "AI & ML",
     caption:
       "Build an assistant that finds answers in company documents and shows where they came from.",
@@ -64,7 +64,7 @@ export const checkpoints: CheckpointCaption[] = [
   {
     id: 7,
     durationSeconds: 5,
-    technologies: ["Kafka", "Spark"],
+    technologies: ["python", "kafka", "spark", "airflow"],
     title: "Data Engineering",
     caption:
       "Collect live events with Kafka and process them with Spark to produce reliable reports.",
