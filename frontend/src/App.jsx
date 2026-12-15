@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { checkpoints } from "./content/checkpoints";
 import { checkpointDetails } from "./content/details";
+import { checkpointTransitions } from "./content/transitions";
 import { talentRecords } from "./content/talent";
 import { TechLogo, techNames } from "./components/TechLogos";
 import { AUTOPLAY_SECONDS } from "./config";
@@ -300,6 +301,10 @@ function App() {
       }, inputLockMs);
 
       const previous = scenes[activeIndex];
+      const isForward = direction > 0;
+      const transConfig = checkpointTransitions[activeIndex + 1] || checkpointTransitions[1];
+      const animClass = isForward ? transConfig.forwardClass : transConfig.reverseClass;
+
       activeIndex = nextIndex;
       setActiveSceneIndex(nextIndex);
       if (!reduceMotionRef.current) {
@@ -315,21 +320,22 @@ function App() {
 
       scenes.forEach((s, idx) => {
         if (idx !== activeIndex && idx !== scenes.indexOf(previous)) {
-          s.classList.remove("is-visible", "is-leaving", "is-current");
+          s.className = "journey-scene";
         }
       });
 
-      next.classList.add("is-visible", "is-current");
+      next.classList.add("is-visible", "is-current", animClass);
       next.classList.remove("is-leaving");
       next.setAttribute("aria-hidden", "false");
       previous.classList.remove("is-current");
-      previous.classList.add("is-leaving");
+      previous.classList.add("is-leaving", animClass);
       previous.setAttribute("aria-hidden", "true");
 
       window.clearTimeout(finishTimer);
       const transitionMs = reduceMotionRef.current ? 0 : 850;
       finishTimer = window.setTimeout(() => {
-        previous.classList.remove("is-visible", "is-leaving");
+        previous.classList.remove("is-visible", "is-leaving", animClass);
+        next.classList.remove(animClass);
       }, transitionMs);
     };
 

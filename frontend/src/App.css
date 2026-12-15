@@ -520,7 +520,145 @@ main.journey-page > section.journey-scene.is-leaving {
   transition:
     opacity 850ms cubic-bezier(0.25, 1, 0.5, 1),
     transform 850ms cubic-bezier(0.25, 1, 0.5, 1),
+    filter 850ms cubic-bezier(0.25, 1, 0.5, 1),
     visibility 0s linear 850ms;
+}
+
+/* 3-Phase Directional Cinematic Lens Transitions */
+
+/* 1. Pan Right Push (CP01 -> CP02) */
+main.journey-page > section.journey-scene.transition--pan-right-push {
+  transform: translate3d(5%, 0, 0) scale(1.04);
+}
+main.journey-page > section.journey-scene.is-visible.transition--pan-right-push {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--pan-right-push {
+  transform: translate3d(-5%, 0, 0) scale(0.96);
+}
+
+/* 2. Zoom In Pan (CP02 -> CP03) */
+main.journey-page > section.journey-scene.transition--zoom-in-pan {
+  transform: translate3d(0, 3%, 0) scale(1.08);
+}
+main.journey-page > section.journey-scene.is-visible.transition--zoom-in-pan {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--zoom-in-pan {
+  transform: translate3d(0, -3%, 0) scale(0.94);
+}
+
+/* 3. Pan Left Push (CP03 -> CP04) */
+main.journey-page > section.journey-scene.transition--pan-left-push {
+  transform: translate3d(-5%, 0, 0) scale(1.04);
+}
+main.journey-page > section.journey-scene.is-visible.transition--pan-left-push {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--pan-left-push {
+  transform: translate3d(5%, 0, 0) scale(0.96);
+}
+
+/* 4. Pan Right Fade (CP04 -> CP05) */
+main.journey-page > section.journey-scene.transition--pan-right-fade {
+  transform: translate3d(4%, 0, 0) scale(1.03);
+}
+main.journey-page > section.journey-scene.is-visible.transition--pan-right-fade {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--pan-right-fade {
+  transform: translate3d(-4%, 0, 0) scale(0.97);
+}
+
+/* 5. Zoom In Focus (CP05 -> CP06) */
+main.journey-page > section.journey-scene.transition--zoom-in-focus {
+  transform: translate3d(0, 0, 0) scale(1.09);
+  filter: blur(3px);
+}
+main.journey-page > section.journey-scene.is-visible.transition--zoom-in-focus {
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--zoom-in-focus {
+  transform: translate3d(0, 0, 0) scale(0.93);
+  filter: blur(3px);
+}
+
+/* 6. Pan Up Right (CP06 -> CP07) */
+main.journey-page > section.journey-scene.transition--pan-up-right {
+  transform: translate3d(4%, 3%, 0) scale(1.04);
+}
+main.journey-page > section.journey-scene.is-visible.transition--pan-up-right {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--pan-up-right {
+  transform: translate3d(-4%, -3%, 0) scale(0.96);
+}
+
+/* 7. Push Forward (CP07 -> CP08) */
+main.journey-page > section.journey-scene.transition--push-forward {
+  transform: translate3d(0, 0, 0) scale(1.07);
+}
+main.journey-page > section.journey-scene.is-visible.transition--push-forward {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--push-forward {
+  transform: translate3d(0, 0, 0) scale(0.95);
+}
+
+/* 8. Pan Left Lift (CP08 -> CP09) */
+main.journey-page > section.journey-scene.transition--pan-left-lift {
+  transform: translate3d(-5%, -2%, 0) scale(1.05);
+}
+main.journey-page > section.journey-scene.is-visible.transition--pan-left-lift {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--pan-left-lift {
+  transform: translate3d(5%, 2%, 0) scale(0.95);
+}
+
+/* 9. Pan Right Depth (CP09 -> CP10) */
+main.journey-page > section.journey-scene.transition--pan-right-depth {
+  transform: translate3d(6%, 0, 0) scale(1.05);
+}
+main.journey-page > section.journey-scene.is-visible.transition--pan-right-depth {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--pan-right-depth {
+  transform: translate3d(-6%, 0, 0) scale(0.95);
+}
+
+/* 10. Zoom In Settle (CP10 -> CP11) */
+main.journey-page > section.journey-scene.transition--zoom-in-settle {
+  transform: translate3d(0, 2%, 0) scale(1.07);
+}
+main.journey-page > section.journey-scene.is-visible.transition--zoom-in-settle {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--zoom-in-settle {
+  transform: translate3d(0, -2%, 0) scale(0.95);
+}
+
+/* 11. Pan Up Skyline (CP11 -> CP12) */
+main.journey-page > section.journey-scene.transition--pan-up-skyline {
+  transform: translate3d(0, -5%, 0) scale(1.06);
+}
+main.journey-page > section.journey-scene.is-visible.transition--pan-up-skyline {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--pan-up-skyline {
+  transform: translate3d(0, 5%, 0) scale(0.95);
+}
+
+/* 12. Reset Fade (CP12 -> CP01 Loop) */
+main.journey-page > section.journey-scene.transition--reset-fade {
+  transform: scale(1.04);
+}
+main.journey-page > section.journey-scene.is-visible.transition--reset-fade {
+  transform: scale(1);
+}
+main.journey-page > section.journey-scene.is-leaving.transition--reset-fade {
+  transform: scale(0.96);
 }
 
 main.journey-page > section.journey-scene > div[class$="__stage"] {
