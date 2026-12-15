@@ -583,6 +583,12 @@ main.journey-page > section.journey-scene.is-leaving.transition--zoom-in-focus {
   transform: translate3d(0, 0, 0) scale(0.93);
   filter: blur(3px);
 }
+@media (max-width: 768px) {
+  main.journey-page > section.journey-scene.transition--zoom-in-focus,
+  main.journey-page > section.journey-scene.is-leaving.transition--zoom-in-focus {
+    filter: none;
+  }
+}
 
 /* 6. Pan Up Right (CP06 -> CP07) */
 main.journey-page > section.journey-scene.transition--pan-up-right {
