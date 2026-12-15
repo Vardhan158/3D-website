@@ -135,15 +135,40 @@ function App() {
     detailsOpenRef.current = detailsOpen;
   }, [detailsOpen]);
 
+  const autoplayRemainingRef = useRef(activeSceneDurationSeconds * 1000);
+  const autoplayStartedAtRef = useRef(0);
+
+  useEffect(() => {
+    autoplayRemainingRef.current = activeSceneDurationSeconds * 1000;
+    autoplayStartedAtRef.current = 0;
+  }, [activeSceneIndex, activeSceneDurationSeconds]);
+
   const autoplayActive = isPlaying && !detailsOpen && !contactOpen && !planOpen;
 
   useEffect(() => {
     if (!autoplayActive) return;
+    const delay =
+      autoplayRemainingRef.current > 0
+        ? autoplayRemainingRef.current
+        : activeSceneDurationSeconds * 1000;
+
+    autoplayStartedAtRef.current = performance.now();
+
     const timer = window.setTimeout(() => {
       const nextIndex = (activeSceneIndex + 1) % checkpoints.length;
+      autoplayRemainingRef.current = 0;
+      autoplayStartedAtRef.current = 0;
       navigateRef.current?.(nextIndex - activeSceneIndex, true);
-    }, activeSceneDurationSeconds * 1000);
-    return () => window.clearTimeout(timer);
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timer);
+      if (autoplayStartedAtRef.current) {
+        const elapsed = performance.now() - autoplayStartedAtRef.current;
+        autoplayRemainingRef.current = Math.max(0, delay - elapsed);
+        autoplayStartedAtRef.current = 0;
+      }
+    };
   }, [activeSceneIndex, activeSceneDurationSeconds, autoplayActive]);
 
   useEffect(() => {
