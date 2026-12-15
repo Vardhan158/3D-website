@@ -2902,10 +2902,12 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   animation-delay: calc(var(--i, 0) * 80ms);
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
-.journey-tech-icon:hover {
+.journey-tech-icon:hover,
+.journey-tech-icon:focus-visible {
   transform: translateY(-3px) scale(1.08);
   box-shadow: 0 8px 20px rgba(8, 36, 92, 0.15);
   border-color: #0056b3;
+  outline: none;
 }
 .journey-tech-icon__tooltip {
   position: absolute;
@@ -2924,7 +2926,8 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   box-shadow: 0 4px 12px rgba(8, 36, 92, 0.25);
   transition: opacity 200ms ease, transform 200ms ease, visibility 200ms ease;
 }
-.journey-tech-icon:hover .journey-tech-icon__tooltip {
+.journey-tech-icon:hover .journey-tech-icon__tooltip,
+.journey-tech-icon:focus-visible .journey-tech-icon__tooltip {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);

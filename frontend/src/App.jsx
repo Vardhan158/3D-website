@@ -824,6 +824,7 @@ function App() {
                 <div
                   key={techKey}
                   className="journey-tech-icon"
+                  tabIndex={0}
                   title={techNames[techKey] || techKey}
                   aria-label={techNames[techKey] || techKey}
                   style={{ "--i": index }}
