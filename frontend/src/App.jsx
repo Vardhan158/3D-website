@@ -14,7 +14,9 @@ import {
   Handshake,
   Mic,
   MessageCircle,
+  Play,
   Server,
+  Square,
   Trophy,
 } from "lucide-react";
 import { checkpoints } from "./content/checkpoints";
@@ -606,6 +608,7 @@ function App() {
   return (
     <main
       className="journey-page"
+      data-paused={!isPlaying}
       data-reduce-motion={reduceMotion}
       style={{ "--shot-duration": `${AUTOPLAY_SECONDS}s` }}
     >
@@ -686,12 +689,12 @@ function App() {
                 <BoardText start={550}>years of group technology expertise</BoardText>
               </div>
               <div className="about-screen-card about-screen-card--group">
-                <div className="about-company-brand">
-                  <svg className="about-company-logo about-company-logo--infystrat" viewBox="0 0 40 40" aria-hidden="true">
-                    <path fill="currentColor" d="M12 24c-3.3 0-6-2.7-6-6s2.7-6 6-6c4.2 0 7.8 4 10 7 2.2-3 5.8-7 10-7 3.3 0 6 2.7 6 6s-2.7 6-6 6c-4.2 0-7.8-4-10-7-2.2 3-5.8 7-10 7zm0-8c-1.1 0-2 .9-2 2s.9 2 2 2 4.1-2.4 6-4c-1.9-1.6-4.9-4-6-4zm16 8c1.1 0 2-.9 2-2s-.9-2-2-2-4.1 2.4-6 4c1.9 1.6 4.9 4 6 4z" />
-                  </svg>
-                  <BoardText start={2450}>InfyStrat</BoardText>
-                </div>
+                <img
+                  className="about-company-logo--infystrat"
+                  src="/images/infystrat.png"
+                  alt="InfyStrat — Your IT Strategic Partner"
+                  style={{ "--write-at": "2450ms" }}
+                />
                 <i style={{ "--write-at": "2900ms" }} />
                 <div className="about-company-brand">
                   <svg className="about-company-logo about-company-logo--stratnex" viewBox="0 0 40 40" aria-hidden="true">
@@ -1236,6 +1239,16 @@ function App() {
           </div>
         )}
       </div>
+
+      <button
+        type="button"
+        className="journey-playback"
+        hidden={detailsOpen || contactOpen || planOpen}
+        onClick={() => setIsPlaying((playing) => !playing)}
+      >
+        {isPlaying ? <Square size={13} fill="currentColor" aria-hidden="true" /> : <Play size={14} fill="currentColor" aria-hidden="true" />}
+        {isPlaying ? "Stop Animation" : "Resume Animation"}
+      </button>
 
       <footer className="journey-controls" inert={detailsOpen || contactOpen}>
         <nav
