@@ -25,7 +25,7 @@
 }
 
 .journey__entrance img,
-.journey__entrance svg,
+.journey__entrance > svg,
 .journey__wash {
   position: absolute;
   inset: 0;
