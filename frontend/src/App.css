@@ -685,64 +685,6 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
   pointer-events: none;
 }
 
-.about-screen-card {
-  display: flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 7px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 4px;
-  background: rgba(8, 36, 92, 0.94);
-  box-shadow: 0 5px 14px rgba(8, 36, 92, 0.16);
-  color: #fff;
-  font-size: clamp(8px, 0.85vw, 12px);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1.25;
-}
-
-.about-screen-card--experience {
-  gap: 8px;
-}
-.about-screen-card__number {
-  color: #a9d488;
-  font-family: Poppins, Arial, sans-serif;
-  font-size: clamp(18px, 2vw, 29px);
-  line-height: 1;
-}
-.about-screen-card--group {
-  justify-content: space-around;
-  background: rgba(255, 255, 255, 0.94);
-  color: #08245c;
-  font-size: clamp(7px, 0.75vw, 10px);
-  font-weight: 700;
-}
-.about-company-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.about-company-logo {
-  width: clamp(12px, 1.1vw, 18px);
-  height: clamp(12px, 1.1vw, 18px);
-  flex-shrink: 0;
-}
-.about-screen-card--group .about-company-logo--infystrat {
-  width: 19cqw;
-  height: auto;
-}
-.about-company-logo--stratnex {
-  color: #65b32e;
-}
-.about-company-logo--gtv {
-  color: #d28e48;
-}
-.about-screen-card--group i {
-  width: 1px;
-  height: 13px;
-  background: #25796e;
-}
-
 .about-kgs__footer .journey__track {
   background: rgba(8, 36, 92, 0.28);
 }
@@ -783,17 +725,7 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
     padding: 5px;
     gap: 4px;
   }
-  .about-screen-card {
-    min-height: 24px;
-    padding: 4px 5px;
-    font-size: 6px;
-  }
-  .about-screen-card__number {
-    font-size: 14px;
-  }
-  .about-screen-card--group {
-    font-size: 5px;
-  }
+
 }
 
 .hire-scene {
@@ -2658,7 +2590,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 
 .journey-scene
   :is(
-    .about-screen-card,
     .culture-event-card,
     .culture-photo-chip,
     .global-presence-card,
@@ -2670,7 +2601,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 }
 .journey-scene
   :is(
-    .about-screen-card *,
     .culture-event-card *,
     .culture-photo-chip h3,
     .global-presence-card *,
@@ -2681,7 +2611,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 }
 .journey-scene
   :is(
-    .about-screen-card__number,
     .culture-event-card__eyebrow,
     .global-presence-card__eyebrow
   ) {
@@ -2723,7 +2652,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   }
   .journey-scene
     :is(
-      .about-screen-card,
       .culture-event-card,
       .culture-photo-chip,
       .global-presence-card,
@@ -2731,7 +2659,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
     ),
   .journey-scene
     :is(
-      .about-screen-card *,
       .culture-event-card *,
       .culture-photo-chip h3,
       .global-presence-card *,
@@ -3602,34 +3529,25 @@ main.journey-page::after {
 
 /* The reception display sits above the graduate's head in the artwork. */
 .about-kgs .about-screen {
-  top: 15%;
-  left: 76%;
+  top: 14%;
+  left: 62%;
   right: auto;
-  translate: -50% 0;
-  width: min(33%, 81cqw);
-  container-type: inline-size;
-  height: 18%;
-  justify-content: center;
+  width: min(26%, 81cqw);
+  height: auto;
   padding: 0;
-  gap: 0.6cqw;
-  transform: skewY(-5deg);
+  transform: skewY(-6.5deg);
+  transform-origin: center;
 }
-.about-kgs .about-screen-card {
-  min-height: 0;
-  padding: 0;
-  gap: 0.7cqw;
-  justify-content: center;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
+.company-group {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: Poppins, Arial, sans-serif;
+  border-radius: 5px;
 }
-.about-kgs .about-screen-card span {
-  font-size: 3.85cqw;
+.journey-details-section > .company-group {
+  margin-bottom: 1rem;
 }
-.about-kgs .about-screen-card .about-screen-card__number {
-  font-size: 7.6cqw;
-}
-
 
 @media (max-width: 360px) {
   .deployment-dedication p {
@@ -3701,7 +3619,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 @media (max-aspect-ratio: 1/1) {
   #about-kgs { --subject-x: 85%; }
-  #about-kgs .about-screen { left: max(76%, calc(85% - 35cqw)); }
+  #about-kgs .about-screen { left: max(62%, calc(85% - 76cqw)); }
 }
 
 /* Keep CP01 highlights inside the photograph, independent of the fixed copy. */
@@ -3845,23 +3763,17 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   translate: calc(-1 * var(--subject-x)) -12%;
 }
 .reception-board { z-index: 3; }
-.about-kgs .about-screen-card .board-letter {
-  font: inherit;
-  color: inherit;
-}
+.is-walking #about-kgs.is-current .about-screen { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .journey-page:not(.is-walking) #about-kgs.is-current .reception-board :is(.board-letter, i, .about-company-logo--infystrat) {
-    animation: board-write 80ms ease-out var(--write-at) both;
+  .journey-page:not(.is-walking) #about-kgs.is-current .group-branch {
+    animation: group-reveal 450ms ease-out 350ms both;
   }
-  .is-walking #about-kgs.is-current .about-screen { visibility: hidden; }
-  .reception-board[data-playing="false"] :is(.board-letter, i, .about-company-logo--infystrat),
-  .reception-motion:has([data-hidden="true"]) ~ .reception-board :is(.board-letter, i, .about-company-logo--infystrat) {
+  #about-kgs.is-current .reception-board[data-playing="false"] .group-branch {
     animation-play-state: paused !important;
   }
 }
-@keyframes board-write {
+@keyframes group-reveal {
   from { opacity: 0; }
-  to { opacity: 1; }
 }
 .spot--screenPulse {
   background: radial-gradient(ellipse, white, #e2f6ff);

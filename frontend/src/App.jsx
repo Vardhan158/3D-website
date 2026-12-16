@@ -1,3 +1,4 @@
+import CompanyGroup from "./CompanyGroup";
 import { playWalkthrough } from "./walkthrough";
 import { SceneEffects, cameraStyle } from "./SceneEffects";
 import { useEffect, useRef, useState } from "react";
@@ -68,19 +69,6 @@ function DetailItems({ items }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-function BoardText({ children, start, className }) {
-  return (
-    <span className={className} aria-label={children}>
-      {Array.from(children, (letter, index) => (
-        <span key={index} className="board-letter" aria-hidden="true"
-          style={{ "--write-at": `${start + index * 48}ms` }}>
-          {letter}
-        </span>
-      ))}
-    </span>
   );
 }
 
@@ -683,33 +671,8 @@ function App() {
           <div className="about-kgs__wash" />
 
           <div className="reception-board" data-playing={autoplayActive}>
-            <div className="about-screen" aria-label="About KGS highlights">
-              <div className="about-screen-card about-screen-card--experience">
-                <BoardText className="about-screen-card__number" start={350}>11+</BoardText>
-                <BoardText start={550}>years of group technology expertise</BoardText>
-              </div>
-              <div className="about-screen-card about-screen-card--group">
-                <img
-                  className="about-company-logo--infystrat"
-                  src="/images/infystrat.png"
-                  alt="InfyStrat — Your IT Strategic Partner"
-                  style={{ "--write-at": "2450ms" }}
-                />
-                <i style={{ "--write-at": "2900ms" }} />
-                <div className="about-company-brand">
-                  <svg className="about-company-logo about-company-logo--stratnex" viewBox="0 0 40 40" aria-hidden="true">
-                    <path fill="currentColor" d="M10 28L20 10l10 18h-6l-4-7.5L16 28h-6zm8-4h8l-4-7.5L18 24z" />
-                  </svg>
-                  <BoardText start={3000}>StratNex</BoardText>
-                </div>
-                <i style={{ "--write-at": "3400ms" }} />
-                <div className="about-company-brand">
-                  <svg className="about-company-logo about-company-logo--gtv" viewBox="0 0 40 40" aria-hidden="true">
-                    <path fill="currentColor" d="M22 8L12 22h8l-2 10 10-14h-8l2-10z" />
-                  </svg>
-                  <BoardText start={3500}>GTV Power</BoardText>
-                </div>
-              </div>
+            <div className="about-screen">
+              <CompanyGroup />
             </div>
           </div>
         </div>
@@ -1376,6 +1339,7 @@ function App() {
               {activeDetails.title}
             </h2>
             <div className={`journey-details-section${nextCheckpoint ? "" : " region-directory"}`}>
+              {activeCheckpoint.id === 2 && <CompanyGroup />}
               <DetailItems items={activeDetails.items} />
             </div>
           </aside>

@@ -1,0 +1,24 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 46 198 87">
+  <title>GTVP — The Power Partner</title>
+  <defs>
+    <clipPath id="letters">
+      <path d="M30 51Q5 54 5 84Q5 112 30 115V110Q26 109 26 104V62Q26 57 30 56ZM34 51Q44 52 49 55L52 51H55V75H50Q48 58 34 56ZM34 83H58V87L55 90V106Q46 113 34 115V110Q38 109 38 105V89L34 87Z"/>
+      <path d="M60 70H69Q64 74 64 86H60ZM71.5 70H86.5V110L90 112V116H68V112L71.5 110ZM89 70H98V86H94Q94 75 89 70Z"/>
+      <path d="M101 70H122V73Q118 74 120 79L129 107L126 116H116L104 76L101 74ZM126 70H140V73Q136 74 135 79L128 105L126 98L131 79Q132 75 126 73Z"/>
+      <path d="M142 70H160V110L164 112V116H142V112L145 110V76L142 74ZM162 70Q181 70 181 84Q181 98 162 98V94Q166 94 166 90V78Q166 74 162 74Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#letters)">
+    <path fill="#aed14a" d="M4 50H182V117H4Z"/>
+    <path fill="#168b43" d="M4 49Q57 91 179 112V117H4Z"/>
+  </g>
+  <path fill="#101616" d="M18 109L21 98L24 92Q22 86 28 84L39 81Q44 79 46 70L43 67L40 66L45 66L42 62L47 65L46 61L49 66L55 68L54 70L51 71L50 79L49 84L56 83L58 85L54 92L52 92L55 86L47 89H40L32 97L26 97L23 96L19 109ZM24 87Q21 80 26 81Z"/>
+  <path fill="#176aa1" d="M145 70L146 51L160 69L151 64L149 69Z"/>
+  <path fill="white" d="M147 54L157 68L150 63L149 69Z"/>
+  <path fill="#146ca6" d="M147 55L154 66L149 62Z"/>
+  <path fill="#222" stroke="white" stroke-width="1.4" d="M69 116L79 102L89 116ZM143 116L153 102L163 116Z"/>
+  <path stroke="#555" stroke-width=".8" d="M28 119H168"/>
+  <text x="28" y="129" font-family="Arial,sans-serif" font-size="11" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#333">THE POWER PARTNER</text>
+  <circle cx="190" cy="58" r="8.5" stroke="#aaa" stroke-width=".8" fill="none"/>
+  <text x="190" y="62" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="11" fill="#222">R</text>
+</svg>

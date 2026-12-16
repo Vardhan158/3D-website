@@ -1,0 +1,22 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 20 200 160">
+  <title>StratNex — An Infystrat Company</title>
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#4396d4"/><stop offset="1" stop-color="#365cb4"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#f7bd41"/><stop offset="1" stop-color="#ca9130"/>
+    </linearGradient>
+    <g id="petal">
+      <path fill="none" stroke="url(#blue)" stroke-width="5.6" d="M55 68Q48 68 41 69Q59 108 100 102C72 98 54 74 58 43Q98 51 100 102"/>
+      <path fill="url(#gold)" d="M65 53Q87 62 93 91Q70 82 65 53"/>
+    </g>
+  </defs>
+  <use href="#petal"/>
+  <use href="#petal" transform="translate(200) scale(-1 1)"/>
+  <path fill="none" stroke="url(#blue)" stroke-width="5.6" d="M88 44Q93 34 100 27Q107 34 112 44"/>
+  <g fill="none" stroke="#3869bd" stroke-width="5.4">
+    <path d="M20 124C16 113 1 118 3 127C4 134 21 133 21 144C21 154 6 157 2 146M32 121V154M26 132H38M44 130V154M44 142Q45 129 55 132M77 130V154M77 142a9.4 10.6 0 1 1-18.8 0a9.4 10.6 0 1 1 18.8 0M90 121V154M83 132H97M104 154V121L140 149V115M171 143H151C151 128 170 128 171 143M151 143C151 154 164 156 170 148M178 131L197 153M197 131L178 153"/>
+  </g>
+  <text x="100" y="173" text-anchor="middle" font-family="Century Gothic,Arial,sans-serif" font-size="15" fill="#888" textLength="159" lengthAdjust="spacingAndGlyphs">An Infystrat Company</text>
+</svg>
