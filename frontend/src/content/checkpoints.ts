@@ -31,7 +31,7 @@ export const checkpoints: CheckpointCaption[] = [
     durationSeconds: 6,
     title: "Hire · Train · Deploy",
     caption:
-      "See how KGS selects candidates, trains them with engineering teams and matches them to projects.",
+      "See how KGS selects candidates, trains them with engineering teams and makes them industry ready.",
     highlight: "Company-Led Talent Model",
   },
   {

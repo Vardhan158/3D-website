@@ -57,9 +57,6 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
       {
         text: "Core services: Software Development · IT Consulting & Services · Data & Analytics · Cybersecurity · Artificial Intelligence & Machine Learning · Cloud & Infrastructure Solutions",
       },
-      {
-        text: "Clients: MTN · STANLIB · Standard Bank · Liberty · Nedbank · Old Mutual · MOSIP · Ooredoo · Syngene · AirtelTigo · + many more",
-      },
     ],
   },
   "3": {
@@ -162,9 +159,6 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
           },
         ],
       },
-      {
-        text: "Our partner networks: Cognizant, Capgemini, Tech Mahindra, IBM, Wipro, Cisco, Infosys, TCS, LTIMindtree, Accenture, Adobe, HCLTech, + many more partner networks",
-      },
     ],
   },
   "5": {
@@ -198,9 +192,6 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
             text: "AI-Enabled Development: OpenAI, Gemini, Hugging Face, LangChain, AI IDE (Cursor, Windsurf)",
           },
         ],
-      },
-      {
-        text: "Our partner networks: IBM, Wipro, Cognizant, Infosys, TCS, Capgemini, LTIMindtree, HCLTech, Cisco, Dell, Adobe, Accenture, Tech Mahindra, + many more partner networks",
       },
     ],
   },
@@ -236,9 +227,6 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
           },
         ],
       },
-      {
-        text: "Our partner networks: CGI, PwC, Advance Sensing, MHTechIn, UserReady, Hexaware, NatWest Group, J.P. Morgan, Aabsys, Philips, T-Systems, + many more partner networks",
-      },
     ],
   },
   "7": {
@@ -272,9 +260,6 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
             text: "CI/CD for Data & AI-Enabled Development: Jenkins, GitHub Actions, GitLab CI, Airflow, OpenAI, Gemini, Hugging Face, MLflow",
           },
         ],
-      },
-      {
-        text: "Our partner networks: Quantiphi, Tiger Analytics, Fractal, LatentView, Dailyhunt, Teal, FirstHive, Ada, Confluent, MuleSoft, + many more partner networks",
       },
     ],
   },

@@ -2188,6 +2188,34 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
     transform: translateY(0);
   }
 }
+.journey-details-scrim[data-closing],
+.journey-details-scrim[data-closing] > .journey-details-panel {
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey-details-scrim[data-closing] {
+    transition: opacity 320ms ease;
+  }
+  .journey-details-scrim[data-closing] > .journey-details-panel {
+    transition: transform 380ms cubic-bezier(.22, 1, .36, 1);
+  }
+  .journey-details-scrim[data-closing="true"] {
+    opacity: 0;
+    transition-duration: 260ms;
+  }
+  .journey-details-scrim[data-closing="true"] > .journey-details-panel {
+    transform: translateX(48px);
+    transition: transform 260ms cubic-bezier(.4, 0, .6, 1);
+  }
+  @starting-style {
+    .journey-details-scrim[data-closing="false"] {
+      opacity: 0;
+    }
+    .journey-details-scrim[data-closing="false"] > .journey-details-panel {
+      transform: translateX(48px);
+    }
+  }
+}
 @keyframes details-scrim-in {
   from {
     opacity: 0;
@@ -2447,6 +2475,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   gap: 12px;
 }
 .journey-floating-actions__button {
+  position: relative;
   display: grid;
   width: 48px;
   height: 48px;
@@ -2459,6 +2488,27 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   transition:
     transform 180ms ease,
     box-shadow 180ms ease;
+}
+.journey-floating-actions__label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: #fff;
+  color: #08245c;
+  font: 600 12px Poppins, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, -50%);
+  transition: opacity 180ms ease, transform 180ms ease;
+  box-shadow: 0 6px 18px rgba(8, 36, 92, 0.2);
+}
+.journey-floating-actions__button:hover .journey-floating-actions__label,
+.journey-floating-actions__button:focus-visible .journey-floating-actions__label {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 .journey-floating-actions__button:hover {
   transform: translateY(-3px);
@@ -3494,6 +3544,14 @@ main.journey-page::after {
 .scene-notes .deployment-countdown span {
   font-size: 13px;
 }
+
+/* Keep the deployment controls together on the left side of the scene. */
+#deployment .deployment-countdown,
+#deployment .deployment-checklist,
+#deployment .deployment-plan-button {
+  right: auto;
+  left: clamp(28px, 7vw, 110px);
+}
 @media (max-width: 768px) {
   .scene-notes {
     width: 32%;
@@ -3529,10 +3587,10 @@ main.journey-page::after {
 
 /* The reception display sits above the graduate's head in the artwork. */
 .about-kgs .about-screen {
-  top: 14%;
-  left: 62%;
+  top: 13.4%;
+  left: 58.5%;
   right: auto;
-  width: min(26%, 81cqw);
+  width: min(35%, 90cqw);
   height: auto;
   padding: 0;
   transform: skewY(-6.5deg);
@@ -3619,7 +3677,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 @media (max-aspect-ratio: 1/1) {
   #about-kgs { --subject-x: 85%; }
-  #about-kgs .about-screen { left: max(62%, calc(85% - 76cqw)); }
+  #about-kgs .about-screen { left: max(58.5%, calc(85% - 80cqw)); top: 15%; }
 }
 
 /* Keep CP01 highlights inside the photograph, independent of the fixed copy. */
@@ -3766,7 +3824,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 .is-walking #about-kgs.is-current .about-screen { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .journey-page:not(.is-walking) #about-kgs.is-current .group-branch {
-    animation: group-reveal 450ms ease-out 350ms both;
+    animation: group-reveal 450ms ease-out 350ms backwards;
   }
   #about-kgs.is-current .reception-board[data-playing="false"] .group-branch {
     animation-play-state: paused !important;
@@ -3917,6 +3975,23 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
     align-items: center;
     column-gap: 12px;
     text-align: left;
+  }
+  #hall-of-fame .deployment-dedication h2,
+  #hall-of-fame .deployment-dedication p {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  #hall-of-fame .deployment-dedication h2 {
+    grid-column: 2;
+    grid-row: 1;
+    line-height: 1.2;
+  }
+  #hall-of-fame .deployment-dedication p {
+    grid-column: 2;
+    grid-row: 2;
+    line-height: 1.35;
   }
   #hall-of-fame .deployment-dedication svg { grid-row: span 2; }
   #hall-of-fame .deployment-dedication h2 { font-size: 17px; margin: 0; }

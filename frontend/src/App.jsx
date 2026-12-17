@@ -230,6 +230,8 @@ function App() {
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const [walkerMoving, setWalkerMoving] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [detailsClosing, setDetailsClosing] = useState(false);
+  const detailsScrimRef = useRef(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [planOpen, setPlanOpen] = useState(false);
@@ -356,10 +358,23 @@ function App() {
     return () => window.removeEventListener("keydown", onSpace);
   }, [detailsOpen, contactOpen, planOpen]);
 
-  const closeDetails = () => {
-    restoreDetailsFocusRef.current = true;
-    setDetailsOpen(false);
-  };
+  const closeDetails = () => setDetailsClosing(true);
+
+  useEffect(() => {
+    if (!detailsClosing) return;
+    // Wait for both transitions, including a reversal during opening.
+    const transitions = detailsScrimRef.current.getAnimations({ subtree: true })
+      .filter(({ effect }) => effect.target === detailsScrimRef.current ||
+        effect.target.classList.contains("journey-details-panel"));
+    let cancelled = false;
+    Promise.allSettled(transitions.map((transition) => transition.finished)).then(() => {
+      if (cancelled) return;
+      restoreDetailsFocusRef.current = true;
+      setDetailsOpen(false);
+      setDetailsClosing(false);
+    });
+    return () => { cancelled = true; };
+  }, [detailsClosing]);
 
   const closeContact = () => {
     restoreContactFocusRef.current = true;
@@ -1018,32 +1033,6 @@ function App() {
             </svg>
           </div>
 
-          <div className="deployment-gallery" aria-label="KGS project deployments" role="region">
-            {cp10Talent.length ? (
-              cp10Talent.map((person) => (
-                <article className="deployment-portrait" key={person.name + person.college}>
-                  {person.photo ? (
-                    <img src={person.photo} alt="" />
-                  ) : (
-                    <Trophy aria-hidden="true" size={56} />
-                  )}
-                  <div>
-                    <small>Successfully deployed</small>
-                    <h2>{person.name}</h2>
-                    {person.role && <strong>{person.role}</strong>}
-                    <p>{person.college}</p>
-                    {person.achievement && <p>{person.achievement}</p>}
-                  </div>
-                </article>
-              ))
-            ) : (
-              <div className="deployment-dedication">
-                <Trophy aria-hidden="true" size={36} />
-                <h2>Celebrating our deployed candidates</h2>
-                <p>Honouring those who joined project teams through KGS.</p>
-              </div>
-            )}
-          </div>
         </div>
       </section>
 
@@ -1253,11 +1242,6 @@ function App() {
                 >
                   <span className="journey-timeline__icon">
                     <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-                    {isDone && (
-                      <span className="journey-timeline__badge" aria-hidden="true">
-                        ✓
-                      </span>
-                    )}
                     {isActive && autoplayActive && (
                       <svg
                         className="journey-timeline__ring"
@@ -1301,6 +1285,7 @@ function App() {
                 d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.6 12.6 0 1 0 16 3.2Zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.4 10.4 0 1 1 16 26.1Zm5.7-7.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.3 3.5 5.5 4.8c.8.4 1.5.6 2 .7.8.2 1.6.2 2.2.1.7-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.4Z"
               />
             </svg>
+            <span className="journey-floating-actions__label" aria-hidden="true">WhatsApp</span>
           </a>
           <button
             type="button"
@@ -1310,12 +1295,15 @@ function App() {
             onClick={() => setContactOpen(true)}
           >
             <MessageCircle size={21} aria-hidden="true" />
+            <span className="journey-floating-actions__label" aria-hidden="true">Contact</span>
           </button>
         </div>
       </footer>
 
       {detailsOpen && (
         <div
+          ref={detailsScrimRef}
+          data-closing={detailsClosing}
           className="journey-details-scrim"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) closeDetails();
