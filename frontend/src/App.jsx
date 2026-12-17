@@ -153,6 +153,24 @@ const networkLayers = [
 function NeuralFlow() {
   return (
     <svg className="neural-flow" viewBox="0 0 1672 941" aria-hidden="true">
+      <g className="ai-labels" textAnchor="middle" dominantBaseline="central">
+        <text transform="translate(1215 150) rotate(-9) skewX(-9)" fontSize="20">Neural Network</text>
+        <g transform="translate(1199 359) rotate(-3) skewX(-3)" fontSize="14">
+          <text x="-102">Input</text>
+          <text>Hidden layers</text>
+          <text x="153">Output</text>
+        </g>
+        <text transform="translate(1490 379) rotate(-6) skewX(-10)" fontSize="18">Model Accuracy</text>
+        <text transform="translate(1482 495) rotate(1) skewX(-3)">Training epochs</text>
+        <g transform="translate(1394 590) rotate(3) skewX(-14)">
+          <rect x="-39" y="-13.5" width="78" height="27" rx="5" fill="#345e88" />
+          <text fontSize="13">Predict?</text>
+        </g>
+        <g transform="translate(1374 624) rotate(4) skewX(-14)">
+          <rect x="-32" y="-13.5" width="64" height="27" rx="5" fill="#346749" />
+          <text fontSize="13">Class A</text>
+        </g>
+      </g>
       {networkLayers.map((nodes, layer) => (
         <g key={layer} style={{ "--signal": `${.45 + layer * .65}s` }}>
           {nodes.map(([x, y], index) => (
@@ -193,6 +211,17 @@ const pipelineStages = [
 function PipelineFlow() {
   return (
     <svg className="pipeline-flow" viewBox="0 0 1672 941" aria-hidden="true">
+      <g className="pipeline-labels" textAnchor="middle" dominantBaseline="central">
+        <text transform="translate(1276 210) rotate(-7) skewX(-7)" fontSize="24">Data Pipeline</text>
+        <text transform="translate(1089 207) rotate(-7) skewX(-7)" fill="white">Sources</text>
+        <g transform="translate(1181 281) rotate(-4) skewX(-4)" fontSize="13">
+          <text>Ingest</text>
+          <text x="63">Transform</text>
+          <text x="130">Store</text>
+          <text x="200">Analyze</text>
+        </g>
+        <text transform="translate(1530 478) rotate(1) skewX(1)" fill="white">Analytics Dashboard</text>
+      </g>
       {pipelineStages.map(([time, paths]) => (
         <g key={time} style={{ "--signal": `${time}s` }}>
           {paths.map(d => <path key={d} d={d} pathLength="1" />)}
@@ -858,8 +887,8 @@ function App() {
               {activeSceneIndex === 7 && <SceneEffects checkpoint={8} />}
               <svg className="calendar-marks" viewBox="0 0 1671 941">
                 {[
-                  [1303, 232], [1345, 229], [1389, 225], [1435, 221], [1483, 217], [1534, 212], [1587, 208],
-                  [1303, 276], [1345, 272], [1389, 269], [1435, 265], [1483, 262], [1534, 258], [1587, 255],
+                  [1303, 233], [1345, 228], [1389, 222], [1435, 217], [1483, 211], [1534, 205], [1587, 198],
+                  [1303, 276], [1345, 272], [1389, 269], [1435, 264], [1483, 260], [1534, 255], [1587, 251],
                   [1303, 322],
                 ].map(([x, y], i) => (
                   <g key={i} style={{ "--mark-at": `${i * 320}ms` }}>
@@ -869,7 +898,7 @@ function App() {
                     <g transform={`translate(${x} ${y}) rotate(-4)`}>
                       {/* Cover the ten crosses baked into the calendar photo. */}
                       {i < 10 && (
-                        <rect x="-16" y="-16" width="32" height="32" rx="4" stroke="none"
+                        <rect x="-18" y="-18" width="36" height="36" rx="2" stroke="none"
                           fill={["#e9ddd4", "#e8dcd4", "#e6dad3", "#e4d9d3", "#e2d7d3",
                             "#dfd5d3", "#dcd3d3", "#e9ddd5", "#e8dcd5", "#e6dad4"][i]} />
                       )}

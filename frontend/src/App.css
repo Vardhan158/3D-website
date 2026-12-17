@@ -3144,6 +3144,28 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   0%, 100% { opacity: 0; transform: translateY(0); }
   50% { opacity: 1; transform: translateY(-4px); }
 }
+.pipeline-labels {
+  font: 700 16px Arial, sans-serif;
+  fill: #112f56;
+}
+.pipeline-labels > text[fill="white"] {
+  filter: drop-shadow(0 1px 2px #102b50);
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-current .pipeline-flow { display: block; }
+  .pipeline-flow :is(path, circle, rect) { display: none; }
+}
+.ai-labels {
+  font: 600 15px Arial, sans-serif;
+  fill: white;
+}
+.ai-labels text {
+  filter: drop-shadow(0 1px 2px #0a233c);
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-current .neural-flow { display: block; }
+  .neural-flow :is(path, circle) { display: none; }
+}
 .java-labels {
   font: 700 15px Arial, sans-serif;
   fill: #09234a;
