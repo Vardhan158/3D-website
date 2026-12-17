@@ -996,7 +996,7 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
 }
 .calendar-marks {
-  display: none;
+  display: block;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1006,22 +1006,37 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   stroke-linecap: round;
   stroke-dasharray: 1;
 }
+#deployment:not(.is-current) .calendar-marks :is(text, path) { display: none; }
+.calendar-marks text {
+  stroke: none;
+  fill: white;
+  font: 700 26px Arial, sans-serif;
+}
+.calendar-marks > g:not(:last-child) text { opacity: 0; }
+@keyframes calendar-day {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes calendar-final {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  #deployment.is-current .calendar-marks { display: block; }
+  .calendar-marks > g:not(:last-child) text {
+    animation: calendar-day 320ms step-end var(--mark-at);
+  }
+  .calendar-marks > g:last-child text {
+    animation: calendar-final 1ms step-end var(--mark-at) both;
+  }
   .calendar-marks path {
-    animation: roadmap-check .17s ease-out var(--mark-at) both;
+    animation: roadmap-check .16s ease-out var(--mark-at) both;
   }
   .calendar-marks path + path {
     animation-delay: calc(var(--mark-at) + .16s);
   }
-  #deployment.is-current .deployment-check i {
-    animation: roadmap-arrive .38s ease-out var(--tick-at, .75s) both;
-  }
-  .deployment-check:nth-child(2) { --tick-at: 1.43s; }
-  .deployment-check:nth-child(3) { --tick-at: 2.11s; }
   .deployment-check:nth-child(4) { --tick-at: 2.79s; }
   #deployment .deployment-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
-  #deployment .deployment-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) :is(.calendar-marks path, .deployment-check i) {
+  #deployment .deployment-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) .calendar-marks :is(path, text) {
     animation-play-state: paused !important;
   }
 }
@@ -1039,9 +1054,6 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
 
 .deployment-scene__header,
 .deployment-scene__copy,
-.deployment-countdown,
-.deployment-checklist,
-.deployment-plan-button,
 .deployment-scene__footer {
   position: absolute;
   z-index: 3;
@@ -1073,182 +1085,6 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   line-height: 1.75;
 }
 
-.deployment-countdown {
-  right: clamp(28px, 7vw, 110px);
-  bottom: 15%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 999px;
-  background: rgba(8, 36, 92, 0.94);
-  box-shadow: 0 12px 28px rgba(8, 36, 92, 0.2);
-  color: #fff;
-}
-
-.deployment-countdown strong {
-  color: #a9d488;
-  font-family: Poppins, Arial, sans-serif;
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1;
-}
-.deployment-countdown span {
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.deployment-checklist {
-  top: 51%;
-  left: clamp(28px, 8vw, 126px);
-  display: grid;
-  gap: 7px;
-  width: min(38vw, 520px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.deployment-check {
-  display: flex;
-  min-height: 29px;
-  align-items: center;
-  gap: 10px;
-  color: #08245c;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.deployment-check i {
-  display: grid;
-  width: 19px;
-  height: 19px;
-  flex: 0 0 19px;
-  place-items: center;
-  border-radius: 50%;
-  background: #25796e;
-  color: #fff;
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 700;
-}
-
-.deployment-plan-button {
-  top: calc(51% + 160px);
-  left: clamp(28px, 8vw, 126px);
-  display: inline-flex;
-  align-items: center;
-  gap: 22px;
-  padding: 13px 16px;
-  border: 0;
-  border-radius: 3px;
-  background: #0056b3;
-  box-shadow: 0 8px 18px rgba(8, 36, 92, 0.15);
-  color: #fff;
-  cursor: pointer;
-  font: inherit;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
-.deployment-plan-button:hover {
-  background: #08245c;
-}
-.deployment-plan-button span {
-  color: #a9d488;
-  font-size: 15px;
-  font-weight: 400;
-}
-
-.deployment-plan {
-  width: min(780px, calc(100vw - 32px));
-  max-width: none;
-  max-height: min(88svh, 900px);
-  overflow: auto;
-  padding: clamp(24px, 5vw, 54px);
-  border: 1px solid rgba(8, 36, 92, 0.14);
-  border-radius: 10px;
-  background: #fbfaf5;
-  box-shadow: 0 28px 90px rgba(8, 36, 92, 0.25);
-  color: #08245c;
-}
-
-.deployment-plan::backdrop {
-  background: rgba(8, 21, 46, 0.62);
-  backdrop-filter: blur(5px);
-}
-.deployment-plan__close-form {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-}
-.deployment-plan__close {
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 50%;
-  background: #eaf0e3;
-  color: #08245c;
-  cursor: pointer;
-  font-size: 24px;
-  line-height: 1;
-}
-.deployment-plan h2 {
-  margin: 18px 0 7px;
-  color: #08245c;
-  font-family: Poppins, Arial, sans-serif;
-  font-size: clamp(36px, 6vw, 58px);
-  font-weight: 400;
-  letter-spacing: -0.06em;
-  line-height: 1;
-}
-.deployment-plan__note {
-  margin-bottom: 26px;
-  color: rgba(8, 36, 92, 0.65);
-  font-size: 11px;
-}
-.deployment-plan__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-}
-.deployment-plan__grid section {
-  padding: 16px;
-  border: 1px solid rgba(8, 36, 92, 0.11);
-  border-radius: 6px;
-  background: #fff;
-}
-.deployment-plan__grid h3 {
-  display: grid;
-  gap: 5px;
-  margin-bottom: 12px;
-  color: #0056b3;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.deployment-plan__grid h3 span {
-  color: #08245c;
-  font-family: Poppins, Arial, sans-serif;
-  font-size: 19px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  text-transform: none;
-}
-.deployment-plan__grid ol {
-  display: grid;
-  gap: 7px;
-  margin: 0;
-  padding-left: 17px;
-  color: rgba(8, 36, 92, 0.72);
-  font-size: 10px;
-  line-height: 1.55;
-}
-
 @media (max-width: 700px) {
   .deployment-scene {
     height: 180vh;
@@ -1270,47 +1106,6 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   }
   .deployment-scene__copy p {
     font-size: 9px;
-  }
-  .deployment-countdown {
-    right: 23px;
-    bottom: 14%;
-    padding: 8px 11px;
-    gap: 7px;
-  }
-  .deployment-countdown strong {
-    font-size: 20px;
-  }
-  .deployment-countdown span {
-    font-size: 6px;
-  }
-  .deployment-checklist {
-    top: 43%;
-    left: 27px;
-    width: calc(100% - 54px);
-    gap: 4px;
-    padding: 9px 12px;
-    border-radius: 4px;
-    background: rgba(255, 253, 245, 0.88);
-  }
-  .deployment-check {
-    min-height: 25px;
-    font-size: 9px;
-  }
-  .deployment-check i {
-    width: 16px;
-    height: 16px;
-    flex-basis: 16px;
-    font-size: 9px;
-  }
-  .deployment-plan-button {
-    top: auto;
-    bottom: 7%;
-    left: 27px;
-    padding: 11px 13px;
-    font-size: 7px;
-  }
-  .deployment-plan__grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -2921,56 +2716,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   transition-duration: 1ms !important;
 }
 
-.deployment-checklist {
-  top: 51%;
-  right: clamp(32px, 7vw, 110px);
-  left: auto;
-  width: min(31vw, 450px);
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 8px 22px rgba(8, 36, 92, 0.14);
-}
-
-.deployment-plan-button {
-  top: calc(51% + 160px);
-  right: clamp(32px, 7vw, 110px);
-  left: auto;
-}
-
-@media (max-width: 700px) {
-  .deployment-checklist {
-    top: 46%;
-    right: 10px;
-    left: auto;
-    width: min(55%, 230px);
-    gap: 2px;
-    padding: 6px;
-    background: rgba(255, 255, 255, 0.96);
-  }
-
-  .deployment-check {
-    min-height: 20px;
-    gap: 5px;
-    font-size: 9px;
-  }
-
-  .deployment-check i {
-    width: 16px;
-    height: 16px;
-    flex-basis: 16px;
-    font-size: 9px;
-  }
-
-  .deployment-plan-button {
-    top: 10px;
-    right: 10px;
-    bottom: auto;
-    left: auto;
-    padding: 8px 9px;
-    font-size: 7px;
-  }
-}
 
 
 /* Desktop copy ends at 36vw. Leave space for the scene transition. */
@@ -3366,6 +3111,9 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   .neural-flow .reply-dot {
     animation: typing-dot .65s ease-in-out var(--signal) 2 both;
   }
+  .java-labels tspan {
+    animation: java-type 85ms step-end calc(var(--signal, .35s) + var(--letter-delay)) both;
+  }
   .service-flow path {
     fill: none;
     stroke: #86fbff;
@@ -3396,6 +3144,20 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   0%, 100% { opacity: 0; transform: translateY(0); }
   50% { opacity: 1; transform: translateY(-4px); }
 }
+.java-labels {
+  font: 700 15px Arial, sans-serif;
+  fill: #09234a;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+@keyframes java-type {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-current .service-flow { display: block; }
+  .service-flow :is(path, ellipse) { display: none; }
+}
 @keyframes service-signal {
   from { stroke-dashoffset: .23; opacity: 0; }
   15%, 85% { opacity: 1; }
@@ -3421,6 +3183,20 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   from { opacity: 0; transform: translateY(72px); }
   40% { opacity: .48; }
   to { opacity: 0; transform: translate(7px, -42px); }
+}
+#python-full-stack .training-effects::after {
+  content: "";
+  position: absolute;
+  left: 83.49%;
+  top: 55.15%;
+  width: 2.75%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-4deg) skewX(-15deg);
+  border-radius: 50%;
+  background:
+    linear-gradient(transparent 78%, white 78%),
+    white url("/images/logo-kgs-transparent.png") center 125% / 120% auto no-repeat;
+  box-shadow: 0 1px 2px #34251c55;
 }
 #python-full-stack .sunlight {
   mask-image: radial-gradient(ellipse closest-side, black 65%, transparent);
@@ -3524,47 +3300,21 @@ main.journey-page::after {
   overflow-y: auto;
   border-radius: 12px;
 }
-.scene-notes > :is(.culture-event-card, .deployment-countdown, .deployment-checklist, .deployment-plan-button) {
+.scene-notes > .culture-event-card {
   position: static;
   width: 100%;
   margin: 0;
-}
-.scene-notes .deployment-plan-button {
-  justify-content: center;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-}
-.scene-notes .deployment-check {
-  font-size: 14px;
-}
-.scene-notes .deployment-countdown {
-  justify-content: center;
-  border-radius: 10px;
-}
-.scene-notes .deployment-countdown span {
-  font-size: 13px;
-}
-
-/* Keep the deployment controls together on the left side of the scene. */
-#deployment .deployment-countdown,
-#deployment .deployment-checklist,
-#deployment .deployment-plan-button {
-  right: auto;
-  left: clamp(28px, 7vw, 110px);
 }
 @media (max-width: 768px) {
   .scene-notes {
     width: 32%;
     bottom: 4%;
   }
-  .scene-notes .deployment-checklist,
-  .scene-notes .deployment-countdown,
   .scene-notes .culture-event-card__eyebrow,
   .scene-notes .culture-event-card__link {
     display: none;
   }
-  .scene-notes .culture-event-card,
-  .scene-notes .deployment-plan-button {
+  .scene-notes .culture-event-card {
     padding: 8px;
     gap: 2px;
   }

@@ -72,7 +72,7 @@ export const checkpoints: CheckpointCaption[] = [
   },
   {
     id: 8,
-    durationSeconds: 4,
+    durationSeconds: 6,
     title: "15 Days to Deploy",
     caption:
       "Practise a client call, write a project update and prepare for your first team meeting.",

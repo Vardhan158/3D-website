@@ -72,6 +72,31 @@ function DetailItems({ items }) {
   );
 }
 
+function TrainingIdCard({ transform }) {
+  return (
+    <svg width="100%" height="100%" viewBox="0 0 1672 941" aria-hidden="true">
+      <g transform={transform}>
+        <image href="/images/LOGO.webp" x="-16" y="-8" width="15" height="16"
+          style={{ mixBlendMode: "multiply" }} />
+        <svg x="0" y="-9" width="16" height="18" viewBox="802 157 314 296"
+          preserveAspectRatio="xMidYMid slice" overflow="hidden">
+          <image href="/images/python-full-stack-corporate.webp" width="1672" height="941" />
+        </svg>
+      </g>
+    </svg>
+  )
+}
+
+function TypedLabel({ children, transform, fontSize }) {
+  return (
+    <text transform={transform} fontSize={fontSize}>
+      {Array.from(children, (letter, index) => (
+        <tspan key={index} style={{ "--letter-delay": `${index * 85}ms` }}>{letter}</tspan>
+      ))}
+    </text>
+  );
+}
+
 function ServiceFlow() {
   return (
     <svg className="service-flow" viewBox="0 0 1672 941" aria-hidden="true">
@@ -99,6 +124,19 @@ function ServiceFlow() {
         <ellipse cx="1387" cy="533" rx="21" ry="14" />
         <ellipse cx="1461" cy="538" rx="25" ry="15" />
         <ellipse cx="1547" cy="544" rx="28" ry="16" />
+      </g>
+      <g className="java-labels">
+        <TypedLabel transform="translate(1484 335) rotate(-8)" fontSize="21">Java</TypedLabel>
+        <g style={{ "--signal": "1.55s" }}>
+          <TypedLabel transform="translate(1391 437) rotate(-3)">REST</TypedLabel>
+          <TypedLabel transform="translate(1472 436) rotate(-2)">Spring</TypedLabel>
+          <TypedLabel transform="translate(1565 435) rotate(-1)">MVC</TypedLabel>
+        </g>
+        <g style={{ "--signal": "3.4s" }}>
+          <TypedLabel transform="translate(1387 533) rotate(4)">JPA</TypedLabel>
+          <TypedLabel transform="translate(1461 538) rotate(4)">JDBC</TypedLabel>
+          <TypedLabel transform="translate(1547 544) rotate(4)">MySQL</TypedLabel>
+        </g>
       </g>
     </svg>
   );
@@ -234,7 +272,6 @@ function App() {
   const detailsScrimRef = useRef(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [planOpen, setPlanOpen] = useState(false);
   const detailsOpenRef = useRef(false);
   const reduceMotionRef = useRef(reduceMotion);
   const detailsLinkRef = useRef(null);
@@ -288,7 +325,7 @@ function App() {
   }, [activeSceneIndex, activeSceneDurationSeconds]);
 
   const walkthrough = useRef(null);
-  const autoplayActive = isPlaying && !detailsOpen && !contactOpen && !planOpen;
+  const autoplayActive = isPlaying && !detailsOpen && !contactOpen;
 
   useEffect(() => {
     walkthrough.current?.setPlaying(autoplayActive);
@@ -342,7 +379,7 @@ function App() {
         event.metaKey
       )
         return;
-      if (detailsOpen || contactOpen || planOpen) return;
+      if (detailsOpen || contactOpen) return;
       const target = event.target;
       if (
         target instanceof HTMLElement &&
@@ -356,7 +393,7 @@ function App() {
     };
     window.addEventListener("keydown", onSpace);
     return () => window.removeEventListener("keydown", onSpace);
-  }, [detailsOpen, contactOpen, planOpen]);
+  }, [detailsOpen, contactOpen]);
 
   const closeDetails = () => setDetailsClosing(true);
 
@@ -404,7 +441,6 @@ function App() {
     return () => window.removeEventListener("keydown", onEscape);
   }, [contactOpen, detailsOpen]);
 
-  const planDialogRef = useRef(null);
 
   useEffect(() => {
     const main = document.querySelector(".journey-page");
@@ -761,11 +797,7 @@ function App() {
         src="/images/python-full-stack-corporate.webp"
         alt="The graduate, wearing a KGS ID card on a blue lanyard, works at a laptop in a bright open office."
       >
-        <svg width="100%" height="100%" viewBox="0 0 1672 941" aria-hidden="true"
-          style={{ mixBlendMode: "multiply" }}>
-          <image href="/images/LOGO.webp" x="949" y="583" width="34" height="34"
-            transform="rotate(-2 966 600)" />
-        </svg>
+        <TrainingIdCard transform="translate(966 600) rotate(-2)" />
       </TrainingScene>
 
       <TrainingScene
@@ -777,6 +809,7 @@ function App() {
         src="/images/java-full-stack-corporate.webp"
         alt="The graduate collaborates with a colleague on a microservice architecture in a bright engineering office."
       >
+        <TrainingIdCard transform="translate(947 606) rotate(-3) scale(0.85)" />
         {activeSceneIndex === 4 && <ServiceFlow />}
       </TrainingScene>
 
@@ -789,6 +822,7 @@ function App() {
         src="/images/ai-ml-lab-corporate.webp"
         alt="The graduate reviews a neural network diagram on a glass display."
       >
+        <TrainingIdCard transform="translate(921.5 607.5) rotate(-5) scale(0.9)" />
         {activeSceneIndex === 5 && <NeuralFlow />}
       </TrainingScene>
 
@@ -801,6 +835,7 @@ function App() {
         src="/images/data-engineering-corporate.webp"
         alt="The graduate explains a data pipeline on a wall display to a mentor in a bright office."
       >
+        <TrainingIdCard transform="translate(937.5 526.5) rotate(-8) scale(0.74)" />
         {activeSceneIndex === 6 && <PipelineFlow />}
       </TrainingScene>
 
@@ -816,134 +851,38 @@ function App() {
             src="/images/deployment-readiness-corporate.webp"
             alt="The graduate, wearing his navy blazer and blue ID lanyard, confidently presents on a video call in a bright meeting room."
           />
-          {activeSceneIndex === 7 && (
+          <div className="deployment-effects" aria-hidden="true">
+            <TrainingIdCard transform="translate(982 649) rotate(-4) scale(1.4)" />
+          </div>
             <div className="deployment-effects" aria-hidden="true">
-              <SceneEffects checkpoint={8} />
+              {activeSceneIndex === 7 && <SceneEffects checkpoint={8} />}
               <svg className="calendar-marks" viewBox="0 0 1671 941">
-                {/* Ten days are already marked in the photograph. */}
-                {[[1435, 265], [1483, 262], [1534, 258], [1587, 255], [1303, 322]].map(([x, y], i) => (
-                  <g key={x} transform={`translate(${x} ${y}) rotate(-4)`}
-                    style={{ "--mark-at": `${.45 + .68 * i}s` }}>
-                    <path pathLength="1" d="M-10 -10L10 10" />
-                    <path pathLength="1" d="M10 -10L-10 10" />
+                {[
+                  [1303, 232], [1345, 229], [1389, 225], [1435, 221], [1483, 217], [1534, 212], [1587, 208],
+                  [1303, 276], [1345, 272], [1389, 269], [1435, 265], [1483, 262], [1534, 258], [1587, 255],
+                  [1303, 322],
+                ].map(([x, y], i) => (
+                  <g key={i} style={{ "--mark-at": `${i * 320}ms` }}>
+                    <text transform="translate(1435 159) rotate(-8)" textAnchor="middle">
+                      {15 - i} {i === 14 ? "DAY" : "DAYS"}
+                    </text>
+                    <g transform={`translate(${x} ${y}) rotate(-4)`}>
+                      {/* Cover the ten crosses baked into the calendar photo. */}
+                      {i < 10 && (
+                        <rect x="-16" y="-16" width="32" height="32" rx="4" stroke="none"
+                          fill={["#e9ddd4", "#e8dcd4", "#e6dad3", "#e4d9d3", "#e2d7d3",
+                            "#dfd5d3", "#dcd3d3", "#e9ddd5", "#e8dcd5", "#e6dad4"][i]} />
+                      )}
+                      <path pathLength="1" d="M-10 -10L10 10" />
+                      <path pathLength="1" d="M10 -10L-10 10" />
+                    </g>
                   </g>
                 ))}
               </svg>
             </div>
-          )}
           <div className="deployment-scene__wash" />
 
-          <div className="scene-notes">
-            <div
-              className="deployment-countdown"
-              aria-label="15 days of preparation"
-            >
-              <strong>15</strong>
-              <span>→ 1 DAY</span>
-            </div>
-
-            <ul
-              className="deployment-checklist"
-              aria-label="Preparation checklist"
-            >
-              <li className="deployment-check">
-                <i>✓</i>
-                <span>Communication &amp; meetings</span>
-              </li>
-              <li className="deployment-check">
-                <i>✓</i>
-                <span>Workplace readiness</span>
-              </li>
-              <li className="deployment-check">
-                <i>✓</i>
-                <span>Resume</span>
-              </li>
-              <li className="deployment-check">
-                <i>✓</i>
-                <span>Interview preparation</span>
-              </li>
-            </ul>
-
-            <button
-              className="deployment-plan-button"
-              type="button"
-              onClick={() => {
-                planDialogRef.current?.showModal();
-                setPlanOpen(true);
-              }}
-            >
-              VIEW FULL 15-DAY PLAN <span>↗</span>
-            </button>
-          </div>
         </div>
-
-        <dialog
-          className="deployment-plan"
-          ref={planDialogRef}
-          onClose={() => setPlanOpen(false)}
-          aria-labelledby="deployment-plan-title"
-        >
-          <form method="dialog" className="deployment-plan__close-form">
-            <button
-              className="deployment-plan__close"
-              aria-label="Close 15-day plan"
-            >
-              ×
-            </button>
-          </form>
-          <span className="journey__kicker">
-            <i /> YOUR PREPARATION ROADMAP
-          </span>
-          <h2 id="deployment-plan-title">The 15-day plan</h2>
-          <p className="deployment-plan__note">
-            Suggested outline · tailor each day to the role and cohort.
-          </p>
-          <div className="deployment-plan__grid">
-            <section>
-              <h3>
-                Days 15–12 <span>Communication &amp; meetings</span>
-              </h3>
-              <ol>
-                <li>Set goals and prepare a short introduction.</li>
-                <li>Practice active listening and clear responses.</li>
-                <li>Join a mock stand-up and share a progress update.</li>
-                <li>Rehearse meeting etiquette and follow-ups.</li>
-              </ol>
-            </section>
-            <section>
-              <h3>
-                Days 11–8 <span>Workplace readiness</span>
-              </h3>
-              <ol>
-                <li>Review workplace expectations and routines.</li>
-                <li>Practice collaboration tools and team workflows.</li>
-                <li>Work through giving and receiving feedback.</li>
-                <li>Prepare for a first week with a new team.</li>
-              </ol>
-            </section>
-            <section>
-              <h3>
-                Days 7–4 <span>Resume</span>
-              </h3>
-              <ol>
-                <li>List skills, projects, and measurable outcomes.</li>
-                <li>Draft a clear, concise resume.</li>
-                <li>Practice explaining two project examples.</li>
-                <li>Review and tailor the resume for the role.</li>
-              </ol>
-            </section>
-            <section>
-              <h3>
-                Days 3–1 <span>Interview preparation</span>
-              </h3>
-              <ol>
-                <li>Research the role and prepare questions.</li>
-                <li>Complete a mock interview and reflect.</li>
-                <li>Confirm logistics and get ready to present.</li>
-              </ol>
-            </section>
-          </div>
-        </dialog>
       </section>
 
       <section
@@ -1195,7 +1134,7 @@ function App() {
       <button
         type="button"
         className="journey-playback"
-        hidden={detailsOpen || contactOpen || planOpen}
+        hidden={detailsOpen || contactOpen}
         onClick={() => setIsPlaying((playing) => !playing)}
       >
         {isPlaying ? <Square size={13} fill="currentColor" aria-hidden="true" /> : <Play size={14} fill="currentColor" aria-hidden="true" />}
