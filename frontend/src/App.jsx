@@ -496,11 +496,13 @@ function App() {
     }
 
     const inputLockMs = 700;
-    const initialHash = window.location.hash.replace("#", "");
-    let activeIndex = initialHash
-      ? Math.max(0, scenes.findIndex((scene) => scene.id === initialHash))
-      : 0;
-    if (activeIndex < 0) activeIndex = 0;
+    const initialHash = window.location.hash.slice(1);
+    const linkedIndex = scenes.findIndex(scene => scene.id === initialHash);
+    let activeIndex = Math.max(0, linkedIndex);
+    if (initialHash && linkedIndex >= 0) {
+      const { pathname, search } = window.location;
+      window.history.replaceState(window.history.state, "", pathname + search);
+    }
 
     let inputLocked = false;
     let lockTimer;
@@ -551,10 +553,6 @@ function App() {
       activeIndex = nextIndex;
       setActiveSceneIndex(nextIndex);
       main.dataset.activeScene = String(activeIndex);
-
-      if (scenes[nextIndex]?.id) {
-        window.history.replaceState(null, "", `#${scenes[nextIndex].id}`);
-      }
 
       const reverse = previous.id === "about-kgs" && next.id === "arrival";
       const walking = reverse || (previous.id === "arrival" && next.id === "about-kgs");
