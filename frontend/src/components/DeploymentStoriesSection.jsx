@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import img1 from "../assets/img1.png";
 import img2 from "../assets/img2.png";
 import img3 from "../assets/img3.png";
@@ -16,6 +17,8 @@ import img14 from "../assets/img14.png";
 import img15 from "../assets/img15.png";
 
 export function DeploymentStoriesSection() {
+  const scrollRef = useRef(null);
+
   const images = [
     img1,
     img2,
@@ -34,6 +37,18 @@ export function DeploymentStoriesSection() {
     img15,
   ];
 
+  const scrollLeft = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: -scrollRef.current.clientWidth * 0.8, behavior: "smooth" });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: scrollRef.current.clientWidth * 0.8, behavior: "smooth" });
+    }
+  };
+
   return (
     <section className="deployment-stories-section" aria-label="Our Deployment Stories">
       <div className="deployment-stories-banner">
@@ -46,14 +61,32 @@ export function DeploymentStoriesSection() {
         </div>
       </div>
 
-      <div className="deployment-stories-grid-container">
-        <div className="deployment-stories-grid">
+      <div className="deployment-stories-carousel-container">
+        <button
+          type="button"
+          onClick={scrollLeft}
+          className="carousel-btn carousel-btn--left"
+          aria-label="Scroll backward"
+        >
+          <ChevronLeft size={24} />
+        </button>
+
+        <div className="deployment-stories-track" ref={scrollRef}>
           {images.map((imgSrc, index) => (
             <div key={index} className="story-image-card">
               <img src={imgSrc} alt={`Deployment Story ${index + 1}`} className="story-image-card__img" />
             </div>
           ))}
         </div>
+
+        <button
+          type="button"
+          onClick={scrollRight}
+          className="carousel-btn carousel-btn--right"
+          aria-label="Scroll forward"
+        >
+          <ChevronRight size={24} />
+        </button>
       </div>
     </section>
   );
