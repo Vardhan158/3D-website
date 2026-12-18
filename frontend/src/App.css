@@ -1,27 +1,3 @@
-.calendar-marks {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  stroke: #748529;
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-}
-#deployment:not(.is-current) .calendar-marks :is(text, path) {
-  display: none;
-}
-.calendar-marks text {
-  stroke: none;
-  fill: white;
-  font:
-    700 26px Arial,
-    sans-serif;
-}
-.calendar-marks > g:not(:last-child) text {
-  opacity: 0;
-}
 @keyframes calendar-day {
   from {
     opacity: 1;

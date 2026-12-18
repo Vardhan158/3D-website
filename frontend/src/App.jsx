@@ -993,7 +993,7 @@ function App() {
               </div>
               <div className="deployment-effects z-[1] absolute inset-y-0 right-0 left-auto w-[clamp(100cqw,calc(100cqh*1671/941),175cqw)] aspect-[1671/941] h-auto pointer-events-none" aria-hidden="true">
                 {activeSceneIndex === 7 && <SceneEffects checkpoint={8} />}
-                <svg className="calendar-marks" viewBox="0 0 1671 941">
+                <svg className="calendar-marks block absolute inset-0 w-full h-full stroke-[#748529] stroke-[4] stroke-round [stroke-dasharray:1] [&_text]:stroke-none [&_text]:fill-white [&_text]:font-bold [&_text]:text-[26px] [&_text]:font-sans [&_>g:not(:last-child)_text]:opacity-0" viewBox="0 0 1671 941">
                   {[
                     [1303, 233],
                     [1345, 228],
