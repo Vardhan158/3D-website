@@ -85,31 +85,38 @@ export function DeploymentStoriesSection() {
   };
 
   return (
-    <section className="deployment-stories-section" aria-label="Our Deployment Stories">
-      <div className="deployment-stories-banner">
-        <div className="deployment-stories-banner__content">
-          <span className="deployment-stories-banner__eyebrow">KGS SUCCESS METRICS</span>
-          <h2 className="deployment-stories-banner__title">OUR DEPLOYMENT STORIES</h2>
-          <p className="deployment-stories-banner__subtitle">
+    <section className="relative z-10 w-full bg-white border-t border-slate-200" aria-label="Our Deployment Stories">
+      <div className="flex items-center justify-center w-full min-h-[220px] py-[60px] px-[4vw] bg-white box-border">
+        <div className="flex flex-col items-center text-center max-w-[800px]">
+          <span className="text-[#70b62c] font-['Poppins',Arial,sans-serif] text-[12px] font-bold tracking-[0.14em] uppercase mb-[8px]">
+            KGS SUCCESS METRICS
+          </span>
+          <h2 className="text-[#0b3470] font-['Poppins',Arial,sans-serif] text-[clamp(28px,3.8vw,52px)] font-extrabold tracking-[0.06em] uppercase leading-[1.15] m-0 mb-[12px]">
+            OUR DEPLOYMENT STORIES
+          </h2>
+          <p className="text-[#475569] font-['Poppins',Arial,sans-serif] text-[clamp(14px,1.1vw,17px)] font-normal leading-[1.5] m-0">
             Real stories of graduate engineers successfully deployed into enterprise client projects across global regions.
           </p>
         </div>
       </div>
 
-      <div className="deployment-stories-carousel-container">
+      <div className="relative w-full max-w-[1240px] mx-auto px-[4vw] pb-[72px] box-border">
         <button
           type="button"
           onClick={scrollLeft}
-          className="carousel-btn carousel-btn--left"
+          className="absolute top-1/2 -translate-y-1/2 z-10 w-[48px] h-[48px] rounded-full bg-[#0b3470] text-white border-0 cursor-pointer grid place-items-center shadow-[0_8px_24px_rgba(11,52,112,0.25)] transition-all duration-200 hover:bg-[#70b62c] hover:scale-108 left-[12px] max-sm:w-[38px] max-sm:h-[38px]"
           aria-label="Scroll backward"
         >
           <ChevronLeft size={24} />
         </button>
 
-        <div className="deployment-stories-track" ref={scrollRef}>
+        <div className="flex gap-[24px] overflow-x-auto [scroll-snap-type:x_mandatory] [scroll-behavior:smooth] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-[12px] px-[4px]" ref={scrollRef}>
           {images.map((imgSrc, index) => (
-            <div key={index} className="story-image-card">
-              <img src={imgSrc} alt={`Deployment Story ${index + 1}`} className="story-image-card__img" />
+            <div
+              key={index}
+              className="flex-[0_0_calc((100%-48px)/3)] max-lg:flex-[0_0_calc((100%-24px)/2)] max-sm:flex-[0_0_100%] [scroll-snap-align:start] bg-white border border-slate-200 rounded-[14px] overflow-hidden aspect-[1/1.12] shadow-[0_6px_20px_rgba(8,36,92,0.06)] flex items-center justify-center p-[8px]"
+            >
+              <img src={imgSrc} alt={`Deployment Story ${index + 1}`} className="w-full h-full object-contain block rounded-[8px]" />
             </div>
           ))}
         </div>
@@ -117,7 +124,7 @@ export function DeploymentStoriesSection() {
         <button
           type="button"
           onClick={scrollRight}
-          className="carousel-btn carousel-btn--right"
+          className="absolute top-1/2 -translate-y-1/2 z-10 w-[48px] h-[48px] rounded-full bg-[#0b3470] text-white border-0 cursor-pointer grid place-items-center shadow-[0_8px_24px_rgba(11,52,112,0.25)] transition-all duration-200 hover:bg-[#70b62c] hover:scale-108 right-[12px] max-sm:w-[38px] max-sm:h-[38px]"
           aria-label="Scroll forward"
         >
           <ChevronRight size={24} />
