@@ -93,7 +93,6 @@ export function BelowHeroSection({ setContactOpen }) {
         <div className="below-hero-panoramic__overlay" aria-hidden="true" />
 
         <div className="below-hero-panoramic__container">
-          <span className="panoramic-label">HIRE • TRAIN • DEPLOY</span>
           <h2 className="panoramic-heading">
             Don't hire for potential.
             <br />
