@@ -120,6 +120,11 @@ main.journey-page > section.journey-scene.is-current {
   pointer-events: auto;
 }
 
+.achievement-scene__stage {
+  overflow: hidden;
+  background: linear-gradient(90deg, #f7e6da 66%, #142847 66%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .journey-page *,
   .journey-page *::before,
