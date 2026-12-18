@@ -1167,10 +1167,10 @@ function App() {
         className={`journey-fixed-copy${nextCheckpoint ? "" : " is-final"}`}
         inert={detailsOpen || contactOpen}
       >
-        <h1>
-          Experience the Industry,
+        <h1 key={`h1-${activeCheckpoint.id}`}>
+          {activeCheckpoint.headline}
           <br />
-          Shape Your <em>Future</em>
+          <em>{activeCheckpoint.headlineEm}</em>
         </h1>
         <div
           className="journey-caption"
