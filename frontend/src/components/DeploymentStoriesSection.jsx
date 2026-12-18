@@ -15,17 +15,17 @@ export function DeploymentStoriesSection() {
 
   const stories = [
     {
-      type: "instagram",
-      permalink: "https://www.instagram.com/reel/DgE2nrTPMtT/",
+      type: "card",
+      name: "Rahul Sharma",
+      role: "Full Stack Python & Cloud Engineer",
+      client: "InfyStrat Enterprise Client (FinTech)",
+      snippet: "Transitioned from engineering graduate to deploying live enterprise microservices within 15 days of program completion.",
       stream: "Python Full Stack",
     },
     {
-      type: "card",
-      name: "Ananya Patel",
-      role: "Java Spring Boot Architect",
-      client: "StratNex Technology Solutions",
-      snippet: "Mastered distributed cloud architectures and was successfully deputed to a Tier-1 global client infrastructure team.",
-      stream: "Java Microservices",
+      type: "instagram",
+      permalink: "https://www.instagram.com/reel/DgE2nrTPMtT/",
+      stream: "Instagram Reel",
     },
     {
       type: "card",
@@ -60,7 +60,6 @@ export function DeploymentStoriesSection() {
                 <div className="instagram-embed-wrapper">
                   <blockquote
                     className="instagram-media"
-                    data-instgrm-captioned
                     data-instgrm-permalink={`${story.permalink}?utm_source=ig_embed&amp;utm_campaign=loading`}
                     data-instgrm-version="14"
                     style={{
