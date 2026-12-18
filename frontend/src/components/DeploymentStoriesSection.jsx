@@ -23,20 +23,20 @@ function InstagramIcon({ size = 18 }) {
 export function DeploymentStoriesSection() {
   const stories = [
     {
+      type: "custom-instagram",
+      handle: "@kaizentrix_global_solutions",
+      avatar: "/images/LOGO.webp",
+      permalink: "https://www.instagram.com/reel/DgE2nrTPMtT/?utm_source=ig_web_copy_link&hvrq=NTc4MTIwNjQ2YQ==",
+      caption: "A post shared by Kaizentrix Global Solutions — Successful graduate placement & deployment stories! 🚀",
+      stream: "Instagram Reel",
+    },
+    {
       type: "card",
       name: "Rahul Sharma",
       role: "Full Stack Python & Cloud Engineer",
       client: "InfyStrat Enterprise Client (FinTech)",
       snippet: "Transitioned from engineering graduate to deploying live enterprise microservices within 15 days of program completion.",
       stream: "Python Full Stack",
-    },
-    {
-      type: "custom-instagram",
-      handle: "@kaizentrix_global_solutions",
-      avatar: "/images/LOGO.webp",
-      permalink: "https://www.instagram.com/reel/DgE2nrTPMtT/",
-      caption: "A post shared by Kaizentrix Global Solutions — Successful graduate placement & deployment stories! 🚀",
-      stream: "Instagram Reel",
     },
     {
       type: "card",
