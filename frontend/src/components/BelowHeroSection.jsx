@@ -22,6 +22,15 @@ export function BelowHeroSection() {
           </span>
         </div>
       </div>
+      <div className="below-hero-panoramic">
+        <img
+          className="below-hero-panoramic__image"
+          src="/images/tech-park-panoramic-corporate.webp"
+          alt="Modern glass corporate IT tech park campus in bright natural daylight"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
     </section>
   );
 }

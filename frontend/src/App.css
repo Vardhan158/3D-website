@@ -4119,6 +4119,35 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   }
 }
 
+/* Full-Width Panoramic IT Tech Park Image */
+.below-hero-panoramic {
+  position: relative;
+  width: 100%;
+  height: clamp(500px, 55vh, 600px);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: block;
+}
+
+.below-hero-panoramic__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: none !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .below-hero-panoramic {
+    height: clamp(320px, 45vh, 420px);
+  }
+}
+
 @media (max-width: 600px) {
   .below-hero-section,
   .below-hero-banner {
