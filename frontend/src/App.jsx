@@ -14,6 +14,8 @@ import {
   Database,
   Globe,
   Handshake,
+  Menu,
+  X,
   Mic,
   MessageCircle,
   Play,
@@ -300,6 +302,7 @@ function App() {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [detailsClosing, setDetailsClosing] = useState(false);
   const detailsScrimRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const detailsOpenRef = useRef(false);
@@ -355,7 +358,7 @@ function App() {
   }, [activeSceneIndex, activeSceneDurationSeconds]);
 
   const walkthrough = useRef(null);
-  const autoplayActive = isPlaying && !detailsOpen && !contactOpen;
+  const autoplayActive = isPlaying && !detailsOpen && !contactOpen && !menuOpen;
 
   useEffect(() => {
     walkthrough.current?.setPlaying(autoplayActive);
@@ -675,6 +678,43 @@ function App() {
   }, []);
 
   return (
+    <>
+      <header className="site-bar" inert={detailsOpen || contactOpen}
+        onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+        }}
+        onKeyDown={event => {
+          if (event.key === "Escape") {
+            setMenuOpen(false);
+            event.currentTarget.querySelector(".site-toggle").focus();
+          }
+        }}>
+        <button className="site-brand" aria-label="KGS home" onClick={() => {
+          setMenuOpen(false);
+          window.scrollTo(0, 0);
+          navigateRef.current?.(-activeSceneIndex, true);
+        }}>
+          <img src="/images/logo-kgs-transparent.png" alt="KGS" />
+        </button>
+        <button className="site-toggle" aria-expanded={menuOpen} aria-controls="site-links"
+          aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+        <nav id="site-links" aria-label="Primary" data-open={menuOpen}>
+          {[[0, "Home"], [1, "About KGS"], [2, "Hire · Train · Deploy"], [3, "Training"],
+            [8, "Life at KGS"], [11, "Global Presence"]].map(([index, label]) => (
+            <button key={index} aria-current={activeSceneIndex === index ? "page" : undefined}
+              onClick={() => {
+                setMenuOpen(false);
+                navigateRef.current?.(index - activeSceneIndex, true);
+              }}>{label}</button>
+          ))}
+        </nav>
+        <button className="site-contact" onClick={() => {
+          setMenuOpen(false);
+          setContactOpen(true);
+        }}>Contact us <span aria-hidden="true">&#8599;</span></button>
+      </header>
     <main
       className="journey-page"
       data-paused={!isPlaying}
@@ -1212,7 +1252,8 @@ function App() {
               className="journey-details-link"
               onClick={() => {
                 setIsPlaying(true);
-                navigateRef.current?.(-activeSceneIndex, true);
+                window.scrollTo(0, 0);
+          navigateRef.current?.(-activeSceneIndex, true);
               }}
             >
               Replay the journey <span aria-hidden="true">↻</span>
@@ -1433,6 +1474,7 @@ function App() {
         </div>
       )}
     </main>
+    </>
   );
 }
 

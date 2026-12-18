@@ -3261,8 +3261,8 @@ main.journey-page::after {
   .journey-page .journey-fixed-copy {
     left: 4vw;
     width: min(calc(var(--copy-edge) - 4vw), 620px);
-    top: calc((100dvh - var(--navigation-space)) / 2);
-    max-height: calc(100dvh - var(--navigation-space) - 32px);
+    top: calc((var(--hero-height) - var(--navigation-space)) / 2);
+    max-height: calc(var(--hero-height) - var(--navigation-space) - 32px);
     overflow-y: auto;
     transform: translateY(-50%);
   }
@@ -3430,7 +3430,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 
 @media (min-width: 769px) {
   main.journey-page:is([data-active-scene="0"], [data-active-scene="1"]) .journey-fixed-copy {
-    top: max(16px, calc((100dvh - var(--navigation-space)) / 2 - 190px));
+    top: max(16px, calc((var(--hero-height) - var(--navigation-space)) / 2 - 190px));
     transform: none;
   }
 }
@@ -3913,4 +3913,92 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 .journey-page[data-paused="true"] > section *::before,
 .journey-page[data-paused="true"] > section *::after {
   animation-play-state: paused !important;
+}
+
+:root {
+  --bar-height: clamp(58px, 8.4dvh, 80px);
+  --hero-height: calc(100dvh - var(--bar-height));
+}
+.site-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--bar-height);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4vw;
+  background: #fff;
+  box-shadow: 0 1px 8px #09296112;
+}
+.site-bar button {
+  font-family: inherit;
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 600;
+  background: none;
+  border: 0;
+  color: #102c56;
+  padding: 0;
+  cursor: pointer;
+}
+.site-brand img { display: block; height: calc(var(--bar-height) - 10px); }
+.site-bar nav { display: flex; gap: clamp(18px, 2.2vw, 44px); height: 100%; }
+.site-bar nav button { border-block: 3px solid transparent; }
+.site-bar nav button:is(:hover, [aria-current]) {
+  color: #0066cd;
+  border-bottom-color: currentColor;
+}
+.site-bar .site-contact {
+  color: white;
+  background: #064c9a;
+  padding: 11px 18px;
+  border-radius: 8px;
+}
+.site-contact span { margin-left: 6px; }
+.site-bar .site-contact:hover { background: #083574; }
+.site-toggle { display: none; }
+@media (max-width: 940px) {
+  .site-toggle { display: grid; order: 3; margin-left: 18px; }
+  .site-contact { margin-left: auto; }
+  .site-bar nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    height: auto;
+    max-height: var(--hero-height);
+    overflow: auto;
+    background: white;
+    box-shadow: 0 12px 20px #102c5620;
+    padding: 8px 4vw 16px;
+    gap: 0;
+  }
+  .site-bar nav[data-open="true"] { display: grid; }
+  .site-bar nav button { text-align: left; padding: 10px 0; }
+}
+/* Keep fixed scene layers and controls inside the hero viewport. */
+#root > main.journey-page {
+  position: fixed;
+  inset: var(--bar-height) 0 0;
+  height: var(--hero-height);
+  min-height: 0;
+  transform: translateZ(0);
+  overflow: hidden;
+}
+#root > main.journey-page > section.journey-scene { height: 100%; }
+@media (max-width: 768px) {
+  #root > main.journey-page {
+    position: relative;
+    inset: auto;
+    margin-top: var(--bar-height);
+    height: auto;
+    min-height: var(--hero-height);
+    transform: none;
+    overflow: visible;
+    overflow-x: clip;
+  }
+  #root > main.journey-page > section.journey-scene {
+    top: var(--bar-height);
+    height: var(--hero-height);
+  }
+  .journey-page .journey-playback:not([hidden]) { top: calc(var(--bar-height) + 12px); }
 }
