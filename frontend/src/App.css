@@ -3891,3 +3891,18 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] {
   border-radius: 99px;
   white-space: nowrap;
 }
+
+.story-card--instagram {
+  padding: 16px !important;
+  background: #f8fafc !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.instagram-embed-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
