@@ -9,7 +9,7 @@ export function HeroSection({
 }) {
   return (
     <section
-      className="journey"
+      className="journey relative h-[220vh] bg-[#e9f1ee]"
       id="arrival"
       aria-label="Checkpoint 1: Journey Begins"
     >
