@@ -3822,7 +3822,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 .site-bar button {
   font-family: "Poppins", Arial, sans-serif;
-  font-size: clamp(13px, 1vw, 16px);
+  font-size: clamp(11px, 0.8vw, 13px);
   font-weight: 600;
   background: none;
   border: 0;
@@ -3832,31 +3832,34 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 .site-brand img {
   display: block;
-  height: calc(var(--bar-height) - 18px);
+  height: calc(var(--bar-height) - 22px);
   aspect-ratio: 600 / 240;
   object-fit: cover;
   object-position: top;
 }
-.site-bar nav { display: flex; gap: clamp(12px, 1.25vw, 28px); height: 100%; }
+.site-bar nav { display: flex; gap: clamp(10px, 1vw, 20px); height: 100%; }
 .site-bar nav span {
   display: flex;
   align-items: center;
   white-space: nowrap;
   text-decoration: none;
   color: #102c56;
-  font-size: clamp(12px, .94vw, 16px);
+  font-size: clamp(11px, 0.75vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 .site-actions {
   display: flex;
   align-items: center;
-  gap: clamp(8px, 0.8vw, 14px);
+  gap: clamp(6px, 0.6vw, 12px);
 }
 .site-bar .site-contact {
-  font-size: clamp(13px, 1vw, 16px);
+  font-size: clamp(11px, 0.8vw, 13px);
+  font-weight: 600;
   color: white;
   background: #064c9a;
-  padding: 11px 18px;
-  border-radius: 8px;
+  padding: 7px 14px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 200ms ease;
 }
@@ -3864,12 +3867,12 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   background: #08245c;
 }
 .site-bar .site-portal {
-  font-size: clamp(13px, 1vw, 16px);
+  font-size: clamp(11px, 0.8vw, 13px);
   font-weight: 600;
   color: white;
   background: #65b32e;
-  padding: 11px 18px;
-  border-radius: 8px;
+  padding: 7px 14px;
+  border-radius: 6px;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -3883,11 +3886,11 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 .site-toggle { display: none; }
 @media (max-width: 1199px) {
   .site-toggle { display: grid; order: 3; margin-left: 12px; }
-  .site-actions { margin-left: auto; order: 2; gap: 8px; }
+  .site-actions { margin-left: auto; order: 2; gap: 6px; }
   .site-bar .site-contact,
   .site-bar .site-portal {
-    font-size: 11px;
-    padding: 7px 11px;
+    font-size: 10px;
+    padding: 5px 9px;
   }
   .site-bar nav {
     display: none;
