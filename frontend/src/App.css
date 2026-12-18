@@ -1765,6 +1765,49 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   transform: translateY(-50%);
   color: #08245c;
 }
+.journey-fixed-copy__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #65b32e;
+  font: 700 11px/1 Poppins, Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.journey-eyebrow-dot {
+  color: #0056b3;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hero-banner-bar {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(8, 36, 92, 0.12);
+  box-shadow: 0 4px 16px rgba(8, 36, 92, 0.1);
+  z-index: 3;
+  pointer-events: none;
+}
+.hero-banner-item {
+  color: #08245c;
+  font: 700 12px/1 Poppins, Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero-banner-dot {
+  color: #65b32e;
+  font-size: 13px;
+  font-weight: 700;
+}
 .journey-fixed-copy h1 {
   margin: 22px 0 15px;
   color: #08245c;
