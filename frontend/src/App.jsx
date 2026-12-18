@@ -999,14 +999,14 @@ function App() {
       </section>
 
       <section
-        className="global-scene"
+        className="global-scene relative h-[220vh] bg-[#e9f1ee]"
         id="global-presence"
         aria-label="Checkpoint 12: Global Presence"
       >
-        <div className="global-scene__stage" data-camera="" style={cameraStyle(checkpoints[11])}
+        <div className="global-scene__stage sticky top-0 w-full h-[100svh] overflow-hidden isolate bg-[#e8e5d8]" data-camera="" style={cameraStyle(checkpoints[11])}
           data-playing={autoplayActive}>
           <img
-            className="global-scene__fallback"
+            className="global-scene__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out"
             src="/images/global-presence-corporate.webp"
             alt="The graduate looks out over a golden-hour skyline as a glowing globe connects India to the world."
           />
@@ -1017,7 +1017,7 @@ function App() {
               <InteractiveGlobe />
             </div>
           )}
-          <div className="global-scene__wash" />
+          <div className="global-scene__wash absolute inset-0 w-full h-full" />
         </div>
       </section>
 
