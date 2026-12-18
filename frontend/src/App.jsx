@@ -914,7 +914,7 @@ function App() {
               <div className="about-kgs__wash absolute inset-0 w-full h-full z-[2] pointer-events-none bg-[linear-gradient(90deg,rgba(255,253,245,0.12),transparent_58%),linear-gradient(0deg,rgba(8,36,92,0.14),transparent_24%)]" />
 
               <div className="reception-board" data-playing={autoplayActive}>
-                <div className="about-screen">
+                <div className="about-screen absolute top-[7%] right-[6.5%] w-[37%] h-[34%] flex flex-col justify-end gap-[clamp(5px,0.8vh,10px)] p-[clamp(10px,1.3vw,20px)] [transform:perspective(1000px)_rotateY(-1deg)_skewY(-1.5deg)] origin-center pointer-events-none z-[3]">
                   <CompanyGroup />
                 </div>
               </div>
