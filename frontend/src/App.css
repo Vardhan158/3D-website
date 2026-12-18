@@ -3846,17 +3846,49 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   color: #102c56;
   font-size: clamp(12px, .94vw, 16px);
 }
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.8vw, 14px);
+}
 .site-bar .site-contact {
   font-size: clamp(13px, 1vw, 16px);
   color: white;
   background: #064c9a;
   padding: 11px 18px;
   border-radius: 8px;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+.site-bar .site-contact:hover {
+  background: #08245c;
+}
+.site-bar .site-portal {
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 600;
+  color: white;
+  background: #65b32e;
+  padding: 11px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: background 200ms ease;
+}
+.site-bar .site-portal:hover {
+  background: #549824;
 }
 .site-toggle { display: none; }
 @media (max-width: 1199px) {
-  .site-toggle { display: grid; order: 3; margin-left: 18px; }
-  .site-contact { margin-left: auto; }
+  .site-toggle { display: grid; order: 3; margin-left: 12px; }
+  .site-actions { margin-left: auto; order: 2; gap: 8px; }
+  .site-bar .site-contact,
+  .site-bar .site-portal {
+    font-size: 11px;
+    padding: 7px 11px;
+  }
   .site-bar nav {
     display: none;
     position: absolute;

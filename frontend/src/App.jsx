@@ -35,7 +35,6 @@ const navLabels = [
   "HOME",
   "PROGRAMS",
   "ABOUT US",
-  "STUDENT PORTAL",
   "ONLINE-LEARNING",
   "SUCCESS STORIES",
   "NEW BATCHES",
@@ -701,7 +700,17 @@ function App() {
             <span key={label}>{label}</span>
           ))}
         </nav>
-        <span className="site-contact">Contact us</span>
+        <div className="site-actions">
+          <span className="site-contact" onClick={() => setContactOpen(true)}>Contact us</span>
+          <a
+            className="site-portal"
+            href="https://student.kaizentrixglobal.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Student Portal <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </header>
     <main
       className="journey-page"
