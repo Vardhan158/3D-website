@@ -2350,12 +2350,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   font-weight: 700;
 }
 
-/* Step 6: consistent Poppins type and readable contrast across every checkpoint. */
-.journey-page,
-.journey-page * {
-  font-family: "Poppins", Arial, sans-serif;
-}
-
 
 .journey-fixed-copy {
   left: min(4vw, 98px);
@@ -3911,9 +3905,6 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   background: #fff;
   box-shadow: 0 1px 8px #09296112;
 }
-.journey-page[data-active-scene="0"] .journey-caption h2 {
-  font-weight: 600;
-}
 .site-bar button {
   font-family: "Poppins", Arial, sans-serif;
   font-size: clamp(13px, 1vw, 16px);
@@ -3983,4 +3974,10 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
     top: var(--bar-height);
     height: var(--hero-height);
   }
+}
+
+/* Keep checkpoint text, navigation, dialogs and inline SVG labels consistent. */
+#root, #root * {
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 600;
 }
