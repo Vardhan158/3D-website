@@ -4274,15 +4274,6 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   flex-wrap: wrap;
 }
 
-.trusted-by-label {
-  color: rgba(255, 255, 255, 0.65);
-  font-family: 'Poppins', Arial, sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .trusted-logo-dot {
   color: #70BF44;
   font-size: 12px;
