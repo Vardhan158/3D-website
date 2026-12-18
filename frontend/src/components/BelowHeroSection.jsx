@@ -87,35 +87,26 @@ export function BelowHeroSection() {
           loading="lazy"
           decoding="async"
         />
-        <div className="below-hero-stats">
-          <div className="stat-card" style={{ "--i": 0 }}>
-            <div className="stat-card__accent" />
-            <div className="stat-card__body">
-              <span className="stat-card__number">
-                <CountUpNumber target={200} suffix="+" duration={1500} delay={0} startAnimate={startAnimate} />
-              </span>
-              <span className="stat-card__label">Candidates we hire every month</span>
-            </div>
+        <div className="below-hero-stats-row">
+          <div className="stat-item" style={{ "--i": 0 }}>
+            <span className="stat-item__number">
+              <CountUpNumber target={200} suffix="+" duration={1500} delay={0} startAnimate={startAnimate} />
+            </span>
+            <span className="stat-item__label">Candidates we hire every month</span>
           </div>
 
-          <div className="stat-card" style={{ "--i": 1 }}>
-            <div className="stat-card__accent" />
-            <div className="stat-card__body">
-              <span className="stat-card__number">
-                <CountUpNumber target={4} suffix="" duration={1500} delay={300} startAnimate={startAnimate} />
-              </span>
-              <span className="stat-card__label">Streams we train in</span>
-            </div>
+          <div className="stat-item" style={{ "--i": 1 }}>
+            <span className="stat-item__number">
+              <CountUpNumber target={4} suffix="" duration={1500} delay={300} startAnimate={startAnimate} />
+            </span>
+            <span className="stat-item__label">Streams we train in</span>
           </div>
 
-          <div className="stat-card" style={{ "--i": 2 }}>
-            <div className="stat-card__accent" />
-            <div className="stat-card__body">
-              <span className="stat-card__number">
-                <CountUpNumber target={900} suffix="+" duration={1500} delay={600} startAnimate={startAnimate} />
-              </span>
-              <span className="stat-card__label">Clients we deploy to</span>
-            </div>
+          <div className="stat-item" style={{ "--i": 2 }}>
+            <span className="stat-item__number">
+              <CountUpNumber target={900} suffix="+" duration={1500} delay={600} startAnimate={startAnimate} />
+            </span>
+            <span className="stat-item__label">Clients we deploy to</span>
           </div>
         </div>
       </div>
