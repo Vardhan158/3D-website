@@ -3816,7 +3816,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4vw;
+  padding: 0 2.5vw;
   background: #fff;
   box-shadow: 0 1px 8px #09296112;
 }
@@ -3831,9 +3831,17 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   cursor: pointer;
 }
 .site-brand img { display: block; height: calc(var(--bar-height) - 10px); }
-.site-bar nav { display: flex; gap: clamp(18px, 2.2vw, 44px); height: 100%; }
-.site-bar nav button { border-block: 3px solid transparent; }
-.site-bar nav button:is(:hover, [aria-current]) {
+.site-bar nav { display: flex; gap: clamp(12px, 1.25vw, 28px); height: 100%; }
+.site-bar nav a {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #102c56;
+  font-size: clamp(12px, .94vw, 16px);
+  border-block: 3px solid transparent;
+}
+.site-bar nav a:is(:hover, :focus-visible) {
   color: #0066cd;
   border-bottom-color: currentColor;
 }
@@ -3846,7 +3854,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 .site-contact span { margin-left: 6px; }
 .site-bar .site-contact:hover { background: #083574; }
 .site-toggle { display: none; }
-@media (max-width: 940px) {
+@media (max-width: 1199px) {
   .site-toggle { display: grid; order: 3; margin-left: 18px; }
   .site-contact { margin-left: auto; }
   .site-bar nav {
@@ -3862,7 +3870,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
     gap: 0;
   }
   .site-bar nav[data-open="true"] { display: grid; }
-  .site-bar nav button { text-align: left; padding: 10px 0; }
+  .site-bar nav a { font-size: 14px; padding: 10px 0; }
 }
 /* Keep fixed scene layers and controls inside the hero viewport. */
 #root > main.journey-page {

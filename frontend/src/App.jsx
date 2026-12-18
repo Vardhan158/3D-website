@@ -31,6 +31,18 @@ import "./App.css";
 
 const HERO_IMAGE = "/images/graduate-journey-hero-corporate.webp";
 
+const navLinks = [
+  ["HOME", "https://dheecodinglab.com/"],
+  ["PROGRAMS", "https://dheecodinglab.com/courses"],
+  ["ABOUT US", "https://dheecodinglab.com/team"],
+  ["STUDENT PORTAL", "https://student.dheecodinglab.com/"],
+  ["ONLINE-LEARNING", "https://dheecodinglab.com/#e-learning"],
+  ["SUCCESS STORIES", "https://dheecodinglab.com/testimonials"],
+  ["NEW BATCHES", "https://dheecodinglab.com/new-batches"],
+  ["NEWS & INSIGHTS", "https://dheecodinglab.com/news"],
+  ["BLOGS", "https://dheecodinglab.com/blogs"],
+];
+
 const timelineSteps = [
   { label: "Journey Begins", Icon: Compass },
   { label: "About KGS", Icon: Building2 },
@@ -691,13 +703,8 @@ function App() {
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav id="site-links" aria-label="Primary" data-open={menuOpen}>
-          {[[0, "Home"], [1, "About KGS"], [2, "Hire · Train · Deploy"], [3, "Training"],
-            [8, "Life at KGS"], [11, "Global Presence"]].map(([index, label]) => (
-            <button key={index} aria-current={activeSceneIndex === index ? "page" : undefined}
-              onClick={() => {
-                setMenuOpen(false);
-                navigateRef.current?.(index - activeSceneIndex, true);
-              }}>{label}</button>
+          {navLinks.map(([label, href]) => (
+            <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
         </nav>
         <button className="site-contact" onClick={() => {
