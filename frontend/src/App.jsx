@@ -707,7 +707,7 @@ function App() {
         <HireTrainDeploySection autoplayActive={autoplayActive} />
 
       <section
-        className="about-kgs"
+        className="about-kgs relative h-[220vh] bg-[#102958]"
         id="about-kgs"
         aria-label="Checkpoint 3: About KGS"
       >

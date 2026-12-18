@@ -95,13 +95,6 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
   min-height: 0;
 }
 
-
-.about-kgs {
-  position: relative;
-  height: 220vh;
-  background: #102958;
-}
-
 .about-kgs__stage {
   position: sticky;
   top: 0;
