@@ -1,32 +1,3 @@
-/* The artwork and its pin labels share one 1672 x 941 coordinate system. */
-.hire-scene__stage {
-  --map-width: max(100cqw, calc(100cqh * 1672 / 941));
-}
-main.journey-page
-  #hire-train-deploy
-  :is(.hire-scene__fallback, .roadmap-layer) {
-  inset: 0 auto auto
-    min(
-      0px,
-      calc(97% - 0.917 * var(--map-width)),
-      calc(65% - 0.65 * var(--map-width))
-    );
-  width: var(--map-width);
-  height: auto;
-  aspect-ratio: 1672 / 941;
-  top: min(0px, calc(12% - 0.067536 * var(--map-width)));
-  pointer-events: none;
-}
-@media (max-aspect-ratio: 3/2) {
-  .hire-scene__stage {
-    --map-width: min(311cqw, calc(100cqh * 1672 / 941));
-  }
-}
-@media (max-aspect-ratio: 9/16) {
-  main.journey-page #hire-train-deploy .hire-scene__fallback {
-    mask-image: linear-gradient(black 82%, transparent);
-  }
-}
 .hire-scene__footer .journey__track {
   background: rgba(8, 36, 92, 0.28);
 }
