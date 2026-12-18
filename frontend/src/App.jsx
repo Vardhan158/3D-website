@@ -973,18 +973,18 @@ function App() {
           </TrainingScene>
 
           <section
-            className="deployment-scene"
+            className="deployment-scene relative h-[220vh] bg-[#102958]"
             id="deployment"
             aria-label="Checkpoint 8: 15 Days to Deploy"
           >
             <div
-              className="deployment-scene__stage"
+              className="deployment-scene__stage sticky top-0 w-full h-[100svh] overflow-hidden isolate bg-[#f3f0e4]"
               data-camera=""
               style={cameraStyle(checkpoints[7])}
               data-playing={autoplayActive}
             >
               <img
-                className="deployment-scene__fallback"
+                className="deployment-scene__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out"
                 src="/images/deployment-readiness-corporate.webp"
                 alt="The graduate, wearing his navy blazer and blue ID lanyard, confidently presents on a video call in a bright meeting room."
               />
@@ -1051,7 +1051,7 @@ function App() {
                   ))}
                 </svg>
               </div>
-              <div className="deployment-scene__wash" />
+              <div className="deployment-scene__wash absolute inset-0 w-full h-full z-[2] pointer-events-none bg-[linear-gradient(90deg,rgba(255,253,245,0.15),transparent_58%),linear-gradient(0deg,rgba(8,36,92,0.15),transparent_23%)]" />
             </div>
           </section>
 
