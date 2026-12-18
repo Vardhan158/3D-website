@@ -1,5 +1,6 @@
 ﻿import { useRef } from "react";
-import { ArrowRight, BrainCircuit, CodeXml, Database, Server, X } from "lucide-react";
+import { ArrowRight, BrainCircuit, Database, X } from "lucide-react";
+import { TechLogo } from "./TechLogos";
 
 // KGS Industry Experience Guide, pages 4–7.
 const streams = [
@@ -28,7 +29,7 @@ const streams = [
   {
     title: "Python Full Stack",
     subtitle: "Web applications and APIs",
-    icon: CodeXml,
+    icon: () => <TechLogo id="python" size={30} />,
     page: 4,
     summary: "Build a web interface, connect it to Python services and automate cloud deployments.",
     skills: [
@@ -47,7 +48,7 @@ const streams = [
   {
     title: "Java Full Stack",
     subtitle: "Enterprise applications and microservices",
-    icon: Server,
+    icon: () => <TechLogo id="java" size={30} />,
     page: 5,
     summary: "Develop enterprise applications with Java, from user interfaces to APIs and cloud services.",
     skills: [
