@@ -704,7 +704,7 @@ function App() {
           <span className="site-contact" onClick={() => setContactOpen(true)}>Contact us</span>
           <a
             className="site-portal"
-            href="https://student.kaizentrixglobal.com"
+            href="https://skillmeter.kaizentrixglobal.com"
             target="_blank"
             rel="noreferrer"
           >
