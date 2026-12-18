@@ -3778,3 +3778,116 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] {
   line-height: 1.5;
   margin: 0;
 }
+
+/* Deployment Stories Cards Grid */
+.deployment-stories-grid-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4vw 72px;
+}
+
+.deployment-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.story-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(8, 36, 92, 0.05);
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.story-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(8, 36, 92, 0.1);
+  border-color: #70b62c;
+}
+
+.story-card__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.story-card__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(11, 52, 112, 0.08);
+  color: #0b3470;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.story-card__header h3 {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0b3470;
+  margin: 0 0 2px;
+}
+
+.story-card__role {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #70b62c;
+}
+
+.story-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.story-card__snippet {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #475569;
+  line-height: 1.6;
+  font-style: italic;
+  margin: 0;
+  flex: 1;
+}
+
+.story-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.story-card__client {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.story-card__badge {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b3470;
+  background: rgba(11, 52, 112, 0.06);
+  padding: 4px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
