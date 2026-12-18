@@ -3982,19 +3982,17 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 .hero-section-wrapper > main.journey-page > section.journey-scene { height: 100%; }
 
-/* Below Hero Section — Animated HIRE · TRAIN · DEPLOY Banner */
+/* Below Hero Section — Vertical Column Layout */
 .below-hero-section {
   position: relative;
   z-index: 10;
   width: 100%;
-  height: 110px;
-  min-height: 110px;
-  background-color: #ffffff !important;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff !important;
   box-sizing: border-box;
-  overflow: hidden;
 }
 
 .below-hero-banner {
@@ -4002,10 +4000,12 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 110px;
+  height: 250px;
+  min-height: 250px;
   background-color: #ffffff !important;
   box-sizing: border-box;
   padding: 0 4vw;
+  margin: 0;
 }
 
 .below-hero-banner__content {
@@ -4014,14 +4014,14 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   justify-content: center;
   flex-wrap: nowrap;
   white-space: nowrap;
-  gap: clamp(12px, 2.5vw, 32px);
+  gap: clamp(16px, 3.5vw, 48px);
   text-align: center;
 }
 
 .below-hero-banner__text {
   color: #0B3470 !important;
   font-family: 'Poppins', Arial, sans-serif !important;
-  font-size: clamp(20px, 2.8vw, 38px) !important;
+  font-size: clamp(32px, 6vw, 88px) !important;
   font-weight: 800 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
@@ -4042,7 +4042,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 .below-hero-banner__dot {
   color: #70B62C !important;
   font-family: 'Poppins', Arial, sans-serif !important;
-  font-size: clamp(22px, 3.2vw, 42px) !important;
+  font-size: clamp(36px, 6.8vw, 96px) !important;
   font-weight: 800 !important;
   line-height: 1 !important;
   user-select: none !important;
@@ -4094,31 +4094,6 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   }
 }
 
-@media (max-width: 600px) {
-  .below-hero-section,
-  .below-hero-banner {
-    height: 80px;
-    min-height: 80px;
-    padding: 0 16px;
-  }
-  .below-hero-banner__content {
-    gap: 8px;
-  }
-  .below-hero-banner__text {
-    font-size: clamp(15px, 4.8vw, 22px) !important;
-  }
-  .below-hero-banner__dot {
-    font-size: clamp(16px, 5vw, 24px) !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .below-hero-banner__text,
-  .below-hero-banner__dot {
-    animation: none !important;
-  }
-}
-
 /* Full-Width Panoramic IT Tech Park Image */
 .below-hero-panoramic {
   position: relative;
@@ -4142,9 +4117,30 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   border: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
+  .below-hero-banner {
+    height: 160px;
+    min-height: 160px;
+    padding: 0 16px;
+  }
+  .below-hero-banner__content {
+    gap: 10px;
+  }
+  .below-hero-banner__text {
+    font-size: clamp(18px, 6vw, 32px) !important;
+  }
+  .below-hero-banner__dot {
+    font-size: clamp(20px, 6.5vw, 36px) !important;
+  }
   .below-hero-panoramic {
     height: clamp(320px, 45vh, 420px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .below-hero-banner__text,
+  .below-hero-banner__dot {
+    animation: none !important;
   }
 }
 
