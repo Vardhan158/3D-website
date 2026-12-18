@@ -1299,7 +1299,7 @@ function App() {
       )}
     </main>
     </div>
-    <BelowHeroSection />
+    <BelowHeroSection setContactOpen={setContactOpen} />
     </>
   );
 }

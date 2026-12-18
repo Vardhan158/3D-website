@@ -34,7 +34,7 @@ function CountUpNumber({ target, suffix = "", duration = 1500, delay = 0, startA
   );
 }
 
-export function BelowHeroSection() {
+export function BelowHeroSection({ setContactOpen }) {
   const containerRef = useRef(null);
   const [startAnimate, setStartAnimate] = useState(false);
 
@@ -60,6 +60,7 @@ export function BelowHeroSection() {
 
   return (
     <section className="below-hero-section" aria-label="Hire Train Deploy Model">
+      {/* 1. Existing Standalone Banner */}
       <div className="below-hero-banner">
         <div className="below-hero-banner__content">
           <span className="below-hero-banner__text" style={{ "--i": 0 }}>
@@ -79,6 +80,8 @@ export function BelowHeroSection() {
           </span>
         </div>
       </div>
+
+      {/* 2. Redesigned Panoramic IT Corporate Tech Park Section */}
       <div className="below-hero-panoramic" ref={containerRef}>
         <img
           className="below-hero-panoramic__image"
@@ -87,31 +90,72 @@ export function BelowHeroSection() {
           loading="lazy"
           decoding="async"
         />
-        <div className="below-hero-panoramic__gradient" aria-hidden="true" />
-        <div className="below-hero-stats-row">
-          <div className="stat-item" style={{ "--i": 0 }}>
-            <span className="stat-item__label">Candidates we hire every month</span>
-            <span className="stat-item__number">
-              <CountUpNumber target={200} suffix="+" duration={1500} delay={0} startAnimate={startAnimate} />
-            </span>
+        <div className="below-hero-panoramic__overlay" aria-hidden="true" />
+
+        <div className="below-hero-panoramic__container">
+          <span className="panoramic-label">HIRE • TRAIN • DEPLOY</span>
+          <h2 className="panoramic-heading">
+            Don't hire for potential.
+            <br />
+            <span className="panoramic-heading--accent">Deploy proven talent.</span>
+          </h2>
+          <p className="panoramic-subtitle">
+            Kaizentrix builds the engineers your projects need — and delivers them ready.
+          </p>
+
+          <div className="panoramic-stats-bar">
+            <div className="stats-bar-item">
+              <div className="stats-bar-num">
+                <CountUpNumber target={200} suffix="+" duration={1500} delay={0} startAnimate={startAnimate} />
+              </div>
+              <div className="stats-bar-info">
+                <span className="stats-bar-tag">HIRE</span>
+                <span className="stats-bar-desc">candidates / month</span>
+              </div>
+            </div>
+
+            <div className="stats-bar-divider" aria-hidden="true" />
+
+            <div className="stats-bar-item">
+              <div className="stats-bar-num">
+                <CountUpNumber target={4} suffix="" duration={1500} delay={300} startAnimate={startAnimate} />
+              </div>
+              <div className="stats-bar-info">
+                <span className="stats-bar-tag">TRAIN</span>
+                <span className="stats-bar-desc">industry streams</span>
+              </div>
+            </div>
+
+            <div className="stats-bar-divider" aria-hidden="true" />
+
+            <div className="stats-bar-item">
+              <div className="stats-bar-num">
+                <CountUpNumber target={900} suffix="+" duration={1500} delay={600} startAnimate={startAnimate} />
+              </div>
+              <div className="stats-bar-info">
+                <span className="stats-bar-tag">DEPLOY</span>
+                <span className="stats-bar-desc">client companies</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="stats-bar-cta"
+              onClick={() => setContactOpen && setContactOpen(true)}
+            >
+              Hire talent <span aria-hidden="true">→</span>
+            </button>
           </div>
 
-          <div className="stat-separator" aria-hidden="true" />
-
-          <div className="stat-item" style={{ "--i": 1 }}>
-            <span className="stat-item__label">Streams we train in</span>
-            <span className="stat-item__number">
-              <CountUpNumber target={4} suffix="" duration={1500} delay={300} startAnimate={startAnimate} />
-            </span>
-          </div>
-
-          <div className="stat-separator" aria-hidden="true" />
-
-          <div className="stat-item" style={{ "--i": 2 }}>
-            <span className="stat-item__label">Clients we deploy to</span>
-            <span className="stat-item__number">
-              <CountUpNumber target={900} suffix="+" duration={1500} delay={600} startAnimate={startAnimate} />
-            </span>
+          <div className="panoramic-trusted-by">
+            <span className="trusted-by-label">TRUSTED BY</span>
+            <div className="trusted-by-logos">
+              <span className="trusted-logo">InfyStrat</span>
+              <span className="trusted-logo-dot">•</span>
+              <span className="trusted-logo">StratNex</span>
+              <span className="trusted-logo-dot">•</span>
+              <span className="trusted-logo">GTV Power</span>
+            </div>
           </div>
         </div>
       </div>
