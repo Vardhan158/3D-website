@@ -4117,6 +4117,82 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   border: 0;
 }
 
+/* Glassmorphic Statistic Cards Overlay */
+.below-hero-stats {
+  position: absolute;
+  top: 50%;
+  left: clamp(20px, 4vw, 64px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(320px, 85vw);
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.stat-card {
+  display: flex;
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(8, 36, 92, 0.12);
+  overflow: hidden;
+  transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease;
+  animation: stat-card-slide-in 600ms cubic-bezier(0.25, 1, 0.5, 1) both;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(8, 36, 92, 0.18);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.stat-card__accent {
+  width: 5px;
+  background: #70B62C;
+  flex-shrink: 0;
+}
+
+.stat-card__body {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-card__number {
+  color: #0B3470;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.stat-card__label {
+  color: #334155;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: clamp(11px, 0.95vw, 13px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@keyframes stat-card-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @media (max-width: 600px) {
   .below-hero-banner {
     height: 80px;
@@ -4135,11 +4211,28 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   .below-hero-panoramic {
     height: clamp(320px, 45vh, 420px);
   }
+  .below-hero-stats {
+    top: 50%;
+    left: 16px;
+    gap: 10px;
+    width: calc(100% - 32px);
+    max-width: 280px;
+  }
+  .stat-card__body {
+    padding: 10px 14px;
+  }
+  .stat-card__number {
+    font-size: 22px;
+  }
+  .stat-card__label {
+    font-size: 11px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .below-hero-banner__text,
-  .below-hero-banner__dot {
+  .below-hero-banner__dot,
+  .stat-card {
     animation: none !important;
   }
 }
