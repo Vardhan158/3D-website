@@ -3982,13 +3982,13 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 .hero-section-wrapper > main.journey-page > section.journey-scene { height: 100%; }
 
-/* Below Hero Section — HIRE · TRAIN · DEPLOY Banner */
+/* Below Hero Section — HIRE · TRAIN · DEPLOY Banner (Sleek & Compact) */
 .below-hero-section {
   position: relative;
   z-index: 10;
   width: 100%;
-  height: 250px;
-  min-height: 250px;
+  height: 110px;
+  min-height: 110px;
   background-color: #ffffff !important;
   display: flex;
   align-items: center;
@@ -4002,9 +4002,10 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 250px;
+  height: 110px;
   background-color: #ffffff !important;
   box-sizing: border-box;
+  padding: 0 4vw;
 }
 
 .below-hero-banner__content {
@@ -4013,16 +4014,16 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   justify-content: center;
   flex-wrap: nowrap;
   white-space: nowrap;
-  gap: clamp(16px, 3.5vw, 48px);
+  gap: clamp(12px, 2.5vw, 32px);
   text-align: center;
 }
 
 .below-hero-banner__text {
   color: #0B3470 !important;
   font-family: 'Poppins', Arial, sans-serif !important;
-  font-size: clamp(32px, 6.2vw, 92px) !important;
+  font-size: clamp(20px, 2.8vw, 38px) !important;
   font-weight: 800 !important;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
   line-height: 1 !important;
   white-space: nowrap !important;
@@ -4031,7 +4032,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 .below-hero-banner__dot {
   color: #70B62C !important;
   font-family: 'Poppins', Arial, sans-serif !important;
-  font-size: clamp(36px, 7vw, 100px) !important;
+  font-size: clamp(22px, 3.2vw, 42px) !important;
   font-weight: 800 !important;
   line-height: 1 !important;
   user-select: none !important;
@@ -4041,17 +4042,18 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 @media (max-width: 600px) {
   .below-hero-section,
   .below-hero-banner {
-    height: 180px;
-    min-height: 180px;
+    height: 80px;
+    min-height: 80px;
+    padding: 0 16px;
   }
   .below-hero-banner__content {
-    gap: 12px;
+    gap: 8px;
   }
   .below-hero-banner__text {
-    font-size: clamp(20px, 6.5vw, 32px) !important;
+    font-size: clamp(15px, 4.8vw, 22px) !important;
   }
   .below-hero-banner__dot {
-    font-size: clamp(22px, 7vw, 36px) !important;
+    font-size: clamp(16px, 5vw, 24px) !important;
   }
 }
 
