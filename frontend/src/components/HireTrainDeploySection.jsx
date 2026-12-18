@@ -3,20 +3,20 @@ import React from "react";
 export function HireTrainDeploySection({ autoplayActive }) {
   return (
     <section
-      className="hire-scene"
+      className="hire-scene relative h-[220vh] bg-[#102958]"
       id="hire-train-deploy"
       aria-label="Checkpoint 2: Hire, Train and Deploy"
     >
-      <div className="hire-scene__stage">
+      <div className="hire-scene__stage sticky top-0 w-full h-[100svh] overflow-hidden isolate bg-[#f3f0e4]">
         <img
-          className="hire-scene__fallback"
+          className="hire-scene__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out"
           src="/images/hire-train-deploy-interview-corporate.webp"
           alt="A graduate and recruiter smile across a desk in a bright interview room."
         />
-        <div className="hire-scene__wash" />
+        <div className="hire-scene__wash absolute inset-0 w-full h-full z-[2] pointer-events-none bg-[linear-gradient(90deg,rgba(255,253,245,0.15),transparent_58%),linear-gradient(0deg,rgba(8,36,92,0.15),transparent_23%)]" />
 
         <div
-          className="roadmap-layer"
+          className="roadmap-layer absolute z-[3]"
           data-playing={autoplayActive}
           aria-label="Hire, train and deploy journey"
         >
