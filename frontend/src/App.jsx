@@ -29,6 +29,7 @@ import { TechLogo, techNames } from "./components/TechLogos";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { HireTrainDeploySection } from "./components/HireTrainDeploySection";
+import { BelowHeroPage } from "./components/BelowHeroPage";
 import { AUTOPLAY_SECONDS } from "./config";
 import "./App.css";
 
@@ -689,12 +690,13 @@ function App() {
         detailsOpen={detailsOpen}
         contactOpen={contactOpen}
       />
-      <main
-        className="journey-page"
-        data-paused={!isPlaying}
-        data-reduce-motion={reduceMotion}
-        style={{ "--shot-duration": `${AUTOPLAY_SECONDS}s` }}
-      >
+      <div className="hero-experience-wrapper">
+        <main
+          className="journey-page"
+          data-paused={!isPlaying}
+          data-reduce-motion={reduceMotion}
+          style={{ "--shot-duration": `${AUTOPLAY_SECONDS}s` }}
+        >
         <HeroSection
           activeSceneIndex={activeSceneIndex}
           autoplayActive={autoplayActive}
@@ -1296,6 +1298,8 @@ function App() {
         </div>
       )}
     </main>
+    </div>
+    <BelowHeroPage setContactOpen={setContactOpen} />
     </>
   );
 }
