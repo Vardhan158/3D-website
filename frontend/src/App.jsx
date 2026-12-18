@@ -692,7 +692,7 @@ function App() {
           contactOpen={contactOpen}
         />
         <main
-          className="journey-page"
+          className="journey-page bg-[#f5f4ee] text-[#08245c]"
           data-paused={!isPlaying}
           data-reduce-motion={reduceMotion}
           style={{ "--shot-duration": `${AUTOPLAY_SECONDS}s` }}
