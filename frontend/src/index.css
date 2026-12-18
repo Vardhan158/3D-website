@@ -82,6 +82,38 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .calendar-marks > g:not(:last-child) text {
+    animation: calendar-day 320ms step-end var(--mark-at);
+  }
+  .calendar-marks > g:last-child text {
+    animation: calendar-final 1ms step-end var(--mark-at) both;
+  }
+  .calendar-marks path {
+    animation: roadmap-check 0.16s ease-out var(--mark-at) both;
+  }
+  .calendar-marks path + path {
+    animation-delay: calc(var(--mark-at) + 0.16s);
+  }
+  .deployment-check:nth-child(4) {
+    --tick-at: 2.79s;
+  }
+  #deployment
+    .deployment-scene__stage:is(
+      [data-playing="false"],
+      :has([data-hidden="true"])
+    ),
+  #deployment
+    .deployment-scene__stage:is(
+      [data-playing="false"],
+      :has([data-hidden="true"])
+    )
+    .calendar-marks
+    :is(path, text) {
+    animation-play-state: paused !important;
+  }
+}
+
 html,
 body {
   width: 100%;
