@@ -3813,17 +3813,10 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] {
   overflow: hidden;
   aspect-ratio: 1 / 1.12;
   box-shadow: 0 6px 20px rgba(8, 36, 92, 0.06);
-  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 8px;
-}
-
-.story-image-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(8, 36, 92, 0.12);
-  border-color: #70b62c;
 }
 
 .story-image-card__img {
@@ -3832,11 +3825,6 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] {
   object-fit: contain;
   display: block;
   border-radius: 8px;
-  transition: transform 350ms ease;
-}
-
-.story-image-card:hover .story-image-card__img {
-  transform: scale(1.04);
 }
 
 .carousel-btn {
