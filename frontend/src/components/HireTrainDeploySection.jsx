@@ -70,20 +70,20 @@ export function HireTrainDeploySection({ autoplayActive }) {
               <use href="#hire-road" className="roadmap-light" />
             </g>
           </svg>
-          <div className="roadmap-step roadmap-step--interview">
+          <div className="roadmap-step roadmap-step--interview absolute -translate-x-1/2 -translate-y-full p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-white shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-[#08245c] text-[0.78cqw] font-[650] leading-[1.2] text-center whitespace-nowrap left-[63.94%] top-[25.95%]">
             <span>Interview</span>
           </div>
-          <div className="roadmap-step roadmap-step--hired">
+          <div className="roadmap-step roadmap-step--hired absolute -translate-x-1/2 -translate-y-full p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-white shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-[#08245c] text-[0.78cqw] font-[650] leading-[1.2] text-center whitespace-nowrap left-[71.77%] top-[20.55%]">
             <span>Selected &amp; Hired ✓</span>
           </div>
-          <div className="roadmap-step roadmap-step--training">
+          <div className="roadmap-step roadmap-step--training absolute -translate-x-1/2 -translate-y-full p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-white shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-[#08245c] text-[0.78cqw] font-[650] leading-[1.2] text-center whitespace-nowrap left-[79.72%] top-[15.25%]">
             <span>CWDP / CSAP</span>
           </div>
-          <div className="roadmap-step roadmap-step--projects">
+          <div className="roadmap-step roadmap-step--projects absolute -translate-x-1/2 translate-y-0 p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-white shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-[#08245c] text-[0.78cqw] font-[650] leading-[1.2] text-center w-[8.6cqw] whitespace-normal [text-wrap:balance] left-[87.05%] top-[19.3%]">
             <span>Client &amp; In-house Projects</span>
           </div>
           <div
-            className="roadmap-step roadmap-step--complete"
+            className="roadmap-step roadmap-step--complete absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center w-[1.86cqw] aspect-square p-0 rounded-full bg-[#25796e] text-white left-[87.05%] top-[13.6%]"
             aria-label="Journey complete"
           >
             <svg viewBox="0 0 20 20" width="75%" aria-hidden="true">
