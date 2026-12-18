@@ -4283,17 +4283,6 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   text-transform: uppercase;
 }
 
-.trusted-by-logos {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #FFFFFF;
-  font-family: 'Poppins', Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
 .trusted-logo-dot {
   color: #70BF44;
   font-size: 12px;

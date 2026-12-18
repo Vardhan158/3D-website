@@ -148,7 +148,7 @@ export function BelowHeroSection({ setContactOpen }) {
 
           <div className="panoramic-trusted-by">
             <span className="trusted-by-label">TRUSTED BY</span>
-            <div className="trusted-by-logos">
+            <div className="flex items-center gap-[12px] text-white font-['Poppins',Arial,sans-serif] text-[14px] font-bold tracking-[0.04em]">
               <span className="trusted-logo">InfyStrat</span>
               <span className="trusted-logo-dot">•</span>
               <span className="trusted-logo">StratNex</span>
