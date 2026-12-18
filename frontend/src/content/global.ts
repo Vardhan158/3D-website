@@ -1,5 +1,7 @@
 export const globalPresence = {
   origin: "Bengaluru, India",
+  address: "100, DC Complex, 80 Feet Rd, Nagarbhavi 1st Stage, Chandra Layout, Vijayanagar, Bengaluru 560040",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=100%2C%20DC%20Complex%2C%2080%20Feet%20Rd%2C%20Nagarbhavi%201st%20Stage%2C%20Chandra%20Layout%2C%20Vijayanagar%2C%20Bengaluru%20560040",
   regions: [
     "Canada",
     "USA",

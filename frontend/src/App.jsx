@@ -1,3 +1,5 @@
+import { PresenceSection } from "./components/PresenceSection";
+import { globalPresence } from "./content/global";
 import InteractiveGlobe from "./InteractiveGlobe";
 import CompanyGroup from "./CompanyGroup";
 import { playWalkthrough } from "./walkthrough";
@@ -1701,13 +1703,12 @@ function App() {
                   <p className="journey-contact-list__address">
                     <span>Address</span>
                     <span>
-                      100, DC Complex, 80 Feet Rd, Nagarbhavi 1st Stage, Chandra
-                      Layout, Vijayanagar, Bengaluru 560040
+                      {globalPresence.address}
                     </span>
                   </p>
                   <a
                     className="journey-contact-map text-[#0056b3]! inline-flex w-[fit-content] mt-[4px] text-[12px] font-bold"
-                    href="https://www.google.com/maps/search/?api=1&query=100%2C%20DC%20Complex%2C%2080%20Feet%20Rd%2C%20Nagarbhavi%201st%20Stage%2C%20Chandra%20Layout%2C%20Vijayanagar%2C%20Bengaluru%20560040"
+                    href={globalPresence.mapUrl}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -1722,6 +1723,7 @@ function App() {
       <BelowHeroSection setContactOpen={setContactOpen} />
       <DeploymentStoriesSection />
       <FeaturedDeploymentsSection />
+      <PresenceSection />
     </>
   );
 }

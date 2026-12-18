@@ -630,3 +630,8 @@ body {
   color: #10120f;
   background: #c1c9a6;
 }
+
+@keyframes india-open {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

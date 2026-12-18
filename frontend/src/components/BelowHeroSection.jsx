@@ -198,15 +198,6 @@ export function BelowHeroSection({ setContactOpen }) {
           </div>
         </div>
       </div>
-
-      {/* 3. Deployment Stories Banner */}
-      <div className="flex items-center justify-center w-full h-[110px] min-h-[110px] bg-white box-border px-[4vw] m-0 border-t border-[#e2e8f0] max-sm:h-[80px] max-sm:min-h-[80px] max-sm:px-[16px]">
-        <div className="flex items-center justify-center text-center">
-          <span className="text-[#0B3470] font-['Poppins',Arial,sans-serif] text-[clamp(18px,2.4vw,32px)] font-extrabold tracking-[0.12em] uppercase leading-none whitespace-nowrap max-sm:text-[clamp(14px,4.5vw,20px)]">
-            OUR DEPLOYMENT STORIES
-          </span>
-        </div>
-      </div>
     </section>
   );
 }
