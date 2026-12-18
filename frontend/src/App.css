@@ -1,28 +1,3 @@
-.journey__eyebrow,
-.journey__location {
-  color: rgba(8, 36, 92, 0.72);
-}
-
-.journey__copy {
-  top: 50%;
-  left: clamp(28px, 8vw, 126px);
-  width: min(45vw, 640px);
-  transform: translateY(-45%);
-}
-
-.journey__kicker {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  color: #0056b3;
-}
-.journey__kicker i {
-  display: inline-block;
-  width: 24px;
-  height: 1px;
-  background: #25796e;
-}
-
 .journey__copy h1 {
   margin: 27px 0 23px;
   color: #08245c;
