@@ -3811,7 +3811,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] {
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   box-shadow: 0 6px 20px rgba(8, 36, 92, 0.06);
   transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
 }
