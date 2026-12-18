@@ -4117,16 +4117,16 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   border: 0;
 }
 
-/* Smooth Dark Gradient Overlay: 60% Left -> 0% Right */
+/* Darker Gradient Overlay for Maximum Text Contrast */
 .below-hero-panoramic__gradient {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(8, 36, 92, 0.6) 0%,
-    rgba(8, 36, 92, 0.42) 35%,
-    rgba(8, 36, 92, 0.15) 52%,
-    transparent 65%
+    rgba(6, 25, 60, 0.88) 0%,
+    rgba(6, 25, 60, 0.72) 38%,
+    rgba(6, 25, 60, 0.35) 60%,
+    transparent 80%
   );
   pointer-events: none;
   z-index: 2;
