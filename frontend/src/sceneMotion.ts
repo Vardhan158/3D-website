@@ -145,6 +145,16 @@ export const sceneMotion: Record<number, {
       { type: "sway", x: 81, y: 88, w: 22, h: 15 },
     ],
   },
+  3: {
+    zoom: .04,
+    panX: 1.1,
+    panY: -.4,
+    dust: 8,
+    sunlight: { x: 45, y: 15, w: 20, h: 35 },
+    spots: [
+      { type: "glow", x: 50, y: 10, w: 15, h: 20 },
+    ],
+  },
   2: {
     zoom: .05,
     panX: 1.25,

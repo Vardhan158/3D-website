@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { sceneMotion } from "./sceneMotion";
 
-export function cameraStyle({ id, durationSeconds }) {
-  const { panX, panY, zoom = .06 } = sceneMotion[id];
+export function cameraStyle(checkpoint) {
+  if (!checkpoint) return {};
+  const { id, durationSeconds = 5 } = checkpoint;
+  const motion = sceneMotion[id] || { panX: 0, panY: 0, zoom: .06 };
+  const { panX = 0, panY = 0, zoom = .06 } = motion;
   // At 6% zoom, offsetting the origin by 25 points pans the camera 1.5%.
   return {
     "--camera-origin": `${50 + panX / zoom}% ${50 + panY / zoom}%`,
@@ -11,11 +14,12 @@ export function cameraStyle({ id, durationSeconds }) {
   };
 }
 
-function bounds({ x, y, w, h }) {
+function bounds({ x = 0, y = 0, w = 100, h = 100 } = {}) {
   return { left: x + "%", top: y + "%", width: w + "%", height: h + "%" };
 }
 
 function Hotspot({ spot }) {
+  if (!spot) return null;
   return (
     <div className={`spot spot--${spot.type}`} style={{ ...bounds(spot), clipPath: spot.clipPath }}>
       {spot.type === "steam" && (
@@ -41,7 +45,8 @@ function Hotspot({ spot }) {
 }
 
 export function SceneEffects({ checkpoint }) {
-  const { spots, sunlight, dust } = sceneMotion[checkpoint];
+  const motion = sceneMotion[checkpoint] || { spots: [], sunlight: { x: 50, y: 50, w: 20, h: 20 }, dust: 6 };
+  const { spots = [], sunlight = { x: 50, y: 50, w: 20, h: 20 }, dust = 6 } = motion;
   const [hidden, setHidden] = useState(document.hidden);
   useEffect(() => {
     const sync = () => setHidden(document.hidden);
