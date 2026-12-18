@@ -234,6 +234,39 @@
   }
 }
 .global-effects { z-index: 1; }
+.interactive-globe {
+  position: absolute;
+  z-index: 2;
+  left: 45.2%;
+  top: 1%;
+  width: 35%;
+  height: 54%;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  /* Fade into the skyline and keep the graduate in front. */
+  mask-image: linear-gradient(black 61%, transparent 82%),
+    radial-gradient(ellipse 13% 19% at 74% 80%, transparent 82%, black 100%);
+  mask-composite: intersect;
+}
+.interactive-globe:active { cursor: grabbing; }
+.interactive-globe:focus-visible { outline: 2px solid white; }
+.global-effects:has(.interactive-globe[data-rotated]) .globe-routes { display: none; }
+.global-effects::before {
+  z-index: 3;
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  left: 62.7%;
+  top: 30%;
+  width: 12%;
+  aspect-ratio: 3 / 2;
+  translate: -50% -50%;
+  background: url("/images/logo-kgs-transparent.png") center / contain no-repeat;
+  filter: brightness(0) invert(1);
+  opacity: 0.24;
+}
 .global-effects .sunlight { mask-image: radial-gradient(ellipse closest-side, black 60%, transparent); }
 .globe-routes {
   display: none;
@@ -1441,38 +1474,6 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   z-index: 3;
 }
 
-.fame-sign {
-  top: 4%;
-  left: 52%;
-  transform: translateX(-50%);
-  display: flex;
-  width: auto;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 24px;
-  border: 1px solid rgba(214, 181, 116, 0.45);
-  border-radius: 999px;
-  background: rgba(8, 36, 92, 0.92);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 28px rgba(8, 36, 92, 0.22);
-  color: #ffffff;
-  font-family: Poppins, Arial, sans-serif;
-  font-size: clamp(13px, 1.3vw, 19px);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  z-index: 10;
-}
-
-.fame-sign span {
-  margin-left: 8px;
-  color: #f6d492;
-  font-size: 0.88em;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: none;
-}
-
 .fame-scene__copy {
   top: 20%;
   left: clamp(28px, 8vw, 126px);
@@ -1559,17 +1560,6 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   }
   .fame-scene__header {
     top: 0;
-  }
-  .fame-sign {
-    top: 3%;
-    left: 45%;
-    width: 53%;
-    height: 15%;
-    font-size: 12px;
-  }
-  .fame-sign span {
-    margin-left: 4px;
-    font-size: 9px;
   }
   .fame-scene__copy {
     top: 19%;
@@ -2938,15 +2928,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   text-align: center;
 }
 @media (max-width: 768px) {
-  .fame-sign {
-    top: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: auto;
-    max-width: 90vw;
-    padding: 6px 16px;
-    font-size: 12px;
-  }
   .fame-scene .deployment-gallery,
   .fame-scene .deployment-gallery:has(.deployment-dedication) {
     top: auto;
@@ -3206,7 +3187,7 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   40% { opacity: .48; }
   to { opacity: 0; transform: translate(7px, -42px); }
 }
-#python-full-stack .training-effects::after {
+:is(#python-full-stack, #data-engineering) .training-effects::after {
   content: "";
   position: absolute;
   left: 83.49%;
@@ -3219,6 +3200,12 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
     linear-gradient(transparent 78%, white 78%),
     white url("/images/logo-kgs-transparent.png") center 125% / 120% auto no-repeat;
   box-shadow: 0 1px 2px #34251c55;
+}
+#data-engineering .training-effects::after {
+  left: 73.7%;
+  top: 77%;
+  width: 3.6%;
+  transform: translate(-50%, -50%) rotate(-7deg) skewX(-24deg);
 }
 #python-full-stack .sunlight {
   mask-image: radial-gradient(ellipse closest-side, black 65%, transparent);
@@ -3359,10 +3346,10 @@ main.journey-page::after {
 
 /* The reception display sits above the graduate's head in the artwork. */
 .about-kgs .about-screen {
-  top: 13.4%;
-  left: 58.5%;
+  top: 14%;
+  left: 56.8%;
   right: auto;
-  width: min(35%, 90cqw);
+  width: min(34.5%, 90cqw);
   height: auto;
   padding: 0;
   transform: skewY(-6.5deg);
@@ -3449,7 +3436,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 @media (max-aspect-ratio: 1/1) {
   #about-kgs { --subject-x: 85%; }
-  #about-kgs .about-screen { left: max(58.5%, calc(85% - 80cqw)); top: 15%; }
+  #about-kgs .about-screen { left: max(56.8%, calc(85% - 84cqw)); }
 }
 
 /* Keep CP01 highlights inside the photograph, independent of the fixed copy. */
@@ -3707,16 +3694,43 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 .hall-art { z-index: 3; container-type: inline-size; }
 .hall-art .sunlight { mask-image: radial-gradient(ellipse closest-side, black 60%, transparent); }
 .hall-art .fame-sign {
-  inset: 14% auto auto 70.3%;
-  transform: translate(-50%, -50%) skewY(-4deg);
-  width: max-content;
-  height: auto;
-  padding: .6cqw 2cqw;
-  font-size: 2.6cqw;
-  white-space: nowrap;
+  left: 45.4%;
+  top: 14.6%;
+  width: 49.8%;
+  height: 13.6%;
+  transform: translateY(-50%) skewY(-4.5deg);
+  display: grid;
+  grid-template-columns: 30% 70%;
+  align-items: center;
   overflow: hidden;
 }
-.hall-art .fame-sign span { font-size: .88em; margin-left: .8cqw; }
+.fame-sign svg {
+  width: 74%;
+  justify-self: center;
+}
+.fame-sign span {
+  border-left: .1cqw solid #183b6259;
+  color: #102f57;
+  font: 700 3.25cqw/1.5 Georgia, serif;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px #fff9;
+}
+.hall-story {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  z-index: 4;
+}
+.hall-focus, .hall-flash { opacity: 0; }
+.hall-focus {
+  fill: none;
+  stroke: white;
+  stroke-width: 3;
+  filter: drop-shadow(0 1px 3px #102544);
+}
+.hall-vacancy { fill: #eedfc9; }
+.hall-snapshot { transform: skewY(-22deg) scaleX(.46); }
 .hall-frames {
   position: absolute;
   inset: 0;
@@ -3793,6 +3807,30 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  #hall-of-fame.is-current > .fame-scene__stage[data-camera] {
+    animation: hall-camera var(--camera-time) ease-in-out both;
+    transform-origin: 78% 38%;
+  }
+  #hall-of-fame.is-current .hall-vacancy {
+    animation: hall-spotlight 1.6s ease-in-out 2.4s both;
+  }
+  #hall-of-fame.is-current .hall-focus {
+    transform-origin: 1141px 325px;
+    animation: hall-focus .95s ease-out 3.45s both;
+  }
+  #hall-of-fame.is-current .hall-flash {
+    animation: hall-flash .48s ease-out 4.35s both;
+  }
+  #hall-of-fame.is-current .hall-arc {
+    animation: hall-arc 2.85s 4.43s both;
+  }
+  #hall-of-fame.is-current .hall-snapshot {
+    animation: hall-flight 2.85s cubic-bezier(.37,0,.48,1) 4.43s both,
+      hall-print 2.85s ease-in-out 4.43s both;
+  }
+  #hall-of-fame .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) :is(.hall-story *, .hall-vacancy) {
+    animation-play-state: paused;
+  }
   #hall-of-fame.is-current .hall-frames rect { animation: hall-light 1.15s ease-in-out var(--frame-delay) both; }
   #hall-of-fame.is-current .hall-frames g + g > rect { animation-delay: calc(var(--frame-delay) + .25s); }
   #hall-of-fame.is-current .fame-sign::after {
@@ -3810,6 +3848,40 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   #hall-of-fame .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) .fame-sign::after {
     animation-play-state: paused !important;
   }
+}
+@keyframes hall-camera {
+  0% { transform: translateX(1%) scale(1.06); }
+  43%, 54% { transform: translateX(-1%) scale(1.14); }
+  85%, 100% { transform: translateX(-4%) scale(1.28); }
+}
+@keyframes hall-spotlight {
+  0%, 100% { fill: #eedfc9; filter: drop-shadow(0 0 0 transparent); }
+  50% { fill: #fff9e7; filter: drop-shadow(0 0 14px #ffd47a); }
+}
+@keyframes hall-focus {
+  0% { opacity: 0; transform: scale(1.6); }
+  55%, 94% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+@keyframes hall-flash {
+  0%, 100% { opacity: 0; }
+  14% { opacity: 1; }
+}
+@keyframes hall-arc {
+  0% { transform: translateY(-79px); animation-timing-function: ease-out; }
+  42% { transform: translateY(-164px); animation-timing-function: cubic-bezier(.45,0,.32,1); }
+  100% { transform: translateY(0); }
+}
+@keyframes hall-flight {
+  from { translate: -434.5px 0; }
+  to { translate: 0 0; }
+}
+@keyframes hall-print {
+  0% { opacity: 0; transform: rotate(0deg) skewY(0deg) scale(2.25); }
+  6% { opacity: 1; }
+  25% { transform: rotate(-4deg) skewY(0deg) scale(2.65); filter: drop-shadow(3px 6px 5px #22150966); }
+  60% { transform: rotate(3deg) skewY(0deg) scale(1.8); }
+  100% { transform: rotate(0deg) skewY(-22deg) scale(.46, 1); filter: none; }
 }
 @keyframes hall-light {
   0%, 100% { opacity: 0; }

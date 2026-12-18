@@ -44,11 +44,9 @@ export default function CompanyGroup() {
           </g>
         </g>
       ))}
-      <g className="group-branch">
-        <rect x="284" y="230" width="126" height="54" rx="9" stroke="#51b400" strokeWidth="1.6" fill="white" />
-        <image href="/images/gtvp.svg" x="295" y="232" width="104" height="46" />
-        <rect x="249" y="278" width="196" height="26" rx="8" fill="#0069df" />
-        <text x="347" y="296" fontSize="13.5" fontWeight="700" textAnchor="middle" fill="white">Power &amp; Energy Business</text>
+      <g className="group-branch" transform="translate(347 0)" style={{ mixBlendMode: "multiply" }}>
+        <image href="/images/gtvp.svg" opacity="0.94" x="-55" y="236" width="110" height="48" />
+        <text y="301" fontSize="15" fontWeight="700" textAnchor="middle" fill="#082b78">Power &amp; Energy Business</text>
       </g>
     </svg>
   );

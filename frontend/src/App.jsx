@@ -1,3 +1,4 @@
+import InteractiveGlobe from "./InteractiveGlobe";
 import CompanyGroup from "./CompanyGroup";
 import { playWalkthrough } from "./walkthrough";
 import { SceneEffects, cameraStyle } from "./SceneEffects";
@@ -635,7 +636,7 @@ function App() {
       if (!window.matchMedia("(max-width: 768px)").matches) return;
       if (
         event.target.closest?.(
-          ".journey-controls, .journey-fixed-copy, .journey-details-scrim, .scene-notes, .deployment-gallery",
+          ".journey-controls, .journey-fixed-copy, .journey-details-scrim, .scene-notes, .deployment-gallery, .interactive-globe",
         )
       )
         return;
@@ -775,6 +776,16 @@ function App() {
             className="roadmap-layer" data-playing={autoplayActive}
             aria-label="Hire, train and deploy journey"
           >
+            <svg viewBox="0 0 1672 941" width="100%" aria-hidden="true">
+              <image href="/images/logo-kgs-transparent.png" width="96" height="64"
+                transform="translate(988 162) skewY(-6)" />
+              <g transform="translate(1132 491) rotate(1) skewX(16)">
+                <circle r="18" fill="#fff" fillOpacity=".95" />
+                <svg x="-21" y="-11" width="42" height="21" overflow="hidden">
+                  <image href="/images/logo-kgs-transparent.png" width="42" height="28" />
+                </svg>
+              </g>
+            </svg>
             <svg className="roadmap-route" viewBox="0 0 1672 941" aria-hidden="true">
               <defs>
                 <path id="hire-road" pathLength="1000"
@@ -969,16 +980,43 @@ function App() {
           <img
             className="fame-scene__fallback"
             src="/images/hall-of-fame-corporate.webp"
-            alt="The graduate walks through the KGS Hall of Fame, lined with 24 framed portraits."
+            alt="The graduate enters the KGS Hall of Fame. A camera flashes and his portrait joins the talent pool on the right wall."
           />
           <div className="fame-scene__wash" />
 
           <div className="hall-art">
             {activeSceneIndex === 9 && <SceneEffects checkpoint={10} />}
             <div className="fame-sign">
-              KGS <span>Hall of Fame</span>
+              <svg viewBox="95 0 410 240" aria-hidden="true" overflow="hidden">
+                <image href="/images/logo-kgs-transparent.png" width="600" height="400" />
+              </svg>
+              <span>KGS Hall of Fame</span>
             </div>
             <svg className="hall-frames" viewBox="0 0 1672 941" aria-hidden="true">
+              <text
+                transform="translate(888 390) skewY(24)"
+                textAnchor="middle"
+                fill="#fff0ca"
+                fontFamily="Georgia, serif"
+                fontWeight="700"
+                fontSize="24"
+                letterSpacing="1.5"
+              >
+                Deployed
+              </text>
+              <text
+                transform="translate(1508 380) skewY(-30)"
+                textAnchor="middle"
+                dominantBaseline="central"
+                fill="#fff0ca"
+                fontFamily="Georgia, serif"
+                fontWeight="700"
+                fontSize="18"
+                textLength="156"
+                lengthAdjust="spacingAndGlyphs"
+              >
+                Our Top Talent Pool
+              </text>
               {[
                 // Inner frame bounds in photo pixels: x, width, upper and lower row limits.
                 [797, 35, 383, 462, 488, 568], [849, 28, 400, 471, 495, 565],
@@ -989,7 +1027,9 @@ function App() {
                 [1522, 25, 400, 470, 494, 565], [1560, 31, 378, 460, 488, 568],
               ].map(([x, width, top, bottom, lowerTop, lowerBottom], i) => (
                 <g key={x} style={{ "--frame-delay": `${.9 + i * .28}s` }}>
-                  {[[top, bottom], [lowerTop, lowerBottom]].map(([y, end], row) => (
+                  {[[top, bottom], [lowerTop, lowerBottom]].map(([y, end], row) => i === 11 && row === 0 ? (
+                    <path key={y} className="hall-vacancy" d="M1559 384L1592 368V457L1559 467Z" />
+                  ) : (
                     <g key={y} transform={`translate(${x + width / 2} ${y}) skewY(${row ? 0 : i < 6 ? 15 : -17})`}>
                       <image href={`/images/hall-of-fame/${String(row * 12 + i + 1).padStart(2, "0")}.jpg`}
                         x={-width / 2} width={width} height={end - y} preserveAspectRatio="xMidYMin slice" />
@@ -998,6 +1038,26 @@ function App() {
                   ))}
                 </g>
               ))}
+            </svg>
+            <svg className="hall-story" viewBox="0 0 1672 941" aria-hidden="true">
+              <defs>
+                <radialGradient id="hall-flash">
+                  <stop stopColor="white" />
+                  <stop offset=".35" stopColor="#fff9e6" stopOpacity=".85" />
+                  <stop offset="1" stopColor="white" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <path className="hall-focus" d="M1080 302V264H1118 M1164 264H1202V302 M1202 349V387H1164 M1118 387H1080V349" />
+              <circle className="hall-flash" cx="1141" cy="325" r="540" fill="url(#hall-flash)" />
+              <g transform="translate(1575.5 419)">
+                <g className="hall-arc">
+                  <g className="hall-snapshot">
+                    <rect x="-34" y="-42" width="68" height="84" fill="#fff8e8" />
+                    <image href="/images/hall-graduate.png" x="-32" y="-40"
+                      width="64" height="80" preserveAspectRatio="xMidYMid slice" />
+                  </g>
+                </g>
+              </g>
             </svg>
           </div>
 
@@ -1053,6 +1113,7 @@ function App() {
             <div className="global-effects">
               <SceneEffects checkpoint={12} />
               <GlobeRoutes />
+              <InteractiveGlobe />
             </div>
           )}
           <div className="global-scene__wash" />

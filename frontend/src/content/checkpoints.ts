@@ -88,7 +88,7 @@ export const checkpoints: CheckpointCaption[] = [
   },
   {
     id: 10,
-    durationSeconds: 6,
+    durationSeconds: 9,
     title: "Hall of Fame",
     caption:
       "These candidates have joined client teams or taken on roles in KGS projects.",
