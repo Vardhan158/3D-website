@@ -198,6 +198,15 @@ export function BelowHeroSection({ setContactOpen }) {
           </div>
         </div>
       </div>
+
+      {/* 3. Deployment Stories Banner */}
+      <div className="below-hero-deployment-banner">
+        <div className="below-hero-deployment-banner__content">
+          <span className="below-hero-deployment-banner__text">
+            OUR DEPLOYMENT STORIES
+          </span>
+        </div>
+      </div>
     </section>
   );
 }
