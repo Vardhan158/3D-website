@@ -1,20 +1,3 @@
-main.journey-page > section[data-motion*="left"] {
-  --shot-start: translate3d(-3%, 0, 0) scale(1.07);
-}
-main.journey-page > section[data-motion*="pan-up"] {
-  --shot-start: translate3d(0, 2.5%, 0) scale(1.06);
-}
-main.journey-page > section[data-motion*="pan-down"] {
-  --shot-start: translate3d(0, -2.5%, 0) scale(1.06);
-}
-main.journey-page > section[data-motion*="zoom-out"],
-main.journey-page > section[data-motion*="pull-backward"] {
-  --shot-start: scale(0.96);
-}
-main.journey-page > section[data-motion="transition--reset-fade"] {
-  --shot-start: scale(1.025);
-}
-
 main.journey-page > section.journey-scene > div[class$="__stage"] {
   position: absolute;
   inset: 0;
