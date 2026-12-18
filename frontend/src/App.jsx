@@ -31,6 +31,7 @@ import { HeroSection } from "./components/HeroSection";
 import { HireTrainDeploySection } from "./components/HireTrainDeploySection";
 import { BelowHeroSection } from "./components/BelowHeroSection";
 import { DeploymentStoriesSection } from "./components/DeploymentStoriesSection";
+import { FeaturedDeploymentsSection } from "./components/FeaturedDeploymentsSection";
 import { AUTOPLAY_SECONDS } from "./config";
 import "./App.css";
 
@@ -1665,6 +1666,7 @@ function App() {
       </div>
       <BelowHeroSection setContactOpen={setContactOpen} />
       <DeploymentStoriesSection />
+      <FeaturedDeploymentsSection />
     </>
   );
 }
