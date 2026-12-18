@@ -3911,6 +3911,9 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   background: #fff;
   box-shadow: 0 1px 8px #09296112;
 }
+.journey-page[data-active-scene="0"] .journey-caption h2 {
+  font-weight: 600;
+}
 .site-bar button {
   font-family: "Poppins", Arial, sans-serif;
   font-size: clamp(13px, 1vw, 16px);
