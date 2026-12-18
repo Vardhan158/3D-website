@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Building, Play, X, ExternalLink } from "lucide-react";
+import React from "react";
+import { Building, UserCheck } from "lucide-react";
 import img1 from "../assets/img1.png";
 import img2 from "../assets/img2.png";
 import img3 from "../assets/img3.png";
@@ -16,40 +16,17 @@ import img13 from "../assets/img13.png";
 import img14 from "../assets/img14.png";
 import img15 from "../assets/img15.png";
 
-function InstagramIcon({ size = 18 }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      stroke="currentColor"
-      strokeWidth="2"
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
 export function DeploymentStoriesSection() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
   const stories = [
     {
-      type: "custom-instagram",
-      handle: "@kaizentrix_global_solutions",
-      avatar: "/images/LOGO.webp",
-      permalink: "https://www.instagram.com/p/Dg7jB2fvf_M/?utm_source=ig_web_copy_link",
-      caption: "A post shared by Kaizentrix Global Solutions — Successful graduate placement & deployment success story! 🚀",
-      stream: "Instagram Post",
+      name: "Aarav Sharma",
+      role: "Enterprise Full Stack Developer",
+      client: "InfyStrat Global Technologies",
+      snippet: "Successfully completed KGS 15-day deployment program and integrated seamlessly into core cloud infrastructure teams.",
+      stream: "Full Stack",
       image: img1,
     },
     {
-      type: "card",
       name: "Rahul Sharma",
       role: "Full Stack Python & Cloud Engineer",
       client: "InfyStrat Enterprise Client (FinTech)",
@@ -58,7 +35,6 @@ export function DeploymentStoriesSection() {
       image: img2,
     },
     {
-      type: "card",
       name: "Ananya Patel",
       role: "Java Spring Boot Architect",
       client: "StratNex Technology Solutions",
@@ -67,7 +43,6 @@ export function DeploymentStoriesSection() {
       image: img3,
     },
     {
-      type: "card",
       name: "Vikram Singh",
       role: "AI, ML & RAG Specialist",
       client: "GTV Power Systems Tech",
@@ -76,7 +51,6 @@ export function DeploymentStoriesSection() {
       image: img4,
     },
     {
-      type: "card",
       name: "Priya Nair",
       role: "Data Pipeline & Spark Engineer",
       client: "InfyStrat Analytics Core",
@@ -85,7 +59,6 @@ export function DeploymentStoriesSection() {
       image: img5,
     },
     {
-      type: "card",
       name: "Karan Mehta",
       role: "React & Django Developer",
       client: "StratNex Cloud Solutions",
@@ -94,7 +67,6 @@ export function DeploymentStoriesSection() {
       image: img6,
     },
     {
-      type: "card",
       name: "Neha Gupta",
       role: "Enterprise Java Developer",
       client: "InfyStrat Core Banking",
@@ -103,7 +75,6 @@ export function DeploymentStoriesSection() {
       image: img7,
     },
     {
-      type: "card",
       name: "Aditya Verma",
       role: "GenAI & LLM Integration Lead",
       client: "GTV Power Tech Labs",
@@ -112,7 +83,6 @@ export function DeploymentStoriesSection() {
       image: img8,
     },
     {
-      type: "card",
       name: "Divya Ramesh",
       role: "Cloud DevOps Specialist",
       client: "StratNex Infra Team",
@@ -121,7 +91,6 @@ export function DeploymentStoriesSection() {
       image: img9,
     },
     {
-      type: "card",
       name: "Manish Kumar",
       role: "Full Stack Software Engineer",
       client: "InfyStrat Global Systems",
@@ -130,7 +99,6 @@ export function DeploymentStoriesSection() {
       image: img10,
     },
     {
-      type: "card",
       name: "Sneha Roy",
       role: "Data Analytics Engineer",
       client: "StratNex BI Group",
@@ -139,7 +107,6 @@ export function DeploymentStoriesSection() {
       image: img11,
     },
     {
-      type: "card",
       name: "Rohan Das",
       role: "Spring Cloud Microservices Dev",
       client: "InfyStrat Digital",
@@ -148,7 +115,6 @@ export function DeploymentStoriesSection() {
       image: img12,
     },
     {
-      type: "card",
       name: "Pooja Kulkarni",
       role: "AI Agentic Workflow Developer",
       client: "GTV Power Systems",
@@ -157,7 +123,6 @@ export function DeploymentStoriesSection() {
       image: img13,
     },
     {
-      type: "card",
       name: "Akash Nair",
       role: "React Frontend Specialist",
       client: "StratNex Interactive",
@@ -166,7 +131,6 @@ export function DeploymentStoriesSection() {
       image: img14,
     },
     {
-      type: "card",
       name: "Deepika Joshi",
       role: "Cloud Solutions Architect",
       client: "InfyStrat Cloud Core",
@@ -191,145 +155,43 @@ export function DeploymentStoriesSection() {
       <div className="deployment-stories-grid-container">
         <div className="deployment-stories-grid">
           {stories.map((story, index) => (
-            <div
-              key={index}
-              className={`story-card ${story.type === "custom-instagram" ? "story-card--custom-ig" : ""}`}
-            >
-              {story.type === "custom-instagram" ? (
-                <div className="custom-ig-card">
-                  <div className="custom-ig-header">
-                    <div className="custom-ig-avatar-wrap">
-                      <img src={story.avatar} alt="KGS" className="custom-ig-avatar" />
-                    </div>
-                    <div className="custom-ig-meta">
-                      <span className="custom-ig-handle">{story.handle}</span>
-                      <span className="custom-ig-location">Kaizentrix Global Solutions</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setIsModalOpen(true)}
-                      className="custom-ig-badge-link"
-                      title="View in Popup"
-                    >
-                      <InstagramIcon size={18} />
-                    </button>
-                  </div>
-                  <div
-                    onClick={() => setIsModalOpen(true)}
-                    className="custom-ig-media-link cursor-pointer"
-                  >
-                    <div className="custom-ig-thumbnail">
-                      <img
-                        src={story.image}
-                        alt="Instagram Post Preview"
-                        className="custom-ig-thumb-img"
-                      />
-                      <div className="custom-ig-play-overlay">
-                        <div className="custom-ig-play-btn">
-                          <Play size={24} fill="white" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="custom-ig-content">
-                    <p className="custom-ig-caption">{story.caption}</p>
-                    <button
-                      type="button"
-                      onClick={() => setIsModalOpen(true)}
-                      className="custom-ig-cta-btn w-full"
-                    >
-                      View Post in Popup ▶
-                    </button>
-                  </div>
+            <div key={index} className="story-card">
+              <div className="story-card__header">
+                <div
+                  className="story-card__avatar-img-wrap"
+                  style={{
+                    width: 52,
+                    height: 52,
+                    borderRadius: "50%",
+                    overflow: "hidden",
+                    flexShrink: 0,
+                  }}
+                >
+                  <img
+                    src={story.image}
+                    alt={story.name}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
                 </div>
-              ) : (
-                <>
-                  <div className="story-card__header">
-                    <div className="story-card__avatar-img-wrap" style={{ width: 52, height: 52, borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>
-                      <img src={story.image} alt={story.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                    </div>
-                    <div>
-                      <h3>{story.name}</h3>
-                      <span className="story-card__role">{story.role}</span>
-                    </div>
+                <div>
+                  <h3>{story.name}</h3>
+                  <span className="story-card__role">{story.role}</span>
+                </div>
+              </div>
+              <div className="story-card__body">
+                <p className="story-card__snippet">"{story.snippet}"</p>
+                <div className="story-card__footer">
+                  <div className="story-card__client">
+                    <Building size={14} />
+                    <span>{story.client}</span>
                   </div>
-                  <div className="story-card__body">
-                    <p className="story-card__snippet">"{story.snippet}"</p>
-                    <div className="story-card__footer">
-                      <div className="story-card__client">
-                        <Building size={14} />
-                        <span>{story.client}</span>
-                      </div>
-                      <span className="story-card__badge">{story.stream}</span>
-                    </div>
-                  </div>
-                </>
-              )}
+                  <span className="story-card__badge">{story.stream}</span>
+                </div>
+              </div>
             </div>
           ))}
         </div>
       </div>
-
-      {/* Instagram Popup Modal */}
-      {isModalOpen && (
-        <div
-          className="fixed inset-0 z-[300] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) setIsModalOpen(false);
-          }}
-        >
-          <div className="relative bg-white w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-[#0b3470] text-white">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full overflow-hidden bg-white/10 flex items-center justify-center">
-                  <img src="/images/LOGO.webp" alt="KGS" className="w-full h-full object-cover" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm">Kaizentrix Global Solutions</h4>
-                  <span className="text-xs text-white/70">Instagram Post</span>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-                aria-label="Close modal"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <div className="p-4 bg-slate-50 flex items-center justify-center overflow-auto">
-              <div className="w-full aspect-[4/5] max-h-[60vh] rounded-xl overflow-hidden shadow-inner bg-black flex items-center justify-center">
-                <iframe
-                  src="https://www.instagram.com/p/Dg7jB2fvf_M/embed/"
-                  className="w-full h-full border-0"
-                  title="Instagram Post"
-                  allow="encrypted-media"
-                />
-              </div>
-            </div>
-
-            <div className="p-4 bg-white border-t border-slate-100 flex items-center justify-between">
-              <a
-                href="https://www.instagram.com/p/Dg7jB2fvf_M/?utm_source=ig_web_copy_link"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[#0b3470] hover:text-[#70b62c] transition-colors"
-              >
-                Open on Instagram <ExternalLink size={14} />
-              </a>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="px-5 py-2 bg-[#0b3470] hover:bg-[#08245c] text-white text-xs font-bold rounded-lg transition-colors"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
