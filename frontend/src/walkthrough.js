@@ -22,28 +22,36 @@ const hermite = (t, t0, t1, p0, p1, v0, v1) => {
   const h = t1 - t0;
   const x = (t - t0) / h;
   return (
-    (2 * x ** 3 - 3 * x ** 2 + 1) * p0 + (x ** 3 - 2 * x ** 2 + x) * h * v0 +
-    (3 * x ** 2 - 2 * x ** 3) * p1 + (x ** 3 - x ** 2) * h * v1
+    (2 * x ** 3 - 3 * x ** 2 + 1) * p0 +
+    (x ** 3 - 2 * x ** 2 + x) * h * v0 +
+    (3 * x ** 2 - 2 * x ** 3) * p1 +
+    (x ** 3 - x ** 2) * h * v1
   );
 };
 // Camera travel 0..1, without a stop between the three phases.
 const travel = (t) => {
   if (t <= APPROACH) return hermite(t, 0, APPROACH, 0, 0.24, 0, 0.0018);
-  if (t <= OPENED) return hermite(t, APPROACH, OPENED, 0.24, 0.84, 0.0018, 0.0013);
+  if (t <= OPENED)
+    return hermite(t, APPROACH, OPENED, 0.24, 0.84, 0.0018, 0.0013);
   return hermite(t, OPENED, WALKTHROUGH_MS, 0.84, 1, 0.0013, 0);
 };
 
 function buildFrames(main, reception, restScale, reverse) {
   const W = main.clientWidth;
   const H = main.clientHeight;
-  // Same cover crop as .journey__entrance and .about-kgs__fallback.
+  // Match the entrance photo before the doors open.
   const imageW = Math.max(W, (H * 16) / 9);
   const imageH = (imageW * 9) / 16;
   const imageX = 0.72 * (W - imageW);
-  const subjectX = parseFloat(getComputedStyle(reception).getPropertyValue("--subject-x")) / 100;
-  const graduateX = RECEPTION_GRADUATE * imageW + subjectX * (W - imageW);
+  // Use the actual reception crop, including its portrait width limit.
+  const frame = reception.querySelector(".reception-frame");
+  const stage = frame.parentElement.getBoundingClientRect();
+  const photo = frame.getBoundingClientRect();
+  const graduateX = (photo.left - stage.left + RECEPTION_GRADUATE * photo.width) * W / stage.width;
   const [originX, originY] = reception.firstElementChild.style
-    .getPropertyValue("--camera-origin").split(" ").map(value => parseFloat(value) / 100);
+    .getPropertyValue("--camera-origin")
+    .split(" ")
+    .map((value) => parseFloat(value) / 100);
 
   const halfW = ((DOORWAY.right - DOORWAY.left) / 2) * imageW;
   const halfH = ((DOORWAY.bottom - DOORWAY.top) / 2) * imageH;
@@ -55,15 +63,28 @@ function buildFrames(main, reception, restScale, reverse) {
   // before the right jamb uncovers the graduate in the reception.
   const exitScale = Math.max(1, W / (halfW + toImageRight));
   const endX = Math.min(W / 2, halfW * exitScale);
-  const endScale = 1.04 * Math.max((W - endX) / halfW, endX / halfW, H / 2 / halfH);
+  const endScale =
+    1.04 * Math.max((W - endX) / halfW, endX / halfW, H / 2 / halfH);
 
-  const frames = { arrival: [], arrivalStage: [], room: [], roomStage: [], doors: [], panes: [[], []], glass: [], haze: [] };
+  const frames = {
+    arrival: [],
+    arrivalStage: [],
+    room: [],
+    roomStage: [],
+    doors: [],
+    panes: [[], []],
+    glass: [],
+    haze: [],
+  };
   let room = 0;
   for (let t = 0; t <= WALKTHROUGH_MS; t += STEP) {
     const offset = t / WALKTHROUGH_MS;
     const scale = endScale ** travel(t);
     // Never pan past the right edge of the entrance artwork.
-    const x = Math.max(W - toImageRight * scale + 1, seamX + (endX - seamX) * smooth(0, 230, t));
+    const x = Math.max(
+      W - toImageRight * scale + 1,
+      seamX + (endX - seamX) * smooth(0, 230, t),
+    );
     const y = seamY + (H / 2 - seamY) * smooth(0, OPENED, t);
 
     const left = x - halfW * scale;
@@ -77,7 +98,17 @@ function buildFrames(main, reception, restScale, reverse) {
 
     // The reception always covers the doorway, with its graduate kept just
     // beyond the right jamb until the doorway outgrows the viewport.
-    room = Math.max(room, Math.min(1, 1.02 * Math.max((viewRight - viewLeft) / graduateX, (viewBottom - viewTop) / H)));
+    room = Math.max(
+      room,
+      Math.min(
+        1,
+        1.02 *
+          Math.max(
+            (viewRight - viewLeft) / graduateX,
+            (viewBottom - viewTop) / H,
+          ),
+      ),
+    );
     let roomScale = room;
     let roomX = clamp(right - graduateX * room, viewRight - W * room, viewLeft);
     let roomY = clamp(y - (H / 2) * room, viewBottom - H * room, viewTop);
@@ -90,15 +121,24 @@ function buildFrames(main, reception, restScale, reverse) {
     }
 
     const open = 101 * smooth(APPROACH, OPENED, t);
-    frames.arrival.push({ offset, transform: `translate(${x - seamX * scale}px, ${y - seamY * scale}px) scale(${scale})` });
-    frames.arrivalStage.push({ offset, transform: `scale(${reverse ? 1 : 1 + (restScale - 1) * (1 - smooth(0, APPROACH, t))})` });
+    frames.arrival.push({
+      offset,
+      transform: `translate(${x - seamX * scale}px, ${y - seamY * scale}px) scale(${scale})`,
+    });
+    frames.arrivalStage.push({
+      offset,
+      transform: `scale(${reverse ? 1 : 1 + (restScale - 1) * (1 - smooth(0, APPROACH, t))})`,
+    });
     frames.room.push({
       offset,
       // Swapped in only behind fully reflective glass.
       opacity: t >= 162.5 ? 1 : 0,
       clipPath: `inset(${viewTop}px ${W - viewRight}px ${H - viewBottom}px ${viewLeft}px)`,
     });
-    frames.roomStage.push({ offset, transform: `translate(${roomX}px, ${roomY}px) scale(${roomScale})` });
+    frames.roomStage.push({
+      offset,
+      transform: `translate(${roomX}px, ${roomY}px) scale(${roomScale})`,
+    });
     frames.doors.push({
       offset,
       opacity: smooth(0, 150, t),
@@ -107,7 +147,10 @@ function buildFrames(main, reception, restScale, reverse) {
     frames.panes[0].push({ offset, transform: `translateX(${-open}%)` });
     frames.panes[1].push({ offset, transform: `translateX(${open}%)` });
     frames.glass.push({ offset, opacity: 1 - 0.5 * smooth(APPROACH, 380, t) });
-    frames.haze.push({ offset, opacity: smooth(40, 180, t) * (1 - smooth(470, 650, t)) });
+    frames.haze.push({
+      offset,
+      opacity: smooth(40, 180, t) * (1 - smooth(470, 650, t)),
+    });
   }
   // Laid out at its largest size so the frame stays sharp up close.
   const doorSize = {
@@ -123,7 +166,8 @@ export function playWalkthrough(main, doors, { reverse, restScale = 1 }) {
   const arrival = main.querySelector("#arrival");
   const reception = main.querySelector("#about-kgs");
   const { frames, doorSize } = buildFrames(main, reception, restScale, reverse);
-  for (const [name, value] of Object.entries(doorSize)) doors.style.setProperty(name, value);
+  for (const [name, value] of Object.entries(doorSize))
+    doors.style.setProperty(name, value);
   main.classList.add("is-walking");
 
   const panes = [...doors.children];

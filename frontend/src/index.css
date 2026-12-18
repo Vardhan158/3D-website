@@ -7,7 +7,7 @@
   --animate-calendar-day: calendar-day 1s ease both;
   --animate-calendar-final: calendar-final 1s ease both;
   --animate-talk-title: talk-title 0.9s ease-out 0.4s both;
-  --animate-talk-beat: talk-beat var(--beat) ease-in-out infinite alternate;
+  --animate-talk-beat: talk-beat 420ms ease-in-out infinite alternate;
 
   @keyframes globe-flight {
     from {
@@ -22,6 +22,12 @@
       stroke-dashoffset: -1;
       opacity: 0;
     }
+  }
+
+  @keyframes globe-light {
+    from { opacity: 0; }
+    35% { opacity: 1; }
+    to { opacity: 0.65; }
   }
 
   @keyframes globe-arrival {
@@ -59,11 +65,11 @@
   @keyframes talk-title {
     from {
       opacity: 0;
-      clip-path: inset(-10% 100% -10% -5%);
+      clip-path: inset(-10% 100% -10% -5%) fill-box;
     }
     to {
       opacity: 1;
-      clip-path: inset(-10% -5% -10% -5%);
+      clip-path: inset(-10% -5% -10% -5%) fill-box;
     }
   }
 
@@ -79,6 +85,20 @@
   --animate-checkpoint-caption-in: checkpoint-caption-in 600ms ease both;
   --animate-details-scrim-in: details-scrim-in 180ms ease both;
   --animate-details-panel-in: details-panel-in 260ms ease both;
+
+  @keyframes seal-ray {
+    from {
+      opacity: 0;
+      transform: translateY(-250%) scaleY(0.2);
+    }
+    25% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-490%) scaleY(0.35);
+    }
+  }
 
   @keyframes checkpoint-caption-in {
     from {
@@ -123,7 +143,8 @@
   }
 
   --animate-follow-road: follow-road 2.7s linear 0.45s both;
-  --animate-roadmap-arrive: roadmap-arrive 0.62s cubic-bezier(0.2, 0.75, 0.3, 1) var(--reveal, 0.45s) both;
+  --animate-roadmap-arrive: roadmap-arrive 0.62s cubic-bezier(0.2, 0.75, 0.3, 1)
+    var(--reveal, 0.45s) both;
   --animate-roadmap-check: roadmap-check 0.5s ease-out 4.25s both;
 
   @keyframes follow-road {
@@ -189,20 +210,10 @@ main.journey-page > section.journey-scene {
 }
 
 .achievement-scene__portrait {
-  display: block;
-  width: 100%;
-  max-height: 100%;
-  object-fit: cover;
   object-position: center top;
 }
 .achievement-confirmation {
-  position: absolute;
-  top: 44%;
-  right: 2%;
-  width: 30%;
   translate: 0 -50%;
-  text-align: center;
-  color: white;
 }
 .achievement-confirmation svg {
   width: clamp(32px, 4vw, 64px);
@@ -311,29 +322,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   color: #0056b3;
   font-style: normal;
 }
-.journey-fixed-copy__subtitle {
-  max-width: 470px;
-  margin: 0;
-  color: rgba(8, 36, 92, 0.78);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.journey-caption {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px 14px;
-  width: min(100%, 540px);
-  min-height: 74px;
-  margin-top: 22px;
-  padding: 13px 15px;
-  border: 1px solid rgba(8, 36, 92, 0.1);
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.84);
-  box-shadow: 0 8px 26px rgba(8, 36, 92, 0.08);
-  backdrop-filter: blur(12px);
-  animation: checkpoint-caption-in 600ms ease both;
-}
 
 .journey-technologies {
   grid-column: 1 / -1;
@@ -354,91 +342,17 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
     Arial,
     sans-serif;
 }
-.journey-caption strong {
-  color: #08245c;
-  font-size: 12px;
-  font-weight: 700;
-}
-.journey-caption > span {
-  grid-column: 1;
-  color: rgba(8, 36, 92, 0.76);
-  font-size: 11px;
-  line-height: 1.45;
-}
-.journey-details-link {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 0 9px 7px;
-  border: 0;
-  color: #0056b3;
-  background: transparent;
-  cursor: pointer;
-  font-size: 10px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.journey-start-button {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  margin-top: 16px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 8px;
-  color: #fff;
-  background: #10487c;
-  box-shadow: 0 3px 8px rgba(8, 36, 92, 0.12);
-  cursor: pointer;
-  font-size: 11px;
-  font-weight: 700;
-}
-.journey-start-button:hover {
-  background: #08245c;
-}
-.journey-start-button > span {
-  font-size: 17px;
-}
 .journey-details-scrim {
-  position: fixed;
-  z-index: 200;
-  inset: 0;
-  display: flex;
-  justify-content: flex-end;
   background: rgba(8, 36, 92, 0.28);
   animation: details-scrim-in 180ms ease both;
 }
 .journey-details-panel {
-  position: relative;
-  width: 420px;
-  max-width: 100vw;
-  height: 100%;
-  overflow-y: auto;
-  padding: 65px 34px 36px;
-  color: #08245c;
-  background: #fff;
   box-shadow: -15px 0 45px rgba(8, 36, 92, 0.16);
   animation: details-panel-in 260ms ease both;
 }
 .journey-details-close {
-  position: absolute;
-  top: 18px;
-  right: 20px;
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
   border: 1px solid rgba(8, 36, 92, 0.16);
-  border-radius: 50%;
-  color: #08245c;
-  background: #fff;
   cursor: pointer;
-  font-size: 24px;
-  line-height: 1;
 }
 @media (max-width: 768px) {
   .achievement-confirmation {
@@ -446,13 +360,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   }
 }
 .assignment-effects {
-  position: absolute;
-  width: max(100cqw, calc(100cqh * 1672 / 941));
-  aspect-ratio: 1672 / 941;
-  top: 12%;
-  left: var(--subject-x);
   translate: calc(-1 * var(--subject-x)) -12%;
-  pointer-events: none;
 }
 .assignment-effects .sunlight {
   mask-image: radial-gradient(ellipse closest-side, black 55%, transparent);
@@ -461,14 +369,21 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   animation-iteration-count: 1;
   animation-fill-mode: both;
 }
-.phone-alert,
-.assignment-seal i {
-  display: none;
+@keyframes phone-ping {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.65);
+  }
 }
-.assignment-seal {
-  position: relative;
-  width: fit-content;
-  margin: auto;
+.phone-alert {
+  display: none;
 }
 .assignment-seal svg {
   display: block;
@@ -482,6 +397,17 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  :is(.achievement-scene__stage, .global-scene__stage):is(
+    [data-playing="false"],
+    :has([data-hidden="true"])
+  ),
+  :is(.achievement-scene__stage, .global-scene__stage):is(
+      [data-playing="false"],
+      :has([data-hidden="true"])
+    )
+    * {
+    animation-play-state: paused !important;
+  }
   .is-current .phone-alert {
     display: block;
     width: 100%;
@@ -511,7 +437,6 @@ main.journey-page > section.journey-scene.is-current {
 }
 
 .achievement-scene__stage {
-  overflow: hidden;
   background: linear-gradient(90deg, #f7e6da 66%, #142847 66%);
 }
 
@@ -526,20 +451,17 @@ main.journey-page > section.journey-scene.is-current {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .calendar-marks > g:not(:last-child) text {
+  .deployment-scene.is-current .calendar-marks > g:not(:last-child) text {
     animation: calendar-day 320ms step-end var(--mark-at);
   }
-  .calendar-marks > g:last-child text {
+  .deployment-scene.is-current .calendar-marks > g:last-child text {
     animation: calendar-final 1ms step-end var(--mark-at) both;
   }
-  .calendar-marks path {
+  .deployment-scene.is-current .calendar-marks path {
     animation: roadmap-check 0.16s ease-out var(--mark-at) both;
   }
-  .calendar-marks path + path {
+  .deployment-scene.is-current .calendar-marks path + path {
     animation-delay: calc(var(--mark-at) + 0.16s);
-  }
-  .deployment-check:nth-child(4) {
-    --tick-at: 2.79s;
   }
   #deployment
     .deployment-scene__stage:is(
@@ -570,9 +492,6 @@ body {
 
 .journey-details-panel__eyebrow {
   color: #0056b3;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
 }
 .journey-details-panel h2 {
   margin: 17px 0 28px;
@@ -581,9 +500,6 @@ body {
   font-size: 34px;
   line-height: 1.12;
   letter-spacing: -0.045em;
-}
-.journey-details-section {
-  margin: 0 0 25px;
 }
 .journey-details-section h3 {
   margin: 0 0 11px;
@@ -652,71 +568,6 @@ body {
   min-width: 320px;
 }
 
-.journey-tech-strip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-}
-.journey-tech-icon {
-  position: relative;
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(8, 36, 92, 0.12);
-  box-shadow: 0 4px 14px rgba(8, 36, 92, 0.08);
-  cursor: pointer;
-  animation: tech-pop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  animation-delay: calc(var(--i, 0) * 80ms);
-  transition:
-    transform 200ms ease,
-    box-shadow 200ms ease,
-    border-color 200ms ease;
-}
-.journey-tech-icon:hover,
-.journey-tech-icon:focus-visible {
-  transform: translateY(-3px) scale(1.08);
-  box-shadow: 0 8px 20px rgba(8, 36, 92, 0.15);
-  border-color: #0056b3;
-  outline: none;
-}
-.journey-tech-icon__tooltip {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: #08245c;
-  color: #ffffff;
-  font:
-    600 11px/1.2 Poppins,
-    Arial,
-    sans-serif;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  box-shadow: 0 4px 12px rgba(8, 36, 92, 0.25);
-  transition:
-    opacity 200ms ease,
-    transform 200ms ease,
-    visibility 200ms ease;
-}
-.journey-tech-icon:hover .journey-tech-icon__tooltip,
-.journey-tech-icon:focus-visible .journey-tech-icon__tooltip {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
-
-.roadmap-layer {
-  container-type: inline-size;
-  z-index: 4;
-}
 .roadmap-route {
   position: absolute;
   inset: 0;

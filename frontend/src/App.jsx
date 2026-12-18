@@ -8,7 +8,6 @@ import {
   BrainCircuit,
   Building2,
   CalendarCheck,
-  CircleCheck,
   Code2,
   Compass,
   Database,
@@ -136,7 +135,7 @@ function TypedLabel({ children, transform, fontSize }) {
 
 function ServiceFlow() {
   return (
-    <svg className="service-flow" viewBox="0 0 1672 941" aria-hidden="true">
+    <svg className="service-flow hidden absolute inset-0 size-full" viewBox="0 0 1672 941" aria-hidden="true">
       <ellipse
         cx="1484"
         cy="335"
@@ -180,7 +179,7 @@ function ServiceFlow() {
         <ellipse cx="1461" cy="538" rx="25" ry="15" />
         <ellipse cx="1547" cy="544" rx="28" ry="16" />
       </g>
-      <g className="java-labels">
+      <g className="java-labels text-[15px] [text-anchor:middle] [dominant-baseline:central] fill-[#09234a]">
         <TypedLabel transform="translate(1484 335) rotate(-8)" fontSize="21">
           Java
         </TypedLabel>
@@ -234,8 +233,8 @@ const networkLayers = [
 
 function NeuralFlow() {
   return (
-    <svg className="neural-flow" viewBox="0 0 1672 941" aria-hidden="true">
-      <g className="ai-labels" textAnchor="middle" dominantBaseline="central">
+    <svg className="neural-flow hidden absolute inset-0 size-full" viewBox="0 0 1672 941" aria-hidden="true">
+      <g className="ai-labels text-[15px] [&_text]:[filter:drop-shadow(0_1px_2px_#0a233c)] fill-white" textAnchor="middle" dominantBaseline="central">
         <text
           transform="translate(1215 150) rotate(-9) skewX(-9)"
           fontSize="20"
@@ -337,9 +336,9 @@ const pipelineStages = [
 
 function PipelineFlow() {
   return (
-    <svg className="pipeline-flow" viewBox="0 0 1672 941" aria-hidden="true">
+    <svg className="pipeline-flow hidden absolute inset-0 size-full" viewBox="0 0 1672 941" aria-hidden="true">
       <g
-        className="pipeline-labels"
+        className="pipeline-labels text-[16px] [&_text[fill=white]]:[filter:drop-shadow(0_1px_2px_#102b50)] fill-[#112f56]"
         textAnchor="middle"
         dominantBaseline="central"
       >
@@ -418,14 +417,18 @@ const globeRoutes = [
 function GlobeRoutes() {
   return (
     <svg
-      className="globe-routes absolute inset-0 w-full fill-none stroke-[#fff6cc] [filter:drop-shadow(0_0_4px_#ffb84e)]"
+      className="globe-routes pointer-events-none motion-reduce:hidden absolute inset-0 w-full fill-none stroke-[#fff6cc] [filter:drop-shadow(0_0_4px_#ffb84e)]"
       viewBox="0 0 1672 941"
       aria-hidden="true"
     >
+      <circle
+        cx="1185" cy="239" r="14"
+        className="origin-center [transform-box:fill-box] stroke-[2] animate-[globe-arrival_1.56s_ease-out_4_both]"
+      />
       {globeRoutes.map(([x, y, arc], i) => (
         <g key={x} style={{ "--departure": `${0.55 + i * 0.78}s` }}>
           <path
-            className="stroke-[4] stroke-round [stroke-dasharray:0.09_2] [animation:globe-flight_1.25s_ease-in-out_var(--departure)_both]"
+            className="stroke-[5] [stroke-linecap:round] [stroke-dasharray:0.09_2] [animation:globe-flight_1.25s_ease-in-out_var(--departure)_both]"
             d={`${arc} ${x} ${y}`}
             pathLength="1"
           />
@@ -433,13 +436,29 @@ function GlobeRoutes() {
             className="stroke-[2] [transform-box:fill-box] [transform-origin:center] [animation:globe-arrival_1s_ease-out_calc(var(--departure)+1s)_both]"
             cx={x}
             cy={y}
-            r="8"
+            r="10"
+          />
+          <circle
+            cx={x} cy={y} r="5"
+            className="fill-white stroke-none animate-[globe-light_600ms_ease-out_calc(var(--departure)+1s)_both]"
           />
         </g>
       ))}
     </svg>
   );
 }
+
+const buttonBase =
+  "journey-start-button [@media(max-width:768px)]:min-h-[48px] [@media(max-width:768px)]:mt-[10px] [@media(max-width:768px)]:text-[15px] inline-flex min-h-[44px] items-center justify-center gap-[13px] mt-[16px] rounded-[8px] text-[14px] font-bold max-w-full py-[10px] px-[18px] no-underline shadow-[0_3px_8px_rgba(8,36,92,0.12)] cursor-pointer [&>span]:text-[17px]";
+const startButtonClasses = `${buttonBase} border-0 text-white bg-[#10487c] hover:bg-[#08245c]`;
+const detailsLinkClasses =
+  "journey-details-link border-0 bg-transparent cursor-pointer [.journey-caption>&]:justify-self-start [.journey-caption>&]:py-[6px] [.journey-caption>&]:px-0 [.is-final_&]:text-[15px] [.is-final_&]:whitespace-normal [.is-final_&]:text-left [@media(max-width:768px)]:min-w-[44px] [@media(max-width:768px)]:min-h-[44px] inline-flex items-center gap-[7px] p-[9px_0_9px_7px] text-[#0056b3] text-[14px] font-bold whitespace-nowrap";
+const scrimClasses =
+  "journey-details-scrim fixed z-200 inset-0 flex justify-end";
+const panelClasses =
+  "journey-details-panel [@media(max-width:768px)]:w-screen [@media(max-width:768px)]:max-w-none [@media(max-width:768px)]:h-dvh [@media(max-width:768px)]:p-[72px_24px_32px] relative w-[420px] max-w-[100vw] h-full overflow-y-auto p-[65px_34px_36px] text-[#08245c] bg-[#fff]";
+const closeButtonClasses =
+  "journey-details-close [@media(max-width:768px)]:size-[48px] [@media(max-width:768px)]:top-[14px] [@media(max-width:768px)]:right-[14px] absolute top-[18px] right-[20px] grid w-[38px] h-[38px] place-items-center rounded-[50%] text-[#08245c] bg-[#fff] text-[24px] leading-[1]";
 
 function TrainingScene({
   id,
@@ -459,9 +478,13 @@ function TrainingScene({
         style={motion && cameraStyle(motion)}
       >
         <div className="training-scene__art relative w-full aspect-video overflow-hidden md:max-h-full md:[mask-image:linear-gradient(black_83%,transparent)]">
-          <img className="training-scene__image block w-full h-full object-cover object-[66%_38%]" src={src} alt={alt} />
+          <img
+            className="training-scene__image block w-full h-full object-cover object-[55%_20%]"
+            src={src}
+            alt={alt}
+          />
           {motion && (
-            <div className="training-effects" data-playing={playing}>
+            <div className="training-effects [translate:-55%_-20%] absolute w-[max(100cqw,_calc(100cqh_*_1672_/_941))] aspect-[1672/941] left-[55%] top-[20%] pointer-events-none" data-playing={playing}>
               {children}
               {active && <SceneEffects checkpoint={motion.id} />}
             </div>
@@ -869,7 +892,7 @@ function App() {
 
   return (
     <>
-      <div className="hero-section-wrapper">
+      <div className="hero-section-wrapper relative w-full h-screen supports-[height:100dvh]:h-dvh shrink-0 overflow-hidden">
         <Navbar
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}
@@ -894,30 +917,33 @@ function App() {
           <HireTrainDeploySection autoplayActive={autoplayActive} />
 
           <section
-            className="about-kgs relative h-[220vh] bg-[#102958]"
+            className="about-kgs [--subject-x:75%] relative h-[220vh] bg-[#102958]"
             id="about-kgs"
             aria-label="Checkpoint 3: About KGS"
           >
             <div
-              className="about-kgs__stage sticky top-0 w-full h-[100svh] overflow-hidden isolate bg-[#f3f0e4]"
+              className="absolute inset-0 overflow-hidden isolate bg-[#f3f0e4] [container-type:size] about-kgs__stage"
               data-camera=""
               style={cameraStyle(checkpoints[2])}
             >
-              <img
-                className="about-kgs__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out"
-                src="/images/about-kgs-reception-corporate.webp"
-                alt="Inside a bright corporate reception, the graduate looks at a screen as a receptionist welcomes him."
-              />
-              {activeSceneIndex === 2 && (
-                <div className="reception-motion" data-playing={autoplayActive}>
-                  <SceneEffects checkpoint={3} />
-                </div>
-              )}
-              <div className="about-kgs__wash absolute inset-0 w-full h-full z-[2] pointer-events-none bg-[linear-gradient(90deg,rgba(255,253,245,0.12),transparent_58%),linear-gradient(0deg,rgba(8,36,92,0.14),transparent_24%)]" />
+              {/* The whiteboard and lighting share the original 1671 x 941 frame. */}
+              <div className="reception-frame absolute top-[12%] left-[var(--subject-x)] w-[max(100cqw,calc(100cqh*1671/941))] aspect-[1671/941] [translate:calc(-1*var(--subject-x))_-12%] [@media(max-aspect-ratio:1/1)]:left-[max(50%,calc(100%-42.6cqh))] [@media(max-aspect-ratio:1/1)]:top-0 [@media(max-aspect-ratio:1/1)]:max-w-[235cqw] [@media(max-aspect-ratio:1/1)]:[translate:-76%_0] [@media(max-aspect-ratio:1/1)]:[mask-image:linear-gradient(black_86%,transparent)]">
+                <img
+                  className="about-kgs__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out"
+                  src="/images/about-kgs-reception-corporate.webp"
+                  alt="Inside a bright corporate reception, the graduate looks at a screen as a receptionist welcomes him."
+                />
+                {activeSceneIndex === 2 && (
+                  <div className="absolute inset-0 z-1 pointer-events-none" data-playing={autoplayActive}>
+                    <SceneEffects checkpoint={3} />
+                  </div>
+                )}
+                <div className="about-kgs__wash absolute inset-0 w-full h-full z-[2] pointer-events-none bg-[linear-gradient(90deg,rgba(255,253,245,0.12),transparent_58%),linear-gradient(0deg,rgba(8,36,92,0.14),transparent_24%)]" />
 
-              <div className="reception-board" data-playing={autoplayActive}>
-                <div className="about-screen absolute top-[7%] right-[6.5%] w-[37%] h-[34%] flex flex-col justify-end gap-[clamp(5px,0.8vh,10px)] p-[clamp(10px,1.3vw,20px)] [transform:perspective(1000px)_rotateY(-1deg)_skewY(-1.5deg)] origin-center pointer-events-none z-[3] max-[700px]:top-[8%] max-[700px]:right-[2%] max-[700px]:w-[46%] max-[700px]:h-[25%] max-[700px]:p-[5px] max-[700px]:gap-[4px]">
-                  <CompanyGroup />
+                <div className="reception-board absolute inset-0 z-3 pointer-events-none" data-playing={autoplayActive}>
+                  <div className="about-screen absolute left-[57.9%] top-[14.4%] w-[35%] -skew-y-[5deg]">
+                    <CompanyGroup />
+                  </div>
                 </div>
               </div>
             </div>
@@ -980,78 +1006,82 @@ function App() {
             aria-label="Checkpoint 8: 15 Days to Deploy"
           >
             <div
-              className="deployment-scene__stage sticky top-0 w-full h-[100svh] overflow-hidden isolate bg-[#f3f0e4]"
+              className="absolute inset-0 isolate overflow-hidden bg-[#f3f0e4] [container-type:size] deployment-scene__stage"
               data-camera=""
               style={cameraStyle(checkpoints[7])}
               data-playing={autoplayActive}
             >
-              <img
-                className="deployment-scene__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out absolute inset-y-0 right-0 left-auto w-[clamp(100cqw,calc(100cqh*1671/941),175cqw)] aspect-[1671/941] h-auto pointer-events-none"
-                src="/images/deployment-readiness-corporate.webp"
-                alt="The graduate, wearing his navy blazer and blue ID lanyard, confidently presents on a video call in a bright meeting room."
-              />
-              <div className="deployment-effects z-[1] absolute inset-y-0 right-0 left-auto w-[clamp(100cqw,calc(100cqh*1671/941),175cqw)] aspect-[1671/941] h-auto pointer-events-none" aria-hidden="true">
-                <TrainingIdCard transform="translate(982 649) rotate(-4) scale(1.4)" />
-              </div>
-              <div className="deployment-effects z-[1] absolute inset-y-0 right-0 left-auto w-[clamp(100cqw,calc(100cqh*1671/941),175cqw)] aspect-[1671/941] h-auto pointer-events-none" aria-hidden="true">
-                {activeSceneIndex === 7 && <SceneEffects checkpoint={8} />}
-                <svg className="calendar-marks block absolute inset-0 w-full h-full stroke-[#748529] stroke-[4] stroke-round [stroke-dasharray:1] [&_text]:stroke-none [&_text]:fill-white [&_text]:font-bold [&_text]:text-[26px] [&_text]:font-sans [&_>g:not(:last-child)_text]:opacity-0" viewBox="0 0 1671 941">
-                  {[
-                    [1303, 233],
-                    [1345, 228],
-                    [1389, 222],
-                    [1435, 217],
-                    [1483, 211],
-                    [1534, 205],
-                    [1587, 198],
-                    [1303, 276],
-                    [1345, 272],
-                    [1389, 269],
-                    [1435, 264],
-                    [1483, 260],
-                    [1534, 255],
-                    [1587, 251],
-                    [1303, 322],
-                  ].map(([x, y], i) => (
-                    <g key={i} style={{ "--mark-at": `${i * 320}ms` }}>
-                      <text
-                        transform="translate(1435 159) rotate(-8)"
-                        textAnchor="middle"
-                      >
-                        {15 - i} {i === 14 ? "DAY" : "DAYS"}
-                      </text>
-                      <g transform={`translate(${x} ${y}) rotate(-4)`}>
-                        {/* Cover the ten crosses baked into the calendar photo. */}
-                        {i < 10 && (
-                          <rect
-                            x="-18"
-                            y="-18"
-                            width="36"
-                            height="36"
-                            rx="2"
-                            stroke="none"
-                            fill={
-                              [
-                                "#e9ddd4",
-                                "#e8dcd4",
-                                "#e6dad3",
-                                "#e4d9d3",
-                                "#e2d7d3",
-                                "#dfd5d3",
-                                "#dcd3d3",
-                                "#e9ddd5",
-                                "#e8dcd5",
-                                "#e6dad4",
-                              ][i]
-                            }
-                          />
-                        )}
-                        <path pathLength="1" d="M-10 -10L10 10" />
-                        <path pathLength="1" d="M10 -10L-10 10" />
+              <div className="pointer-events-none absolute right-0 top-0 aspect-[1671/941] w-[clamp(100cqw,calc(100cqh*1671/941),175cqw)] [@media(max-aspect-ratio:1/1)]:[mask-image:linear-gradient(black_86%,transparent)]">
+                <img
+                  className="deployment-scene__fallback absolute inset-0 size-full object-cover"
+                  src="/images/deployment-readiness-corporate.webp"
+                  alt="The graduate, wearing his navy blazer and blue ID lanyard, confidently presents on a video call in a bright meeting room."
+                />
+                <div className="absolute inset-0" aria-hidden="true">
+                  <TrainingIdCard transform="translate(982 649) rotate(-4) scale(1.4)" />
+                  {activeSceneIndex === 7 && <SceneEffects checkpoint={8} />}
+                  <svg
+                    className="calendar-marks block absolute inset-0 w-full h-full stroke-[#748529] stroke-[4] [stroke-linecap:round] [stroke-dasharray:1] [&_text]:stroke-none [&_text]:fill-white [&_text]:font-bold [&_text]:text-[26px] [&_text]:font-sans"
+                    viewBox="0 0 1671 941"
+                  >
+                    {[
+                      [1303, 233],
+                      [1345, 228],
+                      [1389, 222],
+                      [1435, 218],
+                      [1483, 212],
+                      [1534, 207],
+                      [1587, 201],
+                      [1303, 276],
+                      [1345, 272],
+                      [1389, 269],
+                      [1435, 264],
+                      [1483, 260],
+                      [1534, 255],
+                      [1587, 251],
+                      [1303, 322],
+                    ].map(([x, y], i) => (
+                      <g key={i} style={{ "--mark-at": `${i * 320}ms` }}>
+                        <text
+                          className={i < 14 ? "opacity-0" : undefined}
+                          transform="translate(1435 159) rotate(-8)"
+                          textAnchor="middle"
+                        >
+                          {15 - i} {i === 14 ? "DAY" : "DAYS"}
+                        </text>
+                        <g transform={`translate(${x} ${y}) rotate(-4)`}>
+                          {/* Cover the ten crosses baked into the calendar photo. */}
+                          {i < 10 && (
+                            <rect
+                              x="-18"
+                              y="-18"
+                              width="36"
+                              height="36"
+                              rx="2"
+                              stroke="none"
+                              fill={
+                                [
+                                  "#e9ddd4",
+                                  "#e8dcd4",
+                                  "#e6dad3",
+                                  "#e4d9d3",
+                                  "#e2d7d3",
+                                  "#dfd5d3",
+                                  "#dcd3d3",
+                                  "#e9ddd5",
+                                  "#e8dcd5",
+                                  "#e6dad4",
+                                ][i]
+                              }
+                            />
+                          )}
+                          <path pathLength="1" d="M-10 -10L10 10" />
+                          <path pathLength="1" d="M10 -10L-10 10" />
+                        </g>
                       </g>
-                    </g>
-                  ))}
-                </svg>
+                    ))}
+                  </svg>
+                </div>
               </div>
               <div className="deployment-scene__wash absolute inset-0 w-full h-full z-[2] pointer-events-none bg-[linear-gradient(90deg,rgba(255,253,245,0.15),transparent_58%),linear-gradient(0deg,rgba(8,36,92,0.15),transparent_23%)]" />
             </div>
@@ -1063,59 +1093,66 @@ function App() {
             aria-label="Checkpoint 9: TechTalk and Life at KGS"
           >
             <div
-              className="culture-scene__stage"
+              className="absolute inset-0 isolate overflow-hidden bg-[#f3f0e4] [container-type:size] culture-scene__stage"
               data-camera=""
               style={cameraStyle(checkpoints[8])}
             >
-              <img
-                className="culture-scene__fallback"
-                src="/images/techtalk-friday-corporate.webp"
-                alt="The graduate listens with colleagues as a fictional speaker presents at a lively KGS event."
-              />
-              <div className="talk-art" data-playing={autoplayActive}>
-                {activeSceneIndex === 8 && <SceneEffects checkpoint={9} />}
-                <svg
-                  className="talk-slide"
-                  viewBox="0 0 1672 941"
-                  aria-hidden="true"
-                >
-                  <g transform="translate(1192 265) skewY(-5)" fill="#082e62">
-                    <text
-                      fontSize="35"
-                      fontWeight="800"
-                      textLength="158"
-                      lengthAdjust="spacingAndGlyphs"
+              <div className="absolute right-0 top-0 aspect-[1672/941] w-[clamp(100cqw,calc(100cqh*1672/941),210cqw)] [@media(max-aspect-ratio:1/1)]:[mask-image:linear-gradient(black_87%,transparent)]">
+                <img
+                  className="culture-scene__fallback absolute inset-0 size-full object-cover"
+                  src="/images/techtalk-friday-corporate.webp"
+                  alt="The graduate listens with colleagues as a fictional speaker presents at a lively KGS event."
+                />
+                <div className="talk-art pointer-events-none absolute inset-0 data-[playing=false]:[&_*]:[animation-play-state:paused]" data-playing={autoplayActive}>
+                  {activeSceneIndex === 8 && <SceneEffects checkpoint={9} />}
+                  <svg
+                    className="talk-slide absolute inset-0 size-full"
+                    viewBox="0 0 1672 941"
+                    aria-hidden="true"
+                  >
+                    <g
+                      className="motion-safe:[.is-current_&]:animate-talk-title"
+                      transform="translate(1192 265) skewY(-5)"
+                      fill="#082e62"
                     >
-                      TechTalk
-                    </text>
-                    <text
-                      x="3"
-                      y="20"
-                      fontSize="15"
-                      fontWeight="700"
-                      letterSpacing="3"
-                    >
-                      FRIDAY
-                    </text>
-                    {[6, 14, 10, 21, 13, 17, 8].map((height, i) => (
-                      <rect
-                        key={i}
-                        x={99 + i * 8}
-                        y={15 - height / 2}
-                        width="5"
-                        height={height}
-                        rx="2.5"
-                        fill="#147767"
-                        style={{ "--beat": `${420 + i * 47}ms` }}
-                      />
-                    ))}
-                  </g>
-                </svg>
+                      <text
+                        fontSize="35"
+                        fontWeight="800"
+                        textLength="158"
+                        lengthAdjust="spacingAndGlyphs"
+                      >
+                        TechTalk
+                      </text>
+                      <text
+                        x="3"
+                        y="20"
+                        fontSize="15"
+                        fontWeight="700"
+                        letterSpacing="3"
+                      >
+                        FRIDAY
+                      </text>
+                      {[6, 14, 10, 21, 13, 17, 8].map((height, i) => (
+                        <rect
+                          key={i}
+                          className="origin-center [transform-box:fill-box] motion-safe:[.is-current_&]:animate-talk-beat"
+                          x={99 + i * 8}
+                          y={15 - height / 2}
+                          width="5"
+                          height={height}
+                          rx="2.5"
+                          fill="#147767"
+                          style={{ animationDuration: `${420 + i * 47}ms` }}
+                        />
+                      ))}
+                    </g>
+                  </svg>
+                </div>
               </div>
               <div className="culture-scene__wash" />
 
-              <div className="scene-notes">
-                <article className="culture-event-card">
+              <div className="scene-notes [@media(max-width:768px)]:w-auto [@media(max-width:768px)]:top-[min(83vw,65%)] [@media(max-width:768px)]:bottom-auto [@media(max-width:768px)]:max-h-[25%] absolute z-4 inset-[auto_3%_var(--navigation-space)_auto] w-[27%] max-h-[70%] grid gap-[8px] overflow-y-auto rounded-[12px]">
+                <article className="culture-event-card static w-full m-0 p-4">
                   <h3>
                     KGS TechTalk Friday
                     <br />
@@ -1141,15 +1178,15 @@ function App() {
               data-playing={autoplayActive}
             >
               <img
-                className="fame-scene__fallback"
+                className="max-w-none fame-scene__fallback"
                 src="/images/hall-of-fame-corporate.webp"
                 alt="The graduate enters the KGS Hall of Fame. A camera flashes and his portrait joins the talent pool on the right wall."
               />
               <div className="fame-scene__wash" />
 
-              <div className="hall-art">
+              <div className="hall-art [container-type:inline-size] [&_.sunlight]:[mask-image:radial-gradient(ellipse_closest-side,black_60%,transparent)] z-3">
                 {activeSceneIndex === 9 && <SceneEffects checkpoint={10} />}
-                <div className="fame-sign">
+                <div className="fame-sign absolute left-[45.4%] top-[14.6%] w-[49.8%] h-[13.6%] [transform:translateY(-50%)_skewY(-4.5deg)] grid grid-cols-[30%_70%] items-center overflow-hidden [&_svg]:w-[74%] [&_svg]:justify-self-center">
                   <svg
                     viewBox="95 0 410 240"
                     aria-hidden="true"
@@ -1161,10 +1198,10 @@ function App() {
                       height="400"
                     />
                   </svg>
-                  <span>KGS Hall of Fame</span>
+                  <span className="border-l-[0.1cqw] border-[#183b6259] text-[#102f57] text-[3.25cqw] leading-[1.5] text-center whitespace-nowrap [text-shadow:0_1px_1px_#fff9]">KGS Hall of Fame</span>
                 </div>
                 <svg
-                  className="hall-frames"
+                  className="hall-frames [&_rect]:opacity-0 [&_rect]:fill-[#ffeaa632] [&_rect]:stroke-[#ffe9af] [&_rect]:stroke-[3] [&_rect]:[filter:drop-shadow(0_0_6px_#ffbd4d)] absolute inset-0 w-full"
                   viewBox="0 0 1672 941"
                   aria-hidden="true"
                 >
@@ -1218,7 +1255,7 @@ function App() {
                         i === 11 && row === 0 ? (
                           <path
                             key={y}
-                            className="hall-vacancy"
+                            className="hall-vacancy fill-[#eedfc9]"
                             d="M1559 384L1592 368V457L1559 467Z"
                           />
                         ) : (
@@ -1245,7 +1282,7 @@ function App() {
                   ))}
                 </svg>
                 <svg
-                  className="hall-story"
+                  className="hall-story absolute inset-0 w-full z-4"
                   viewBox="0 0 1672 941"
                   aria-hidden="true"
                 >
@@ -1261,11 +1298,11 @@ function App() {
                     </radialGradient>
                   </defs>
                   <path
-                    className="hall-focus"
+                    className="hall-focus opacity-0 stroke-[3] [filter:drop-shadow(0_1px_3px_#102544)] fill-none stroke-white"
                     d="M1080 302V264H1118 M1164 264H1202V302 M1202 349V387H1164 M1118 387H1080V349"
                   />
                   <circle
-                    className="hall-flash"
+                    className="hall-flash opacity-0"
                     cx="1141"
                     cy="325"
                     r="540"
@@ -1273,7 +1310,7 @@ function App() {
                   />
                   <g transform="translate(1575.5 419)">
                     <g className="hall-arc">
-                      <g className="hall-snapshot">
+                      <g className="hall-snapshot [transform:skewY(-22deg)_scaleX(0.46)]">
                         <rect
                           x="-34"
                           y="-42"
@@ -1298,79 +1335,97 @@ function App() {
           </section>
 
           <section
-            className="achievement-scene"
+            className="achievement-scene [--subject-x:53%]"
             id="talent-achievements"
             aria-label="Checkpoint 11: Talent Achievements"
           >
             <div
-              className="achievement-scene__stage"
+              className="overflow-hidden achievement-scene__stage"
               data-camera=""
               style={cameraStyle(checkpoints[10])}
               data-playing={autoplayActive}
             >
-              <img
-                className="achievement-scene__portrait"
-                src="/images/deployment-confirmation-corporate.webp"
-                alt="The graduate smiles as he reads the project confirmation on his phone."
-              />
-              {activeSceneIndex === 10 && (
-                <div className="assignment-effects" aria-hidden="true">
-                  <SceneEffects checkpoint={11} />
-                  <svg viewBox="0 0 1672 941" className="phone-alert">
-                    <circle cx="970" cy="457" r="50" />
-                    <circle cx="970" cy="457" r="50" />
+              <div className="absolute inset-0 [container-type:size] [@media(max-width:768px)_and_(orientation:portrait)]:h-[54cqh] [@media(max-width:768px)_and_(orientation:portrait)]:[mask-image:linear-gradient(black_86%,transparent)]">
+                <img
+                  className="achievement-scene__portrait block w-full max-h-full object-cover"
+                  src="/images/deployment-confirmation-corporate.webp"
+                  alt="The graduate smiles as he reads the project confirmation on his phone."
+                />
+                <div className="assignment-effects absolute w-[max(100cqw,calc(100cqh*1672/941))] aspect-[1672/941] top-[12%] left-[var(--subject-x)] pointer-events-none" aria-hidden="true">
+                  {activeSceneIndex === 10 && <SceneEffects checkpoint={11} />}
+                  <svg className="absolute inset-0 size-full" viewBox="0 0 1672 941">
+                    <svg x="860" y="671" width="50" height="30" viewBox="95 0 410 240" overflow="hidden">
+                      <image href="/images/logo-kgs-transparent.png" width="600" height="400" />
+                    </svg>
                   </svg>
+                  {activeSceneIndex === 10 && (
+                    <svg viewBox="0 0 1672 941" className="phone-alert">
+                      <circle cx="970" cy="457" r="50" />
+                      <circle cx="970" cy="457" r="50" />
+                    </svg>
+                  )}
                 </div>
-              )}
-              <div className="achievement-confirmation">
-                <div className="assignment-seal" aria-hidden="true">
-                  <CircleCheck strokeWidth={1.5} />
+              </div>
+              <div className="achievement-confirmation motion-safe:[.is-current_&]:animate-[checkpoint-caption-in_450ms_ease-out_1s_both] [@media(max-width:768px)]:top-[42%] [@media(max-width:768px)]:right-[5%] [@media(max-width:768px)]:w-auto [@media(max-width:768px)]:p-[8px] [@media(max-width:768px)]:bg-[#102e54] [@media(max-width:768px)]:rounded-[10px] absolute top-[44%] right-[2%] w-[30%] text-center text-white">
+                <div className="assignment-seal relative w-[fit-content] m-auto" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <circle
+                      cx="24" cy="24" r="20" pathLength="1"
+                      className="-rotate-90 origin-center [stroke-dasharray:1] motion-safe:[.is-current_&]:animate-[roadmap-check_550ms_ease-out_1.1s_both]"
+                    />
+                    <path
+                      d="M15 24l6 6 12-13" pathLength="1"
+                      className="[stroke-dasharray:1] motion-safe:[.is-current_&]:animate-[roadmap-check_360ms_ease-out_1.58s_both]"
+                    />
+                  </svg>
                   {Array.from({ length: 12 }, (_, i) => (
-                    <i key={i} style={{ rotate: `${i * 30}deg` }} />
+                    <i key={i} className="absolute left-1/2 top-1/2 h-[16%] w-[5%] -translate-1/2 rounded-full bg-[#a2e4c2] opacity-0 motion-safe:[.is-current_&]:animate-[seal-ray_650ms_ease-out_1.9s_both]" style={{ rotate: `${i * 30}deg` }} />
                   ))}
                 </div>
-                <h2>Deployment confirmed</h2>
+                <h2 className="motion-safe:[.is-current_&]:animate-[checkpoint-caption-in_550ms_ease-out_1.65s_both]">Deployment confirmed</h2>
               </div>
             </div>
           </section>
 
           <section
-            className="global-scene relative h-[220vh] bg-[#e9f1ee]"
+            className="global-scene [--subject-x:70%] relative h-[220vh] bg-[#e9f1ee]"
             id="global-presence"
             aria-label="Checkpoint 12: Global Presence"
           >
             <div
-              className="global-scene__stage sticky top-0 w-full h-[100svh] overflow-hidden isolate bg-[#e8e5d8]"
+              className="absolute inset-0 isolate overflow-hidden bg-[#e8e5d8] [container-type:size] global-scene__stage"
               data-camera=""
               style={cameraStyle(checkpoints[11])}
               data-playing={autoplayActive}
             >
-              <img
-                className="global-scene__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out"
-                src="/images/global-presence-corporate.webp"
-                alt="The graduate looks out over a golden-hour skyline as a glowing globe connects India to the world."
-              />
-              {activeSceneIndex === 11 && (
-                <div className="global-effects z-[1] before:content-[''] before:absolute before:z-[3] before:pointer-events-none before:left-[62.7%] before:top-[30%] before:w-[12%] before:aspect-[3/2] before:-translate-x-1/2 before:-translate-y-1/2 before:bg-[url('/images/logo-kgs-transparent.png')] before:bg-center before:bg-contain before:bg-no-repeat before:brightness-0 before:invert before:opacity-24">
-                  <SceneEffects checkpoint={12} />
-                  <GlobeRoutes />
-                  <InteractiveGlobe />
-                </div>
-              )}
-              <div className="global-scene__wash absolute inset-0 w-full h-full" />
+              <div className="absolute top-0 left-[62.7%] [@media(max-aspect-ratio:1/1)]:left-1/2 -translate-x-[62.7%] aspect-[1672/941] w-[clamp(100cqw,calc(100cqh*1672/941),225cqw)] [@media(max-aspect-ratio:1/1)]:[mask-image:linear-gradient(black_86%,transparent)]">
+                <img
+                  className="global-scene__fallback absolute inset-0 size-full object-cover"
+                  src="/images/global-presence-corporate.webp"
+                  alt="The graduate looks out over a golden-hour skyline as a glowing globe connects India to the world."
+                />
+                {activeSceneIndex === 11 && (
+                  <div className="global-effects absolute inset-0 z-1 has-[[data-rotated]]:before:hidden has-[[data-rotated]]:[&_.globe-routes]:hidden before:content-[''] before:absolute before:z-[3] before:pointer-events-none before:left-[62.7%] before:top-[30%] before:w-[12%] before:aspect-[3/2] before:-translate-x-1/2 before:-translate-y-1/2 before:bg-[url('/images/logo-kgs-transparent.png')] before:bg-center before:bg-contain before:bg-no-repeat before:brightness-0 before:invert before:opacity-24">
+                    <SceneEffects checkpoint={12} />
+                    <GlobeRoutes />
+                    <InteractiveGlobe interactive={false} />
+                  </div>
+                )}
+              </div>
+              <div className="global-scene__wash pointer-events-none absolute inset-0 size-full" />
             </div>
           </section>
 
-          <div className="entrance-doors" aria-hidden="true">
-            <div className="entrance-glass">
+          <div className="entrance-doors origin-top-left shadow-[0_0_0_var(--jamb)_#27313a] [clip-path:inset(calc(var(--jamb)*-1)_calc(var(--jamb)*-1)_0)] [.is-walking_&]:block hidden fixed inset-[0_auto_auto_0] z-2 pointer-events-none overflow-hidden" aria-hidden="true">
+            <div className="entrance-glass [border:calc(var(--jamb)*0.4)_solid_#2f3b45] last:inset-[0_0_0_50%] [&_i]:absolute [&_i]:inset-0 [&_i]:bg-[linear-gradient(112deg,transparent_22%,#e3eef45c_23%_36%,transparent_37%_43%,#e3eef433_44%_49%,transparent_50%),linear-gradient(#8fa9b8,#a9bcc4_38%,#7e9388_60%,#66767a_74%,#75828a)] absolute inset-[0_50%_0_0]">
               <i />
             </div>
-            <div className="entrance-glass">
+            <div className="entrance-glass [border:calc(var(--jamb)*0.4)_solid_#2f3b45] last:inset-[0_0_0_50%] [&_i]:absolute [&_i]:inset-0 [&_i]:bg-[linear-gradient(112deg,transparent_22%,#e3eef45c_23%_36%,transparent_37%_43%,#e3eef433_44%_49%,transparent_50%),linear-gradient(#8fa9b8,#a9bcc4_38%,#7e9388_60%,#66767a_74%,#75828a)] absolute inset-[0_50%_0_0]">
               <i />
             </div>
           </div>
-          <div className="entrance-haze" aria-hidden="true" />
-          <div className="journey-mobile-scene-space" aria-hidden="true" />
+          <div className="entrance-haze fixed inset-0 z-2 pointer-events-none bg-[linear-gradient(90deg,#f9ede3_0_27%,#f9ede3d9_34%,#f9ede300_47%)] min-[769px]:[.is-walking_&]:block hidden" aria-hidden="true" />
+          <div className="journey-mobile-scene-space hidden [@media(max-width:768px)]:block order-1 w-full h-[50dvh] flex-none aspect-video" aria-hidden="true" />
           <div
             className={`journey-fixed-copy${nextCheckpoint ? "" : " is-final"}`}
             inert={detailsOpen || contactOpen}
@@ -1381,36 +1436,36 @@ function App() {
               <em>{activeCheckpoint.headlineEm}</em>
             </h1>
             <div
-              className="journey-caption"
+              className="journey-caption [@media(max-width:768px)]:min-h-0 [@media(max-width:768px)]:mt-[12px] [@media(max-width:768px)]:p-[12px] border border-[#08245c]/10 shadow-[0_8px_26px_rgba(8,36,92,0.08)] backdrop-blur-[12px] animate-[checkpoint-caption-in_600ms_ease_both] [grid-template-columns:1fr] gap-[6px] bg-white/96 grid items-center w-[min(100%,_540px)] min-h-[74px] mt-[22px] p-[13px_15px] rounded-[13px]"
               key={activeCheckpoint.id}
               aria-live="polite"
               aria-atomic="true"
             >
-              <div className="journey-caption__header">
+              <div className="journey-caption__header flex flex-wrap items-center gap-[8px]">
                 {activeCheckpoint.highlight && (
-                  <span className="journey-caption__badge">
+                  <span className="journey-caption__badge bg-[#08245c]/7 text-[11px] leading-[1.2] inline-flex items-center p-[3px_9px] rounded-[99px] text-[#08245c] tracking-[0.02em]">
                     {activeCheckpoint.highlight}
                   </span>
                 )}
               </div>
-              <h2>{activeCheckpoint.title}</h2>
-              <span>{activeCheckpoint.caption}</span>
+              <h2 className="m-0 text-[#08245c] text-[clamp(20px,1.6vw,26px)] [.is-final_&]:text-[clamp(22px,2vw,30px)] leading-[1.2]">{activeCheckpoint.title}</h2>
+              <span className="col-start-1 text-[#334155] text-[15px] leading-[1.5] [@media(max-width:768px)]:text-[14px] [.is-final_&]:text-[17px] [.is-final_&]:leading-[1.45]">{activeCheckpoint.caption}</span>
               {activeCheckpoint.technologies && (
                 <div
-                  className="journey-tech-strip"
+                  className="journey-tech-strip flex items-center gap-[8px] mt-[6px]"
                   aria-label="Key technologies"
                 >
                   {activeCheckpoint.technologies.map((techKey, index) => (
                     <div
                       key={techKey}
-                      className="journey-tech-icon"
+                      className="journey-tech-icon group/tech relative grid size-[38px] place-items-center rounded-[10px] bg-white/95 border border-[#08245c]/12 shadow-[0_4px_14px_rgba(8,36,92,0.08)] cursor-pointer animate-tech-pop [animation-delay:calc(var(--i,0)*80ms)] transition-[transform,box-shadow,border-color] duration-200 ease-[ease] [&:is(:hover,:focus-visible)]:[transform:translateY(-3px)_scale(1.08)] [&:is(:hover,:focus-visible)]:shadow-[0_8px_20px_rgba(8,36,92,0.15)] [&:is(:hover,:focus-visible)]:border-[#0056b3] [&:is(:hover,:focus-visible)]:outline-none"
                       tabIndex={0}
                       title={techNames[techKey] || techKey}
                       aria-label={techNames[techKey] || techKey}
                       style={{ "--i": index }}
                     >
                       <TechLogo id={techKey} size={22} />
-                      <span className="journey-tech-icon__tooltip">
+                      <span className="journey-tech-icon__tooltip absolute bottom-[calc(100%+6px)] left-1/2 -translate-x-1/2 translate-y-[4px] px-[8px] py-[4px] rounded-[6px] bg-[#08245c] text-white text-[11px] leading-[1.2] whitespace-nowrap pointer-events-none opacity-0 invisible shadow-[0_4px_12px_rgba(8,36,92,0.25)] transition-[opacity,translate,visibility] duration-200 ease-[ease] group-[:is(:hover,:focus-visible)]/tech:opacity-100 group-[:is(:hover,:focus-visible)]/tech:visible group-[:is(:hover,:focus-visible)]/tech:translate-y-0">
                         {techNames[techKey] || techKey}
                       </span>
                     </div>
@@ -1418,7 +1473,7 @@ function App() {
                 </div>
               )}
               <button
-                className="journey-details-link"
+                className={detailsLinkClasses}
                 ref={detailsLinkRef}
                 onClick={() => setDetailsOpen(true)}
               >
@@ -1431,7 +1486,7 @@ function App() {
             {nextCheckpoint ? (
               <button
                 type="button"
-                className="journey-start-button"
+                className={startButtonClasses}
                 onClick={() => navigateRef.current?.(1, true)}
               >
                 {activeSceneIndex === 0
@@ -1440,23 +1495,23 @@ function App() {
                 <span aria-hidden="true">→</span>
               </button>
             ) : (
-              <div className="journey-conversion">
+              <div className="journey-conversion [&>.journey-start-button]:m-0 flex flex-wrap items-center gap-[4px_14px] mt-[16px]">
                 <button
                   type="button"
-                  className="journey-start-button"
+                  className={startButtonClasses}
                   onClick={() => setContactOpen(true)}
                 >
                   Connect with KGS <span aria-hidden="true">→</span>
                 </button>
                 <a
-                  className="journey-start-button journey-start-button--secondary"
+                  className={`${buttonBase} journey-start-button--secondary border border-[#08245c]/20 bg-[#08245c]/8 text-[#08245c] hover:bg-[#08245c]/14`}
                   href="mailto:enquiry@kaizentrixglobal.com?subject=Career%20opportunities%20at%20KGS"
                 >
                   Email KGS Careers <span aria-hidden="true">↗</span>
                 </a>
                 <button
                   type="button"
-                  className="journey-details-link"
+                  className={detailsLinkClasses}
                   onClick={() => {
                     setIsPlaying(true);
                     window.scrollTo(0, 0);
@@ -1470,16 +1525,16 @@ function App() {
           </div>
 
           <footer
-            className="journey-controls"
+            className="journey-controls [@media(max-width:768px)]:relative [@media(max-width:768px)]:inset-auto [@media(max-width:768px)]:order-3 [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:m-[8px_max(12px,env(safe-area-inset-right))_14px_max(12px,env(safe-area-inset-left))] bg-transparent absolute z-80 inset-[auto_2.5vw_0] h-[var(--navigation-space)] grid grid-cols-[minmax(0,_1fr)_auto] items-center gap-[clamp(12px,_1.5vw,_24px)] pb-[env(safe-area-inset-bottom,_0px)]"
             inert={detailsOpen || contactOpen}
           >
-            <nav className="journey-timeline" aria-label="Journey checkpoints">
+            <nav className="journey-timeline bg-transparent [scrollbar-width:thin] [scrollbar-color:#97afca_transparent] min-w-0 p-[10px_14px_12px] overflow-x-auto overflow-y-hidden" aria-label="Journey checkpoints">
               <div
-                className="journey-timeline__steps"
+                className="journey-timeline__steps [--marker:42px] [--marker-inset:24px] [--step-padding:4px] relative grid grid-cols-[repeat(var(--step-count),_minmax(0,_1fr))] min-w-[calc(var(--step-count)_*_92px)] pt-[var(--marker-inset)]"
                 style={{ "--step-count": timelineSteps.length }}
               >
-                <div className="journey-timeline__line" aria-hidden="true">
-                  <span style={{ transform: `scaleX(${timelineProgress})` }} />
+                <div className="journey-timeline__line -translate-y-1/2 [inset-inline:calc(50%/var(--step-count))] absolute top-[calc(var(--marker-inset)_+_var(--step-padding)_+_var(--marker)_/_2)] h-[5px] overflow-hidden rounded-[99px] bg-[#d4e0ee]" aria-hidden="true">
+                  <span className="block size-full origin-left bg-[linear-gradient(90deg,#0056b3,#65b32e)] transition-transform duration-850 ease-[cubic-bezier(0.25,1,0.5,1)]" style={{ transform: `scaleX(${timelineProgress})` }} />
                 </div>
                 {timelineSteps.map(({ label, Icon }, index) => {
                   const isActive = index === activeSceneIndex;
@@ -1488,7 +1543,7 @@ function App() {
                     <button
                       key={label}
                       type="button"
-                      className={`journey-timeline__step${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}`}
+                      className={`journey-timeline__step group/step justify-items-center content-start border-0 bg-transparent cursor-pointer transition-[background] duration-200 ease-[ease] hover:bg-[#0056b3]/4 focus-visible:outline-3 focus-visible:outline-[#0056b3] focus-visible:outline-offset-2 relative grid gap-[6px] min-h-[84px] min-w-[44px] p-[var(--step-padding)_6px] rounded-[12px]${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}`}
                       data-step-index={index}
                       title={label}
                       aria-label={`Go to checkpoint ${index + 1}: ${label}`}
@@ -1497,14 +1552,14 @@ function App() {
                         navigateRef.current?.(index - activeSceneIndex, true)
                       }
                     >
-                      <span className="journey-timeline__icon">
+                      <span className="journey-timeline__icon transition-[transform,background,box-shadow,color] duration-200 ease-[ease] group-hover/step:shadow-[0_0_0_4px_#c5dcf5] group-[.is-done]/step:text-white group-[.is-done]/step:bg-[#0056b3] group-[.is-active]/step:[transform:scale(1.12)] group-[.is-active]/step:text-white group-[.is-active]/step:bg-[#08245c] group-[.is-active]/step:shadow-[0_0_0_5px_rgba(8,36,92,0.15)] relative grid w-[var(--marker)] h-[var(--marker)] place-items-center rounded-[50%] text-[#475569] bg-[#e2e8f0]">
                         <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
                       </span>
-                      <span className="journey-timeline__label">
-                        <span className="journey-timeline__label-full">
+                      <span className="journey-timeline__label text-white text-[clamp(12px,0.85vw,14px)] leading-[1.2] text-balance [text-shadow:0_1px_4px_#061930,0_0_8px_#061930] transition-[color,font-weight] duration-200 ease-[ease] text-center">
+                        <span className="journey-timeline__label-full [@media(max-width:1535px)]:hidden">
                           {label}
                         </span>
-                        <span className="journey-timeline__label-short">
+                        <span className="journey-timeline__label-short hidden [@media(max-width:1535px)]:inline">
                           {shortTimelineLabels[index]}
                         </span>
                       </span>
@@ -1515,12 +1570,12 @@ function App() {
             </nav>
 
             <div
-              className="journey-floating-actions"
+              className="journey-floating-actions grid gap-[12px]"
               role="group"
               aria-label="Contact KGS"
             >
               <a
-                className="journey-floating-actions__button journey-floating-actions__button--whatsapp"
+                className="journey-floating-actions__button group/action border-0 cursor-pointer shadow-[0_8px_22px_rgba(8,36,92,0.2)] transition-[transform,box-shadow] duration-180 ease-[ease] hover:[transform:translateY(-3px)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.26)] focus-visible:outline-3 focus-visible:outline-[#25796e] focus-visible:outline-offset-3 relative grid w-[48px] h-[48px] place-items-center rounded-[50%] text-[#fff] journey-floating-actions__button--whatsapp bg-[#25d366] [&_svg]:size-[25px]"
                 href="https://wa.me/919187980031"
                 target="_blank"
                 rel="noreferrer"
@@ -1533,7 +1588,7 @@ function App() {
                   />
                 </svg>
                 <span
-                  className="journey-floating-actions__label"
+                  className="journey-floating-actions__label text-[12px] leading-normal [transform:translate(8px,-50%)] transition-[opacity,transform] duration-180 ease-[ease] shadow-[0_6px_18px_rgba(8,36,92,0.2)] group-[:is(:hover,:focus-visible)]/action:opacity-100 group-[:is(:hover,:focus-visible)]/action:[transform:translate(0,-50%)] absolute right-[calc(100%_+_10px)] top-[50%] p-[7px_11px] rounded-[6px] bg-[#fff] text-[#08245c] whitespace-nowrap opacity-0 pointer-events-none"
                   aria-hidden="true"
                 >
                   WhatsApp
@@ -1541,14 +1596,14 @@ function App() {
               </a>
               <button
                 type="button"
-                className="journey-floating-actions__button journey-floating-actions__button--contact"
+                className="journey-floating-actions__button group/action border-0 cursor-pointer shadow-[0_8px_22px_rgba(8,36,92,0.2)] transition-[transform,box-shadow] duration-180 ease-[ease] hover:[transform:translateY(-3px)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.26)] focus-visible:outline-3 focus-visible:outline-[#25796e] focus-visible:outline-offset-3 relative grid w-[48px] h-[48px] place-items-center rounded-[50%] text-[#fff] journey-floating-actions__button--contact bg-[#08245c]"
                 ref={contactButtonRef}
                 aria-label="Contact KGS"
                 onClick={() => setContactOpen(true)}
               >
                 <MessageCircle size={21} aria-hidden="true" />
                 <span
-                  className="journey-floating-actions__label"
+                  className="journey-floating-actions__label text-[12px] leading-normal [transform:translate(8px,-50%)] transition-[opacity,transform] duration-180 ease-[ease] shadow-[0_6px_18px_rgba(8,36,92,0.2)] group-[:is(:hover,:focus-visible)]/action:opacity-100 group-[:is(:hover,:focus-visible)]/action:[transform:translate(0,-50%)] absolute right-[calc(100%_+_10px)] top-[50%] p-[7px_11px] rounded-[6px] bg-[#fff] text-[#08245c] whitespace-nowrap opacity-0 pointer-events-none"
                   aria-hidden="true"
                 >
                   Contact
@@ -1561,19 +1616,19 @@ function App() {
             <div
               ref={detailsScrimRef}
               data-closing={detailsClosing}
-              className="journey-details-scrim"
+              className={scrimClasses}
               onMouseDown={(event) => {
                 if (event.target === event.currentTarget) closeDetails();
               }}
             >
               <aside
-                className="journey-details-panel"
+                className={panelClasses}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="journey-details-title"
               >
                 <button
-                  className="journey-details-close"
+                  className={closeButtonClasses}
                   ref={detailsCloseRef}
                   onClick={closeDetails}
                   aria-label="Close details"
@@ -1584,7 +1639,7 @@ function App() {
                   {activeDetails.title}
                 </h2>
                 <div
-                  className={`journey-details-section${nextCheckpoint ? "" : " region-directory"}`}
+                  className={`journey-details-section m-[0_0_25px]${nextCheckpoint ? "" : " region-directory"}`}
                 >
                   {activeCheckpoint.id === 2 && <CompanyGroup />}
                   <DetailItems items={activeDetails.items} />
@@ -1595,30 +1650,30 @@ function App() {
 
           {contactOpen && (
             <div
-              className="journey-details-scrim"
+              className={scrimClasses}
               onMouseDown={(event) => {
                 if (event.target === event.currentTarget) closeContact();
               }}
             >
               <aside
-                className="journey-details-panel"
+                className={panelClasses}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="journey-contact-title"
               >
                 <button
-                  className="journey-details-close"
+                  className={closeButtonClasses}
                   ref={contactCloseRef}
                   onClick={closeContact}
                   aria-label="Close contact panel"
                 >
                   ×
                 </button>
-                <span className="journey-details-panel__eyebrow">
+                <span className="journey-details-panel__eyebrow text-[#0056b3] text-[9px] font-bold tracking-[0.18em]">
                   KAIZENTRIX GLOBAL SOLUTIONS
                 </span>
                 <h2 id="journey-contact-title">Contact KGS</h2>
-                <div className="journey-contact-list">
+                <div className="journey-contact-list [&_p]:grid [&_p]:gap-[6px] [&_p]:m-0 [&_p]:text-[#08245c]/82 [&_p]:leading-[1.55] [&_p>span:first-child]:text-[#0056b3] [&_p>span:first-child]:text-[13px] [&_p>span:first-child]:tracking-[0.08em] [&_p>span:first-child]:uppercase [&_a]:text-[#08245c] [&_a]:wrap-anywhere [&_a]:decoration-[#0056b3]/35 [&_a]:underline-offset-[3px] [&_a:hover]:text-[#0056b3] grid gap-[18px]">
                   <p>
                     <span>Ph</span>
                     <a href="tel:+919187980031">+91 91879 80031</a>
@@ -1651,7 +1706,7 @@ function App() {
                     </span>
                   </p>
                   <a
-                    className="journey-contact-map"
+                    className="journey-contact-map text-[#0056b3]! inline-flex w-[fit-content] mt-[4px] text-[12px] font-bold"
                     href="https://www.google.com/maps/search/?api=1&query=100%2C%20DC%20Complex%2C%2080%20Feet%20Rd%2C%20Nagarbhavi%201st%20Stage%2C%20Chandra%20Layout%2C%20Vijayanagar%2C%20Bengaluru%20560040"
                     target="_blank"
                     rel="noreferrer"
