@@ -30,6 +30,7 @@ import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { HireTrainDeploySection } from "./components/HireTrainDeploySection";
 import { BelowHeroSection } from "./components/BelowHeroSection";
+import { DeploymentStoriesSection } from "./components/DeploymentStoriesSection";
 import { AUTOPLAY_SECONDS } from "./config";
 import "./App.css";
 
@@ -1663,6 +1664,7 @@ function App() {
         </main>
       </div>
       <BelowHeroSection setContactOpen={setContactOpen} />
+      <DeploymentStoriesSection />
     </>
   );
 }
