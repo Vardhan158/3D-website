@@ -64,7 +64,11 @@ export default function InteractiveGlobe() {
   }
 
   return (
-    <canvas className="interactive-globe" width="1200" height="1200" tabIndex={0}
+    <canvas
+      className="interactive-globe absolute z-[2] left-[45.2%] top-[1%] w-[35%] h-[54%] rounded-full pointer-events-auto touch-none cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-white [mask-image:linear-gradient(black_61%,transparent_82%),radial-gradient(ellipse_13%_19%_at_74%_80%,transparent_82%,black_100%)] [mask-composite:intersect]"
+      width="1200"
+      height="1200"
+      tabIndex={0}
       aria-label="Rotate globe with arrow keys or drag. Press Home or double-click to reset."
       title="Drag to rotate · Double-click to reset"
       onPointerDown={event => {

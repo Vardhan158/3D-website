@@ -269,7 +269,7 @@ const globeRoutes = [
 
 function GlobeRoutes() {
   return (
-    <svg className="globe-routes" viewBox="0 0 1672 941" aria-hidden="true">
+    <svg className="globe-routes absolute inset-0 w-full fill-none stroke-[#fff6cc] [filter:drop-shadow(0_0_4px_#ffb84e)]" viewBox="0 0 1672 941" aria-hidden="true">
       {globeRoutes.map(([x, y, arc], i) => (
         <g key={x} style={{ "--departure": `${.55 + i * .78}s` }}>
           <path d={`${arc} ${x} ${y}`} pathLength="1" />
@@ -1011,7 +1011,7 @@ function App() {
             alt="The graduate looks out over a golden-hour skyline as a glowing globe connects India to the world."
           />
           {activeSceneIndex === 11 && (
-            <div className="global-effects">
+            <div className="global-effects z-[1] before:content-[''] before:absolute before:z-[3] before:pointer-events-none before:left-[62.7%] before:top-[30%] before:w-[12%] before:aspect-[3/2] before:-translate-x-1/2 before:-translate-y-1/2 before:bg-[url('/images/logo-kgs-transparent.png')] before:bg-center before:bg-contain before:bg-no-repeat before:brightness-0 before:invert before:opacity-24">
               <SceneEffects checkpoint={12} />
               <GlobeRoutes />
               <InteractiveGlobe />

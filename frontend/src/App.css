@@ -1,47 +1,6 @@
-.global-effects { z-index: 1; }
-.interactive-globe {
-  position: absolute;
-  z-index: 2;
-  left: 45.2%;
-  top: 1%;
-  width: 35%;
-  height: 54%;
-  border-radius: 50%;
-  pointer-events: auto;
-  touch-action: none;
-  cursor: grab;
-  /* Fade into the skyline and keep the graduate in front. */
-  mask-image: linear-gradient(black 61%, transparent 82%),
-    radial-gradient(ellipse 13% 19% at 74% 80%, transparent 82%, black 100%);
-  mask-composite: intersect;
-}
-.interactive-globe:active { cursor: grabbing; }
-.interactive-globe:focus-visible { outline: 2px solid white; }
 .global-effects:has(.interactive-globe[data-rotated]) .globe-routes { display: none; }
-.global-effects::before {
-  z-index: 3;
-  pointer-events: none;
-  content: "";
-  position: absolute;
-  left: 62.7%;
-  top: 30%;
-  width: 12%;
-  aspect-ratio: 3 / 2;
-  translate: -50% -50%;
-  background: url("/images/logo-kgs-transparent.png") center / contain no-repeat;
-  filter: brightness(0) invert(1);
-  opacity: 0.24;
-}
 .global-effects .sunlight { mask-image: radial-gradient(ellipse closest-side, black 60%, transparent); }
-.globe-routes {
-  display: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  fill: none;
-  stroke: #fff6cc;
-  filter: drop-shadow(0 0 4px #ffb84e);
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .is-current .globe-routes { display: block; }
   .globe-routes path {
