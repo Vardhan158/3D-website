@@ -18,9 +18,7 @@ import {
   X,
   Mic,
   MessageCircle,
-  Play,
   Server,
-  Square,
   Trophy,
 } from "lucide-react";
 import { checkpoints } from "./content/checkpoints";
@@ -1262,15 +1260,6 @@ function App() {
         )}
       </div>
 
-      <button
-        type="button"
-        className="journey-playback"
-        hidden={detailsOpen || contactOpen}
-        onClick={() => setIsPlaying((playing) => !playing)}
-      >
-        {isPlaying ? <Square size={13} fill="currentColor" aria-hidden="true" /> : <Play size={14} fill="currentColor" aria-hidden="true" />}
-        {isPlaying ? "Stop Animation" : "Resume Animation"}
-      </button>
 
       <footer className="journey-controls" inert={detailsOpen || contactOpen}>
         <nav

@@ -3888,26 +3888,6 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   45% { opacity: .95; }
 }
 
-.journey-playback:not([hidden]) {
-  position: fixed;
-  top: max(12px, env(safe-area-inset-top));
-  left: 4%;
-  z-index: 50;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 15px;
-  border: 1px solid #ffffff80;
-  border-radius: 24px;
-  background: #08245c;
-  color: white;
-  font: 600 12px Poppins, sans-serif;
-  cursor: pointer;
-}
-.journey-playback:hover { background: #105590; }
-.journey-playback:focus-visible { outline: 3px solid #ffcf69; }
-
 .journey-page[data-paused="true"] > section,
 .journey-page[data-paused="true"] > section *,
 .journey-page[data-paused="true"] > section *::before,
@@ -4000,5 +3980,4 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
     top: var(--bar-height);
     height: var(--hero-height);
   }
-  .journey-page .journey-playback:not([hidden]) { top: calc(var(--bar-height) + 12px); }
 }
