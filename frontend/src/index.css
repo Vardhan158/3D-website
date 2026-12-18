@@ -152,6 +152,109 @@ main.journey-page > section.journey-scene {
     font-size: clamp(24px, 2.65vw, 48px);
   }
 }
+
+/* Step 2: persistent journey copy and checkpoint detail panel. */
+main.journey-page > section.journey-scene [class$="__copy"] > h1,
+main.journey-page > section.journey-scene [class$="__copy"] > h2,
+main.journey-page > section.journey-scene [class$="__copy"] > p,
+main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
+  display: none !important;
+}
+
+.journey-fixed-copy {
+  position: absolute;
+  z-index: 40;
+  top: 50%;
+  left: clamp(34px, 6.5vw, 98px);
+  width: min(45vw, 620px);
+  transform: translateY(-50%);
+  color: #08245c;
+}
+.journey-fixed-copy__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #65b32e;
+  font:
+    700 11px/1 Poppins,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.journey-eyebrow-dot {
+  color: #0056b3;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hero-banner-bar {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(8, 36, 92, 0.12);
+  box-shadow: 0 4px 16px rgba(8, 36, 92, 0.1);
+  z-index: 3;
+  pointer-events: none;
+}
+.hero-banner-item {
+  color: #08245c;
+  font:
+    700 12px/1 Poppins,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero-banner-dot {
+  color: #65b32e;
+  font-size: 13px;
+  font-weight: 700;
+}
+.journey-fixed-copy h1 {
+  margin: 22px 0 15px;
+  color: #08245c;
+  font-family: Poppins, Arial, sans-serif;
+  font-size: clamp(35px, 3.7vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+.journey-fixed-copy h1 em {
+  color: #0056b3;
+  font-style: normal;
+}
+.journey-fixed-copy__subtitle {
+  max-width: 470px;
+  margin: 0;
+  color: rgba(8, 36, 92, 0.78);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.journey-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 14px;
+  width: min(100%, 540px);
+  min-height: 74px;
+  margin-top: 22px;
+  padding: 13px 15px;
+  border: 1px solid rgba(8, 36, 92, 0.1);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 8px 26px rgba(8, 36, 92, 0.08);
+  backdrop-filter: blur(12px);
+  animation: checkpoint-caption-in 600ms ease both;
+}
 @media (max-width: 768px) {
   .achievement-confirmation {
     top: 56%;
