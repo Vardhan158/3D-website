@@ -44,8 +44,8 @@ const navLabels = [
 
 const timelineSteps = [
   { label: "Journey Begins", Icon: Compass },
-  { label: "About KGS", Icon: Building2 },
   { label: "Hire · Train · Deploy", Icon: Handshake },
+  { label: "About KGS", Icon: Building2 },
   { label: "Python Full Stack", Icon: Code2 },
   { label: "Java Full Stack", Icon: Server },
   { label: "AI & ML", Icon: BrainCircuit },
@@ -58,8 +58,8 @@ const timelineSteps = [
 ];
 const shortTimelineLabels = [
   "Start",
-  "About",
   "HTD",
+  "About",
   "Python",
   "Java",
   "AI & ML",
@@ -778,35 +778,9 @@ function App() {
       </section>
 
       <section
-        className="about-kgs"
-        id="about-kgs"
-        aria-label="Checkpoint 2: About KGS"
-      >
-        <div className="about-kgs__stage" data-camera="" style={cameraStyle(checkpoints[1])}>
-          <img
-            className="about-kgs__fallback"
-            src="/images/about-kgs-reception-corporate.webp"
-            alt="Inside a bright corporate reception, the graduate looks at a screen as a receptionist welcomes him."
-          />
-          {activeSceneIndex === 1 && (
-            <div className="reception-motion" data-playing={autoplayActive}>
-              <SceneEffects checkpoint={2} />
-            </div>
-          )}
-          <div className="about-kgs__wash" />
-
-          <div className="reception-board" data-playing={autoplayActive}>
-            <div className="about-screen">
-              <CompanyGroup />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
         className="hire-scene"
         id="hire-train-deploy"
-        aria-label="Checkpoint 3: Hire, Train and Deploy"
+        aria-label="Checkpoint 2: Hire, Train and Deploy"
       >
         <div className="hire-scene__stage">
           <img
@@ -867,6 +841,32 @@ function App() {
               <svg viewBox="0 0 20 20" width="75%" aria-hidden="true">
                 <path d="M3 10l5 5L17 5" pathLength="1" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="about-kgs"
+        id="about-kgs"
+        aria-label="Checkpoint 3: About KGS"
+      >
+        <div className="about-kgs__stage" data-camera="" style={cameraStyle(checkpoints[2])}>
+          <img
+            className="about-kgs__fallback"
+            src="/images/about-kgs-reception-corporate.webp"
+            alt="Inside a bright corporate reception, the graduate looks at a screen as a receptionist welcomes him."
+          />
+          {activeSceneIndex === 2 && (
+            <div className="reception-motion" data-playing={autoplayActive}>
+              <SceneEffects checkpoint={3} />
+            </div>
+          )}
+          <div className="about-kgs__wash" />
+
+          <div className="reception-board" data-playing={autoplayActive}>
+            <div className="about-screen">
+              <CompanyGroup />
             </div>
           </div>
         </div>

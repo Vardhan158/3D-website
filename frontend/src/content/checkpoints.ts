@@ -24,16 +24,6 @@ export const checkpoints: CheckpointCaption[] = [
   },
   {
     id: 2,
-    durationSeconds: 7,
-    title: "About KGS",
-    headline: "Discover Kaizentrix",
-    headlineEm: "Group Expertise",
-    caption:
-      "Meet the companies behind KGS and see how their teams work in software, data and AI.",
-    highlight: "11+ Years of Group Technology Expertise",
-  },
-  {
-    id: 3,
     durationSeconds: 6,
     title: "Hire · Train · Deploy",
     headline: "Hire, Train & Deploy",
@@ -41,6 +31,16 @@ export const checkpoints: CheckpointCaption[] = [
     caption:
       "See how KGS selects candidates, trains them with engineering teams and makes them industry ready.",
     highlight: "Company-Led Talent Model",
+  },
+  {
+    id: 3,
+    durationSeconds: 7,
+    title: "About KGS",
+    headline: "Discover Kaizentrix",
+    headlineEm: "Group Expertise",
+    caption:
+      "Meet the companies behind KGS and see how their teams work in software, data and AI.",
+    highlight: "11+ Years of Group Technology Expertise",
   },
   {
     id: 4,
