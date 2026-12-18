@@ -3912,7 +3912,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   box-shadow: 0 1px 8px #09296112;
 }
 .site-bar button {
-  font-family: inherit;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: clamp(13px, 1vw, 16px);
   font-weight: 600;
   background: none;
