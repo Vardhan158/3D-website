@@ -29,7 +29,7 @@ import { TechLogo, techNames } from "./components/TechLogos";
 import { Navbar } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { HireTrainDeploySection } from "./components/HireTrainDeploySection";
-import { BelowHeroPage } from "./components/BelowHeroPage";
+import { BelowHeroSection } from "./components/BelowHeroSection";
 import { AUTOPLAY_SECONDS } from "./config";
 import "./App.css";
 
@@ -682,15 +682,15 @@ function App() {
 
   return (
     <>
-      <Navbar
-        menuOpen={menuOpen}
-        setMenuOpen={setMenuOpen}
-        navLabels={navLabels}
-        setContactOpen={setContactOpen}
-        detailsOpen={detailsOpen}
-        contactOpen={contactOpen}
-      />
-      <div className="hero-experience-wrapper">
+      <div className="hero-section-wrapper">
+        <Navbar
+          menuOpen={menuOpen}
+          setMenuOpen={setMenuOpen}
+          navLabels={navLabels}
+          setContactOpen={setContactOpen}
+          detailsOpen={detailsOpen}
+          contactOpen={contactOpen}
+        />
         <main
           className="journey-page"
           data-paused={!isPlaying}
@@ -1299,7 +1299,7 @@ function App() {
       )}
     </main>
     </div>
-    <BelowHeroPage setContactOpen={setContactOpen} />
+    <BelowHeroSection />
     </>
   );
 }
