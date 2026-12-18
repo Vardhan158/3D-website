@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import img1 from "../assets/img1.png";
 import img2 from "../assets/img2.png";
@@ -36,6 +36,41 @@ export function DeploymentStoriesSection() {
     img14,
     img15,
   ];
+
+  useEffect(() => {
+    const track = scrollRef.current;
+    if (!track) return;
+
+    let isPaused = false;
+
+    const handleMouseEnter = () => {
+      isPaused = true;
+    };
+    const handleMouseLeave = () => {
+      isPaused = false;
+    };
+
+    track.addEventListener("mouseenter", handleMouseEnter);
+    track.addEventListener("mouseleave", handleMouseLeave);
+
+    const interval = setInterval(() => {
+      if (isPaused || !track) return;
+      const scrollAmount = track.clientWidth * 0.8;
+      const maxScrollLeft = track.scrollWidth - track.clientWidth;
+
+      if (track.scrollLeft >= maxScrollLeft - 10) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        track.scrollBy({ left: scrollAmount, behavior: "smooth" });
+      }
+    }, 3000);
+
+    return () => {
+      clearInterval(interval);
+      track.removeEventListener("mouseenter", handleMouseEnter);
+      track.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, []);
 
   const scrollLeft = () => {
     if (scrollRef.current) {
