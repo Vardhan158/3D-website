@@ -1,5 +1,5 @@
-import React, { useEffect } from "react";
-import { Building, UserCheck, Play } from "lucide-react";
+import React, { useState } from "react";
+import { Building, UserCheck, Play, X, ExternalLink } from "lucide-react";
 
 function InstagramIcon({ size = 18 }) {
   return (
@@ -21,6 +21,8 @@ function InstagramIcon({ size = 18 }) {
 }
 
 export function DeploymentStoriesSection() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   const stories = [
     {
       type: "custom-instagram",
@@ -77,21 +79,18 @@ export function DeploymentStoriesSection() {
                       <span className="custom-ig-handle">{story.handle}</span>
                       <span className="custom-ig-location">Kaizentrix Global Solutions</span>
                     </div>
-                    <a
-                      href={story.permalink}
-                      target="_blank"
-                      rel="noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => setIsModalOpen(true)}
                       className="custom-ig-badge-link"
-                      title="View on Instagram"
+                      title="View in Popup"
                     >
                       <InstagramIcon size={18} />
-                    </a>
+                    </button>
                   </div>
-                  <a
-                    href={story.permalink}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="custom-ig-media-link"
+                  <div
+                    onClick={() => setIsModalOpen(true)}
+                    className="custom-ig-media-link cursor-pointer"
                   >
                     <div className="custom-ig-thumbnail">
                       <img
@@ -105,17 +104,16 @@ export function DeploymentStoriesSection() {
                         </div>
                       </div>
                     </div>
-                  </a>
+                  </div>
                   <div className="custom-ig-content">
                     <p className="custom-ig-caption">{story.caption}</p>
-                    <a
-                      href={story.permalink}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="custom-ig-cta-btn"
+                    <button
+                      type="button"
+                      onClick={() => setIsModalOpen(true)}
+                      className="custom-ig-cta-btn w-full"
                     >
-                      Watch Reel on Instagram ↗
-                    </a>
+                      Watch Reel in Popup ▶
+                    </button>
                   </div>
                 </div>
               ) : (
@@ -145,6 +143,67 @@ export function DeploymentStoriesSection() {
           ))}
         </div>
       </div>
+
+      {/* Instagram Reel Popup Modal */}
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 z-[300] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setIsModalOpen(false);
+          }}
+        >
+          <div className="relative bg-white w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-[#0b3470] text-white">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full overflow-hidden bg-white/10 flex items-center justify-center">
+                  <img src="/images/LOGO.webp" alt="KGS" className="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm">Kaizentrix Global Solutions</h4>
+                  <span className="text-xs text-white/70">Instagram Reel</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors"
+                aria-label="Close modal"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="p-4 bg-slate-50 flex items-center justify-center overflow-auto">
+              <div className="w-full aspect-[9/16] max-h-[60vh] rounded-xl overflow-hidden shadow-inner bg-black flex items-center justify-center">
+                <iframe
+                  src="https://www.instagram.com/reel/DgE2nrTPMtT/embed/"
+                  className="w-full h-full border-0"
+                  title="Instagram Reel"
+                  allow="encrypted-media"
+                />
+              </div>
+            </div>
+
+            <div className="p-4 bg-white border-t border-slate-100 flex items-center justify-between">
+              <a
+                href="https://www.instagram.com/reel/DgE2nrTPMtT/?utm_source=ig_web_copy_link&hvrq=NTc4MTIwNjQ2YQ=="
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#0b3470] hover:text-[#70b62c] transition-colors"
+              >
+                Open on Instagram <ExternalLink size={14} />
+              </a>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="px-5 py-2 bg-[#0b3470] hover:bg-[#08245c] text-white text-xs font-bold rounded-lg transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
