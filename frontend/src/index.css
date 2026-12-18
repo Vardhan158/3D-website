@@ -109,6 +109,108 @@ main.journey-page > section.journey-scene {
   --shot-start: scale(1.055);
 }
 
+.achievement-scene__portrait {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.achievement-confirmation {
+  position: absolute;
+  top: 44%;
+  right: 2%;
+  width: 30%;
+  translate: 0 -50%;
+  text-align: center;
+  color: white;
+}
+.achievement-confirmation svg {
+  width: clamp(32px, 4vw, 64px);
+  height: auto;
+  color: #a2e4c2;
+}
+.achievement-confirmation h2 {
+  margin: 0.35em 0 0;
+  font-size: clamp(15px, 3.8vw, 48px);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@media (min-width: 769px) {
+  .achievement-scene__portrait {
+    mask-image: linear-gradient(black 85%, transparent);
+  }
+  .achievement-scene__stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--scene-wash);
+    pointer-events: none;
+  }
+  .achievement-confirmation h2 {
+    font-size: clamp(24px, 2.65vw, 48px);
+  }
+}
+@media (max-width: 768px) {
+  .achievement-confirmation {
+    top: 56%;
+  }
+}
+.assignment-effects {
+  position: absolute;
+  width: max(100cqw, calc(100cqh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  top: 12%;
+  left: var(--subject-x);
+  translate: calc(-1 * var(--subject-x)) -12%;
+  pointer-events: none;
+}
+.assignment-effects .sunlight {
+  mask-image: radial-gradient(ellipse closest-side, black 55%, transparent);
+}
+.assignment-effects .spot--shimmer::before {
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.phone-alert,
+.assignment-seal i {
+  display: none;
+}
+.assignment-seal {
+  position: relative;
+  width: fit-content;
+  margin: auto;
+}
+.assignment-seal svg {
+  display: block;
+}
+@media (max-width: 768px) and (orientation: portrait) {
+  #talent-achievements .achievement-confirmation {
+    left: 5%;
+    right: auto;
+    width: 43%;
+    top: 43%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-current .phone-alert {
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke: #baffea;
+    stroke-width: 3;
+  }
+  .phone-alert circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: phone-ping 1.2s ease-out 0.4s both;
+  }
+  .phone-alert circle + circle {
+    animation-delay: 0.78s;
+  }
+}
+
 main.journey-page > section.journey-scene.is-visible {
   opacity: 1;
   visibility: visible;
