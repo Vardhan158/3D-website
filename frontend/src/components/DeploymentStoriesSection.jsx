@@ -1,5 +1,5 @@
 import React from "react";
-import { Building, UserCheck } from "lucide-react";
+import { Building } from "lucide-react";
 import img1 from "../assets/img1.png";
 import img2 from "../assets/img2.png";
 import img3 from "../assets/img3.png";
@@ -156,36 +156,23 @@ export function DeploymentStoriesSection() {
         <div className="deployment-stories-grid">
           {stories.map((story, index) => (
             <div key={index} className="story-card">
-              <div className="story-card__header">
-                <div
-                  className="story-card__avatar-img-wrap"
-                  style={{
-                    width: 52,
-                    height: 52,
-                    borderRadius: "50%",
-                    overflow: "hidden",
-                    flexShrink: 0,
-                  }}
-                >
-                  <img
-                    src={story.image}
-                    alt={story.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                </div>
-                <div>
+              <div className="story-card__image-wrap">
+                <img src={story.image} alt={story.name} className="story-card__img" />
+                <span className="story-card__badge-overlay">{story.stream}</span>
+              </div>
+              <div className="story-card-content">
+                <div className="story-card__header">
                   <h3>{story.name}</h3>
                   <span className="story-card__role">{story.role}</span>
                 </div>
-              </div>
-              <div className="story-card__body">
-                <p className="story-card__snippet">"{story.snippet}"</p>
-                <div className="story-card__footer">
-                  <div className="story-card__client">
-                    <Building size={14} />
-                    <span>{story.client}</span>
+                <div className="story-card__body">
+                  <p className="story-card__snippet">"{story.snippet}"</p>
+                  <div className="story-card__footer">
+                    <div className="story-card__client">
+                      <Building size={14} />
+                      <span>{story.client}</span>
+                    </div>
                   </div>
-                  <span className="story-card__badge">{story.stream}</span>
                 </div>
               </div>
             </div>
