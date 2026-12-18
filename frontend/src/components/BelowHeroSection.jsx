@@ -139,7 +139,7 @@ export function BelowHeroSection({ setContactOpen }) {
 
             <button
               type="button"
-              className="stats-bar-cta"
+              className="flex-none min-w-[190px] w-full max-w-none md:w-auto bg-[#70BF44] hover:bg-[#5ea835] text-white font-['Poppins',Arial,sans-serif] text-[16px] font-bold flex items-center justify-center gap-[8px] border-0 cursor-pointer px-[28px] py-[16px] md:py-0 transition-all duration-200 no-underline"
               onClick={() => setContactOpen && setContactOpen(true)}
             >
               Hire talent <span aria-hidden="true">→</span>
