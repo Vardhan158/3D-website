@@ -3995,65 +3995,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: clamp(220px, 25vh, 280px);
-  padding: 40px 4vw;
-  background: #ffffff;
-  box-sizing: border-box;
-}
-
-.below-hero-banner__content {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: clamp(12px, 2.5vw, 36px);
-  animation: banner-fade-up 800ms cubic-bezier(0.25, 1, 0.5, 1) both;
-}
-
-.below-hero-banner__text {
-  color: #08245c;
-  font-family: Poppins, Arial, sans-serif;
-  font-size: clamp(32px, 5.2vw, 68px);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.below-hero-banner__dot {
-  color: #65b32e;
-  font-size: clamp(36px, 5.5vw, 76px);
-  font-weight: 800;
-  line-height: 1;
-  user-select: none;
-}
-
-@keyframes banner-fade-up {
-  0% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 600px) {
-  .below-hero-banner {
-    min-height: 200px;
-    padding: 30px 20px;
-  }
-  .below-hero-banner__content {
-    gap: 10px;
-  }
-  .below-hero-banner__text {
-    font-size: clamp(24px, 7vw, 36px);
-  }
-  .below-hero-banner__dot {
-    font-size: clamp(26px, 7.5vw, 40px);
-  }
+  height: 100%;
 }
 
 .cta-buttons .btn-primary {
