@@ -661,6 +661,34 @@ function App() {
       if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2)
         navigate(dx < 0 ? 1 : -1);
     };
+    let wheelCooldown = false;
+    let wheelTimer;
+    const onWheel = (event) => {
+      if (
+        detailsOpenRef.current ||
+        event.target.closest?.(
+          ".journey-details-panel, .scene-notes, .deployment-gallery, .region-directory, .journey-timeline, aside[role='dialog']",
+        )
+      ) {
+        return;
+      }
+      const deltaY = event.deltaY;
+      if (Math.abs(deltaY) < 18) return;
+      if (wheelCooldown) return;
+      wheelCooldown = true;
+      window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => {
+        wheelCooldown = false;
+      }, 750);
+
+      if (deltaY > 0) {
+        navigate(1);
+      } else if (deltaY < 0) {
+        navigate(-1);
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: true });
     main.addEventListener("touchstart", onTouchStart, { passive: true });
     main.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("keydown", onKeyDown);
@@ -669,6 +697,8 @@ function App() {
 
     return () => {
       navigateRef.current = null;
+      window.removeEventListener("wheel", onWheel);
+      window.clearTimeout(wheelTimer);
       main.removeEventListener("touchstart", onTouchStart);
       main.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("keydown", onKeyDown);
