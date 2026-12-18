@@ -296,7 +296,6 @@ function App() {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
-  const [walkerMoving, setWalkerMoving] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [detailsClosing, setDetailsClosing] = useState(false);
   const detailsScrimRef = useRef(null);
@@ -499,7 +498,6 @@ function App() {
       transition?.cancel();
       walkthrough.current = null;
     };
-    let walkerTimer;
 
     scenes.forEach((scene, index) => {
       scene.classList.add("journey-scene");
@@ -540,11 +538,6 @@ function App() {
 
       activeIndex = nextIndex;
       setActiveSceneIndex(nextIndex);
-      if (!reduceMotionRef.current) {
-        setWalkerMoving(true);
-        window.clearTimeout(walkerTimer);
-        walkerTimer = window.setTimeout(() => setWalkerMoving(false), 850);
-      }
       main.dataset.activeScene = String(activeIndex);
 
       if (scenes[nextIndex]?.id) {
@@ -671,7 +664,6 @@ function App() {
       main.removeEventListener("journey:navigate", onProgrammaticNavigate);
       window.clearTimeout(lockTimer);
       cancelTransition();
-      window.clearTimeout(walkerTimer);
     };
   }, []);
 
@@ -1272,18 +1264,6 @@ function App() {
           >
             <div className="journey-timeline__line" aria-hidden="true">
               <span style={{ transform: `scaleX(${timelineProgress})` }} />
-            </div>
-            <div
-              className={`journey-timeline__walker${walkerMoving ? " is-moving" : ""}`}
-              style={{
-                left: `calc(calc(50% / ${timelineSteps.length}) + ${timelineProgress} * calc(100% - 100% / ${timelineSteps.length}))`,
-              }}
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ width: 14, height: 14 }}>
-                <circle cx="12" cy="4.5" r="2.5" />
-                <path d="M12 7v6M9 19.5l3-6.5 3 6.5M8.5 11l3.5 2 3.5-2" />
-              </svg>
             </div>
             {timelineSteps.map(({ label, Icon }, index) => {
               const isActive = index === activeSceneIndex;
