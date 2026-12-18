@@ -1,5 +1,20 @@
 import React, { useState } from "react";
-import { Building, UserCheck, Play, X, ExternalLink } from "lucide-react";
+import { Building, Play, X, ExternalLink } from "lucide-react";
+import img1 from "../assets/img1.png";
+import img2 from "../assets/img2.png";
+import img3 from "../assets/img3.png";
+import img4 from "../assets/img4.png";
+import img5 from "../assets/img5.png";
+import img6 from "../assets/img6.png";
+import img7 from "../assets/img7.png";
+import img8 from "../assets/img8.png";
+import img9 from "../assets/img9.png";
+import img10 from "../assets/img10.png";
+import img11 from "../assets/img11.png";
+import img12 from "../assets/img12.png";
+import img13 from "../assets/img13.png";
+import img14 from "../assets/img14.png";
+import img15 from "../assets/img15.png";
 
 function InstagramIcon({ size = 18 }) {
   return (
@@ -29,9 +44,9 @@ export function DeploymentStoriesSection() {
       handle: "@kaizentrix_global_solutions",
       avatar: "/images/LOGO.webp",
       permalink: "https://www.instagram.com/p/Dg7jB2fvf_M/?utm_source=ig_web_copy_link",
-      embedUrl: "https://www.instagram.com/p/Dg7jB2fvf_M/embed/",
       caption: "A post shared by Kaizentrix Global Solutions — Successful graduate placement & deployment success story! 🚀",
       stream: "Instagram Post",
+      image: img1,
     },
     {
       type: "card",
@@ -40,6 +55,16 @@ export function DeploymentStoriesSection() {
       client: "InfyStrat Enterprise Client (FinTech)",
       snippet: "Transitioned from engineering graduate to deploying live enterprise microservices within 15 days of program completion.",
       stream: "Python Full Stack",
+      image: img2,
+    },
+    {
+      type: "card",
+      name: "Ananya Patel",
+      role: "Java Spring Boot Architect",
+      client: "StratNex Technology Solutions",
+      snippet: "Mastered distributed cloud architectures and was successfully deputed to a Tier-1 global client infrastructure team.",
+      stream: "Java Microservices",
+      image: img3,
     },
     {
       type: "card",
@@ -48,6 +73,106 @@ export function DeploymentStoriesSection() {
       client: "GTV Power Systems Tech",
       snippet: "Engineered generative AI retrieval workflows and agentic pipelines now powering live enterprise data systems.",
       stream: "Artificial Intelligence",
+      image: img4,
+    },
+    {
+      type: "card",
+      name: "Priya Nair",
+      role: "Data Pipeline & Spark Engineer",
+      client: "InfyStrat Analytics Core",
+      snippet: "Built high-throughput Apache Kafka event streaming pipelines processing millions of real-time transactions.",
+      stream: "Data Engineering",
+      image: img5,
+    },
+    {
+      type: "card",
+      name: "Karan Mehta",
+      role: "React & Django Developer",
+      client: "StratNex Cloud Solutions",
+      snippet: "Delivered scalable reactive web interfaces backed by robust Django REST APIs deployed via Docker containers.",
+      stream: "Python Full Stack",
+      image: img6,
+    },
+    {
+      type: "card",
+      name: "Neha Gupta",
+      role: "Enterprise Java Developer",
+      client: "InfyStrat Core Banking",
+      snippet: "Optimized multi-tenant Spring Boot microservices reducing API latency by 45% for global users.",
+      stream: "Java Microservices",
+      image: img7,
+    },
+    {
+      type: "card",
+      name: "Aditya Verma",
+      role: "GenAI & LLM Integration Lead",
+      client: "GTV Power Tech Labs",
+      snippet: "Integrated fine-tuned open-source LLMs with local vector databases for secure enterprise knowledge extraction.",
+      stream: "Artificial Intelligence",
+      image: img8,
+    },
+    {
+      type: "card",
+      name: "Divya Ramesh",
+      role: "Cloud DevOps Specialist",
+      client: "StratNex Infra Team",
+      snippet: "Automated AWS CI/CD deployment pipelines ensuring zero-downtime releases for core financial products.",
+      stream: "Cloud & DevOps",
+      image: img9,
+    },
+    {
+      type: "card",
+      name: "Manish Kumar",
+      role: "Full Stack Software Engineer",
+      client: "InfyStrat Global Systems",
+      snippet: "Successfully completed rigorous 15-day deployment training and joined enterprise client engineering unit.",
+      stream: "Full Stack",
+      image: img10,
+    },
+    {
+      type: "card",
+      name: "Sneha Roy",
+      role: "Data Analytics Engineer",
+      client: "StratNex BI Group",
+      snippet: "Developed automated Apache Airflow data ingestion DAGs feeding real-time executive reporting dashboards.",
+      stream: "Data Engineering",
+      image: img11,
+    },
+    {
+      type: "card",
+      name: "Rohan Das",
+      role: "Spring Cloud Microservices Dev",
+      client: "InfyStrat Digital",
+      snippet: "Implemented OAuth2 security and service discovery across distributed enterprise microservice clusters.",
+      stream: "Java Microservices",
+      image: img12,
+    },
+    {
+      type: "card",
+      name: "Pooja Kulkarni",
+      role: "AI Agentic Workflow Developer",
+      client: "GTV Power Systems",
+      snippet: "Built autonomous multi-turn agentic task runners leveraging on-device LLMs and tool execution.",
+      stream: "Artificial Intelligence",
+      image: img13,
+    },
+    {
+      type: "card",
+      name: "Akash Nair",
+      role: "React Frontend Specialist",
+      client: "StratNex Interactive",
+      snippet: "Crafted high-performance responsive web applications using modern Tailwind CSS and React component architectures.",
+      stream: "Frontend Engineering",
+      image: img14,
+    },
+    {
+      type: "card",
+      name: "Deepika Joshi",
+      role: "Cloud Solutions Architect",
+      client: "InfyStrat Cloud Core",
+      snippet: "Designed secure multi-region cloud environments ensuring strict compliance and fault tolerance.",
+      stream: "Cloud Architecture",
+      image: img15,
     },
   ];
 
@@ -95,7 +220,7 @@ export function DeploymentStoriesSection() {
                   >
                     <div className="custom-ig-thumbnail">
                       <img
-                        src="/images/tech-park-panoramic-corporate.webp"
+                        src={story.image}
                         alt="Instagram Post Preview"
                         className="custom-ig-thumb-img"
                       />
@@ -120,8 +245,8 @@ export function DeploymentStoriesSection() {
               ) : (
                 <>
                   <div className="story-card__header">
-                    <div className="story-card__avatar">
-                      <UserCheck size={22} />
+                    <div className="story-card__avatar-img-wrap" style={{ width: 52, height: 52, borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>
+                      <img src={story.image} alt={story.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     </div>
                     <div>
                       <h3>{story.name}</h3>
