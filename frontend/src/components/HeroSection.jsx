@@ -20,6 +20,7 @@ export function HeroSection({
       >
         <div className="journey__entrance absolute inset-0" data-playing={autoplayActive}>
           <img
+            className="absolute inset-0 w-full h-full max-w-none"
             src={heroImage}
             loading="eager"
             fetchPriority="high"
@@ -27,7 +28,7 @@ export function HeroSection({
             alt="A graduate approaches the glass doors beneath the Kaizentrix Global Solutions Private Limited logo and motto, “Continuous Innovation, Global Impact.”"
           />
           {/* Coordinates follow the fascia in the original photograph. */}
-          <svg viewBox="0 0 800 450" aria-hidden="true">
+          <svg className="absolute inset-0 w-full h-full max-w-none" viewBox="0 0 800 450" aria-hidden="true">
             <defs>
               <clipPath id="arrival-sign">
                 <path d="M425 77 L753 30 L755 97 L425 130 Z" />
@@ -92,7 +93,7 @@ export function HeroSection({
           </svg>
           {activeSceneIndex === 0 && <SceneEffects checkpoint={1} />}
         </div>
-        <div className="journey__wash" />
+        <div className="journey__wash absolute inset-0 w-full h-full max-w-none z-[2] pointer-events-none bg-[linear-gradient(90deg,rgba(255,253,245,0.18)_0%,rgba(255,253,245,0.05)_12%,transparent_20%),linear-gradient(0deg,rgba(8,36,92,0.16),transparent_22%,transparent_78%,rgba(8,36,92,0.1))]" />
       </div>
     </section>
   );
