@@ -984,14 +984,14 @@ function App() {
               data-playing={autoplayActive}
             >
               <img
-                className="deployment-scene__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out"
+                className="deployment-scene__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out absolute inset-y-0 right-0 left-auto w-[clamp(100cqw,calc(100cqh*1671/941),175cqw)] aspect-[1671/941] h-auto pointer-events-none"
                 src="/images/deployment-readiness-corporate.webp"
                 alt="The graduate, wearing his navy blazer and blue ID lanyard, confidently presents on a video call in a bright meeting room."
               />
-              <div className="deployment-effects" aria-hidden="true">
+              <div className="deployment-effects z-[1] absolute inset-y-0 right-0 left-auto w-[clamp(100cqw,calc(100cqh*1671/941),175cqw)] aspect-[1671/941] h-auto pointer-events-none" aria-hidden="true">
                 <TrainingIdCard transform="translate(982 649) rotate(-4) scale(1.4)" />
               </div>
-              <div className="deployment-effects" aria-hidden="true">
+              <div className="deployment-effects z-[1] absolute inset-y-0 right-0 left-auto w-[clamp(100cqw,calc(100cqh*1671/941),175cqw)] aspect-[1671/941] h-auto pointer-events-none" aria-hidden="true">
                 {activeSceneIndex === 7 && <SceneEffects checkpoint={8} />}
                 <svg className="calendar-marks" viewBox="0 0 1671 941">
                   {[

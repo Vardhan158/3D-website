@@ -1,25 +1,3 @@
-.deployment-scene__stage.is-ready .deployment-scene__fallback {
-  opacity: 0;
-}
-#deployment :is(.deployment-effects, .deployment-scene__fallback) {
-  position: absolute;
-  inset: 0 0 auto auto;
-  width: clamp(100cqw, calc(100cqh * 1671 / 941), 175cqw);
-  aspect-ratio: 1671 / 941;
-  height: auto;
-  pointer-events: none;
-}
-@media (max-aspect-ratio: 9/10) {
-  #deployment .deployment-scene__fallback {
-    mask-image: linear-gradient(black 82%, transparent);
-  }
-}
-.deployment-effects {
-  z-index: 1;
-}
-.deployment-effects .sunlight {
-  mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
-}
 .calendar-marks {
   display: block;
   position: absolute;
