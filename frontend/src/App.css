@@ -1,25 +1,3 @@
-.global-effects:has(.interactive-globe[data-rotated]) .globe-routes { display: none; }
-.global-effects .sunlight { mask-image: radial-gradient(ellipse closest-side, black 60%, transparent); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .is-current .globe-routes { display: block; }
-  .globe-routes path {
-    stroke-width: 4;
-    stroke-linecap: round;
-    stroke-dasharray: .09 2;
-    animation: globe-flight 1.25s ease-in-out var(--departure) both;
-  }
-  .globe-routes circle {
-    stroke-width: 2;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: globe-arrival 1s ease-out calc(var(--departure) + 1s) both;
-  }
-  .global-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
-  .global-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) .globe-routes * {
-    animation-play-state: paused !important;
-  }
-}
 @keyframes globe-flight {
   from { stroke-dashoffset: .09; opacity: 0; }
   12%, 88% { opacity: 1; }

@@ -272,8 +272,8 @@ function GlobeRoutes() {
     <svg className="globe-routes absolute inset-0 w-full fill-none stroke-[#fff6cc] [filter:drop-shadow(0_0_4px_#ffb84e)]" viewBox="0 0 1672 941" aria-hidden="true">
       {globeRoutes.map(([x, y, arc], i) => (
         <g key={x} style={{ "--departure": `${.55 + i * .78}s` }}>
-          <path d={`${arc} ${x} ${y}`} pathLength="1" />
-          <circle cx={x} cy={y} r="8" />
+          <path className="stroke-[4] stroke-round [stroke-dasharray:0.09_2] [animation:globe-flight_1.25s_ease-in-out_var(--departure)_both]" d={`${arc} ${x} ${y}`} pathLength="1" />
+          <circle className="stroke-[2] [transform-box:fill-box] [transform-origin:center] [animation:globe-arrival_1s_ease-out_calc(var(--departure)+1s)_both]" cx={x} cy={y} r="8" />
         </g>
       ))}
     </svg>
