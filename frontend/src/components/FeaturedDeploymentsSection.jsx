@@ -1,5 +1,5 @@
 import React from "react";
-import { Building2, CheckCircle, ShieldCheck, Zap } from "lucide-react";
+import { Building2, CheckCircle, ShieldCheck, Zap, Cloud, Cpu, GitBranch, Globe2 } from "lucide-react";
 
 export function FeaturedDeploymentsSection() {
   const cards = [
@@ -30,6 +30,34 @@ export function FeaturedDeploymentsSection() {
       desc: "50+ Data engineers building real-time Kafka & Spark analytics streams.",
       icon: CheckCircle,
       tag: "Big Data",
+    },
+    {
+      title: "Secure Cloud Migration",
+      client: "StratNex Infra Team",
+      desc: "35+ Cloud DevOps experts executing zero-downtime AWS and Azure migrations.",
+      icon: Cloud,
+      tag: "Cloud Security",
+    },
+    {
+      title: "Real-time Analytics Engine",
+      client: "GTV Power Tech Labs",
+      desc: "20+ Analytics engineers powering executive dashboards and live telemetry.",
+      icon: Cpu,
+      tag: "Data Processing",
+    },
+    {
+      title: "Automated CI/CD Workflows",
+      client: "InfyStrat DevOps",
+      desc: "40+ Engineers maintaining rigorous test automation and continuous deployment.",
+      icon: GitBranch,
+      tag: "DevOps",
+    },
+    {
+      title: "Multi-Region Fault Tolerance",
+      client: "StratNex Core Systems",
+      desc: "30+ Architects ensuring 99.999% uptime for global enterprise clients.",
+      icon: Globe2,
+      tag: "Reliability",
     },
   ];
 
