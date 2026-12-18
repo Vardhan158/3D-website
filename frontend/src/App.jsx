@@ -33,6 +33,7 @@ import { HireTrainDeploySection } from "./components/HireTrainDeploySection";
 import { BelowHeroSection } from "./components/BelowHeroSection";
 import { DeploymentStoriesSection } from "./components/DeploymentStoriesSection";
 import { FeaturedDeploymentsSection } from "./components/FeaturedDeploymentsSection";
+import { DeploymentPartnersSection } from "./components/DeploymentPartnersSection";
 import { AUTOPLAY_SECONDS } from "./config";
 import "./App.css";
 
@@ -1417,6 +1418,8 @@ function App() {
               <div className="global-scene__wash pointer-events-none absolute inset-0 size-full" />
             </div>
           </section>
+
+          <DeploymentPartnersSection />
 
           <div className="entrance-doors origin-top-left shadow-[0_0_0_var(--jamb)_#27313a] [clip-path:inset(calc(var(--jamb)*-1)_calc(var(--jamb)*-1)_0)] [.is-walking_&]:block hidden fixed inset-[0_auto_auto_0] z-2 pointer-events-none overflow-hidden" aria-hidden="true">
             <div className="entrance-glass [border:calc(var(--jamb)*0.4)_solid_#2f3b45] last:inset-[0_0_0_50%] [&_i]:absolute [&_i]:inset-0 [&_i]:bg-[linear-gradient(112deg,transparent_22%,#e3eef45c_23%_36%,transparent_37%_43%,#e3eef433_44%_49%,transparent_50%),linear-gradient(#8fa9b8,#a9bcc4_38%,#7e9388_60%,#66767a_74%,#75828a)] absolute inset-[0_50%_0_0]">
