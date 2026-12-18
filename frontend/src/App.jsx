@@ -452,12 +452,12 @@ function TrainingScene({
   return (
     <section className="training-scene" id={id} aria-label={label}>
       <div
-        className="training-scene__stage"
+        className="training-scene__stage overflow-hidden bg-[#fffdf5] md:before:content-[''] md:before:absolute md:before:inset-0 md:before:z-[1] md:before:pointer-events-none md:before:bg-[var(--scene-wash)]"
         data-camera={motion ? "" : undefined}
         style={motion && cameraStyle(motion)}
       >
-        <div className="training-scene__art">
-          <img className="training-scene__image" src={src} alt={alt} />
+        <div className="training-scene__art relative w-full aspect-video overflow-hidden md:max-h-full md:[mask-image:linear-gradient(black_83%,transparent)]">
+          <img className="training-scene__image block w-full h-full object-cover object-[66%_38%]" src={src} alt={alt} />
           {motion && (
             <div className="training-effects" data-playing={playing}>
               {children}
