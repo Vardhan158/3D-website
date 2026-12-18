@@ -766,13 +766,6 @@ function App() {
             </svg>
             {activeSceneIndex === 0 && <SceneEffects checkpoint={1} />}
           </div>
-          <div className="hero-banner-bar" aria-label="Hire Train Deploy Model">
-            <span className="hero-banner-item">HIRE</span>
-            <span className="hero-banner-dot">•</span>
-            <span className="hero-banner-item">TRAIN</span>
-            <span className="hero-banner-dot">•</span>
-            <span className="hero-banner-item">DEPLOY</span>
-          </div>
           <div className="journey__wash" />
         </div>
       </section>
@@ -1174,9 +1167,6 @@ function App() {
         className={`journey-fixed-copy${nextCheckpoint ? "" : " is-final"}`}
         inert={detailsOpen || contactOpen}
       >
-        <div className="journey-fixed-copy__eyebrow">
-          <span>HIRE</span> <i className="journey-eyebrow-dot">•</i> <span>TRAIN</span> <i className="journey-eyebrow-dot">•</i> <span>DEPLOY</span>
-        </div>
         <h1 key={`h1-${activeCheckpoint.id}`}>
           {activeCheckpoint.headline}
           <br />
