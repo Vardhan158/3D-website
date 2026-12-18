@@ -8,48 +8,6 @@
   18% { opacity: 1; }
   to { transform: scale(2.5); opacity: 0; }
 }
-.global-scene__canvas {
-  z-index: 1;
-  display: block;
-}
-.global-scene__wash {
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(255, 253, 245, 0.22) 0%,
-      rgba(255, 253, 245, 0.08) 12%,
-      transparent 20%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(8, 36, 92, 0.28),
-      transparent 25%,
-      transparent 82%,
-      rgba(255, 250, 235, 0.2)
-    );
-}
-.global-scene__header,
-.global-scene__copy,
-.global-scene__footer {
-  position: absolute;
-  z-index: 3;
-}
-.global-scene__copy {
-  top: 17%;
-  left: clamp(28px, 7.5vw, 116px);
-  width: min(38vw, 530px);
-}
-.global-scene__copy h2 {
-  margin: 18px 0 12px;
-  color: #08245c;
-  font:
-    400 clamp(44px, 5.2vw, 76px)/0.92 Poppins,
-    Arial,
-    sans-serif;
-  letter-spacing: -0.065em;
-}
 .global-scene__copy h2 em {
   color: #0056b3;
   font-weight: 400;
