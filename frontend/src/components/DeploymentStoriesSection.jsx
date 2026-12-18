@@ -1,18 +1,26 @@
 import React, { useEffect } from "react";
-import { Building, UserCheck } from "lucide-react";
+import { Building, UserCheck, Play } from "lucide-react";
+
+function InstagramIcon({ size = 18 }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      stroke="currentColor"
+      strokeWidth="2"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 export function DeploymentStoriesSection() {
-  useEffect(() => {
-    if (!window.instgrm) {
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = "//www.instagram.com/embed.js";
-      document.body.appendChild(script);
-    } else {
-      window.instgrm.Embeds.process();
-    }
-  }, []);
-
   const stories = [
     {
       type: "card",
@@ -23,8 +31,11 @@ export function DeploymentStoriesSection() {
       stream: "Python Full Stack",
     },
     {
-      type: "instagram",
+      type: "custom-instagram",
+      handle: "@kaizentrix_global_solutions",
+      avatar: "/images/LOGO.webp",
       permalink: "https://www.instagram.com/reel/DgE2nrTPMtT/",
+      caption: "A post shared by Kaizentrix Global Solutions — Successful graduate placement & deployment stories! 🚀",
       stream: "Instagram Reel",
     },
     {
@@ -54,45 +65,58 @@ export function DeploymentStoriesSection() {
           {stories.map((story, index) => (
             <div
               key={index}
-              className={`story-card ${story.type === "instagram" ? "story-card--instagram" : ""}`}
+              className={`story-card ${story.type === "custom-instagram" ? "story-card--custom-ig" : ""}`}
             >
-              {story.type === "instagram" ? (
-                <div className="instagram-embed-wrapper">
-                  <blockquote
-                    className="instagram-media"
-                    data-instgrm-permalink={`${story.permalink}?utm_source=ig_embed&amp;utm_campaign=loading`}
-                    data-instgrm-version="14"
-                    style={{
-                      background: "#FFF",
-                      border: 0,
-                      borderRadius: "12px",
-                      boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
-                      margin: "0 auto",
-                      maxWidth: "540px",
-                      minWidth: "280px",
-                      padding: 0,
-                      width: "100%",
-                    }}
-                  >
-                    <div style={{ padding: "16px" }}>
-                      <a
-                        href={story.permalink}
-                        style={{
-                          background: "#FFFFFF",
-                          lineHeight: 0,
-                          padding: "0 0",
-                          textAlign: "center",
-                          textDecoration: "none",
-                          width: "100%",
-                          display: "block",
-                        }}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        View this post on Instagram on Kaizentrix Global Solutions
-                      </a>
+              {story.type === "custom-instagram" ? (
+                <div className="custom-ig-card">
+                  <div className="custom-ig-header">
+                    <div className="custom-ig-avatar-wrap">
+                      <img src={story.avatar} alt="KGS" className="custom-ig-avatar" />
                     </div>
-                  </blockquote>
+                    <div className="custom-ig-meta">
+                      <span className="custom-ig-handle">{story.handle}</span>
+                      <span className="custom-ig-location">Kaizentrix Global Solutions</span>
+                    </div>
+                    <a
+                      href={story.permalink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="custom-ig-badge-link"
+                      title="View on Instagram"
+                    >
+                      <InstagramIcon size={18} />
+                    </a>
+                  </div>
+                  <a
+                    href={story.permalink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="custom-ig-media-link"
+                  >
+                    <div className="custom-ig-thumbnail">
+                      <img
+                        src="/images/tech-park-panoramic-corporate.webp"
+                        alt="Instagram Reel Preview"
+                        className="custom-ig-thumb-img"
+                      />
+                      <div className="custom-ig-play-overlay">
+                        <div className="custom-ig-play-btn">
+                          <Play size={24} fill="white" />
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                  <div className="custom-ig-content">
+                    <p className="custom-ig-caption">{story.caption}</p>
+                    <a
+                      href={story.permalink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="custom-ig-cta-btn"
+                    >
+                      Watch Reel on Instagram ↗
+                    </a>
+                  </div>
                 </div>
               ) : (
                 <>

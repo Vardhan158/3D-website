@@ -3906,3 +3906,171 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] {
   justify-content: center;
   overflow: hidden;
 }
+
+/* Custom Branded Instagram Card Styles */
+.story-card--custom-ig {
+  padding: 0 !important;
+  background: #ffffff !important;
+  overflow: hidden;
+}
+
+.custom-ig-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.custom-ig-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.custom-ig-avatar-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+  background: #f8fafc;
+}
+
+.custom-ig-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.custom-ig-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.custom-ig-handle {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b3470;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.custom-ig-location {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.custom-ig-badge-link {
+  color: #E1306C;
+  display: grid;
+  place-items: center;
+  transition: transform 200ms ease;
+}
+
+.custom-ig-badge-link:hover {
+  transform: scale(1.1);
+}
+
+.custom-ig-media-link {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #000000;
+  overflow: hidden;
+}
+
+.custom-ig-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.custom-ig-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.custom-ig-media-link:hover .custom-ig-thumb-img {
+  transform: scale(1.04);
+}
+
+.custom-ig-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-items: center;
+  transition: background 200ms ease;
+}
+
+.custom-ig-media-link:hover .custom-ig-play-overlay {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.custom-ig-play-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(225, 48, 108, 0.9);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.custom-ig-media-link:hover .custom-ig-play-btn {
+  transform: scale(1.1);
+  background: #E1306C;
+}
+
+.custom-ig-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.custom-ig-caption {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #334155;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.custom-ig-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #833AB4 0%, #FD1D1D 50%, #F56040 100%);
+  color: #ffffff;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+  text-align: center;
+}
+
+.custom-ig-cta-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
