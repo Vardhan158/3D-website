@@ -692,7 +692,7 @@ function App() {
           contactOpen={contactOpen}
         />
         <main
-          className="journey-page bg-[#f5f4ee] text-[#08245c]"
+          className="journey-page bg-[#f5f4ee] text-[#08245c] absolute inset-[var(--bar-height,0)_0_0] w-full h-[var(--hero-height,100%)] min-h-0 overflow-hidden isolate"
           data-paused={!isPlaying}
           data-reduce-motion={reduceMotion}
           style={{ "--shot-duration": `${AUTOPLAY_SECONDS}s` }}
