@@ -857,9 +857,6 @@ function App() {
 
           <div className="scene-notes">
             <article className="culture-event-card">
-              <span className="culture-event-card__eyebrow">
-                KGS TECHTALK FRIDAY
-              </span>
               <h3>
                 KGS TechTalk Friday
                 <br />
