@@ -1,18 +1,3 @@
-.journey__stage {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100svh;
-  overflow: hidden;
-  isolation: isolate;
-  background: #f4f2e7;
-}
-
-.journey__entrance {
-  position: absolute;
-  inset: 0;
-}
-
 .journey__entrance img,
 .journey__entrance > svg,
 .journey__wash {

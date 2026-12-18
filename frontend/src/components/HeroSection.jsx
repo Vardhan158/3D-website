@@ -14,11 +14,11 @@ export function HeroSection({
       aria-label="Checkpoint 1: Journey Begins"
     >
       <div
-        className="journey__stage"
+        className="journey__stage sticky top-0 w-full h-[100svh] overflow-hidden isolate bg-[#f4f2e7]"
         data-camera=""
         style={cameraStyle(checkpoints[0])}
       >
-        <div className="journey__entrance" data-playing={autoplayActive}>
+        <div className="journey__entrance absolute inset-0" data-playing={autoplayActive}>
           <img
             src={heroImage}
             loading="eager"
