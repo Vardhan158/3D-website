@@ -897,12 +897,12 @@ function App() {
             aria-label="Checkpoint 3: About KGS"
           >
             <div
-              className="about-kgs__stage"
+              className="about-kgs__stage sticky top-0 w-full h-[100svh] overflow-hidden isolate bg-[#f3f0e4]"
               data-camera=""
               style={cameraStyle(checkpoints[2])}
             >
               <img
-                className="about-kgs__fallback"
+                className="about-kgs__fallback absolute inset-0 w-full h-full z-0 object-cover object-center transition-opacity duration-350 ease-in-out"
                 src="/images/about-kgs-reception-corporate.webp"
                 alt="Inside a bright corporate reception, the graduate looks at a screen as a receptionist welcomes him."
               />
@@ -911,7 +911,7 @@ function App() {
                   <SceneEffects checkpoint={3} />
                 </div>
               )}
-              <div className="about-kgs__wash" />
+              <div className="about-kgs__wash absolute inset-0 w-full h-full z-[2] pointer-events-none bg-[linear-gradient(90deg,rgba(255,253,245,0.12),transparent_58%),linear-gradient(0deg,rgba(8,36,92,0.14),transparent_24%)]" />
 
               <div className="reception-board" data-playing={autoplayActive}>
                 <div className="about-screen">

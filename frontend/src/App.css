@@ -38,46 +38,6 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
   min-height: 0;
 }
 
-.about-kgs__stage {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100svh;
-  overflow: hidden;
-  isolation: isolate;
-  background: #f3f0e4;
-}
-
-.about-kgs__fallback,
-.about-kgs__canvas,
-.about-kgs__wash {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.about-kgs__fallback {
-  z-index: 0;
-  object-fit: cover;
-  object-position: center;
-  transition: opacity 350ms ease;
-}
-.about-kgs__stage.is-ready .about-kgs__fallback {
-  opacity: 0;
-}
-.about-kgs__canvas {
-  z-index: 1;
-  display: block;
-}
-.about-kgs__wash {
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(255, 253, 245, 0.12), transparent 58%),
-    linear-gradient(0deg, rgba(8, 36, 92, 0.14), transparent 24%);
-}
-
 .about-kgs__header,
 .about-kgs__copy,
 .about-screen,
