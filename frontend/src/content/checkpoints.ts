@@ -132,8 +132,7 @@ export const checkpoints: CheckpointCaption[] = [
     title: "Global Presence",
     headline: "Global Impact",
     headlineEm: "17 Connected Regions",
-    caption:
-      `Based in ${globalPresence.origin}. Connected across ${globalPresence.regions.length} regions.`,
+    caption: `Based in ${globalPresence.origin}. Connected across ${globalPresence.regions.length} regions.`,
     highlight: "Continuous Innovation, Global Impact",
   },
 ];

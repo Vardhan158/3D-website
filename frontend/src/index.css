@@ -2,18 +2,36 @@
 
 @theme {
   --animate-globe-flight: globe-flight 1.25s ease-in-out var(--departure) both;
-  --animate-globe-arrival: globe-arrival 1s ease-out calc(var(--departure) + 1s) both;
+  --animate-globe-arrival: globe-arrival 1s ease-out calc(var(--departure) + 1s)
+    both;
 
   @keyframes globe-flight {
-    from { stroke-dashoffset: .09; opacity: 0; }
-    12%, 88% { opacity: 1; }
-    to { stroke-dashoffset: -1; opacity: 0; }
+    from {
+      stroke-dashoffset: 0.09;
+      opacity: 0;
+    }
+    12%,
+    88% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
   }
 
   @keyframes globe-arrival {
-    from { transform: scale(.35); opacity: 0; }
-    18% { opacity: 1; }
-    to { transform: scale(2.5); opacity: 0; }
+    from {
+      transform: scale(0.35);
+      opacity: 0;
+    }
+    18% {
+      opacity: 1;
+    }
+    to {
+      transform: scale(2.5);
+      opacity: 0;
+    }
   }
 }
 
@@ -32,6 +50,16 @@
 
 * {
   box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-page *,
+  .journey-page *::before,
+  .journey-page *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition-duration: 100ms !important;
+  }
 }
 
 html,

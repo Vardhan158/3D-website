@@ -1,6 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 
-function CountUpNumber({ target, suffix = "", duration = 1500, delay = 0, startAnimate }) {
+function CountUpNumber({
+  target,
+  suffix = "",
+  duration = 1500,
+  delay = 0,
+  startAnimate,
+}) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -51,7 +57,7 @@ export function BelowHeroSection({ setContactOpen }) {
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.25 },
     );
 
     observer.observe(node);
@@ -59,20 +65,31 @@ export function BelowHeroSection({ setContactOpen }) {
   }, []);
 
   return (
-    <section className="below-hero-section" aria-label="Hire Train Deploy Model">
+    <section
+      className="below-hero-section"
+      aria-label="Hire Train Deploy Model"
+    >
       {/* 1. Existing Standalone Banner */}
       <div className="below-hero-banner">
         <div className="below-hero-banner__content">
           <span className="below-hero-banner__text" style={{ "--i": 0 }}>
             HIRE
           </span>
-          <span className="below-hero-banner__dot" aria-hidden="true" style={{ "--i": 1 }}>
+          <span
+            className="below-hero-banner__dot"
+            aria-hidden="true"
+            style={{ "--i": 1 }}
+          >
             •
           </span>
           <span className="below-hero-banner__text" style={{ "--i": 2 }}>
             TRAIN
           </span>
-          <span className="below-hero-banner__dot" aria-hidden="true" style={{ "--i": 3 }}>
+          <span
+            className="below-hero-banner__dot"
+            aria-hidden="true"
+            style={{ "--i": 3 }}
+          >
             •
           </span>
           <span className="below-hero-banner__text" style={{ "--i": 4 }}>
@@ -96,16 +113,25 @@ export function BelowHeroSection({ setContactOpen }) {
           <h2 className="panoramic-heading">
             Don't hire for potential.
             <br />
-            <span className="panoramic-heading--accent">Deploy proven talent.</span>
+            <span className="panoramic-heading--accent">
+              Deploy proven talent.
+            </span>
           </h2>
           <p className="panoramic-subtitle">
-            Kaizentrix builds the engineers your projects need — and delivers them ready.
+            Kaizentrix builds the engineers your projects need — and delivers
+            them ready.
           </p>
 
           <div className="panoramic-stats-bar">
             <div className="stats-bar-item">
               <div className="stats-bar-num">
-                <CountUpNumber target={200} suffix="+" duration={1500} delay={0} startAnimate={startAnimate} />
+                <CountUpNumber
+                  target={200}
+                  suffix="+"
+                  duration={1500}
+                  delay={0}
+                  startAnimate={startAnimate}
+                />
               </div>
               <div className="stats-bar-info">
                 <span className="stats-bar-tag">HIRE</span>
@@ -117,7 +143,13 @@ export function BelowHeroSection({ setContactOpen }) {
 
             <div className="stats-bar-item">
               <div className="stats-bar-num">
-                <CountUpNumber target={4} suffix="" duration={1500} delay={300} startAnimate={startAnimate} />
+                <CountUpNumber
+                  target={4}
+                  suffix=""
+                  duration={1500}
+                  delay={300}
+                  startAnimate={startAnimate}
+                />
               </div>
               <div className="stats-bar-info">
                 <span className="stats-bar-tag">TRAIN</span>
@@ -129,7 +161,13 @@ export function BelowHeroSection({ setContactOpen }) {
 
             <div className="stats-bar-item">
               <div className="stats-bar-num">
-                <CountUpNumber target={900} suffix="+" duration={1500} delay={600} startAnimate={startAnimate} />
+                <CountUpNumber
+                  target={900}
+                  suffix="+"
+                  duration={1500}
+                  delay={600}
+                  startAnimate={startAnimate}
+                />
               </div>
               <div className="stats-bar-info">
                 <span className="stats-bar-tag">DEPLOY</span>
@@ -147,7 +185,9 @@ export function BelowHeroSection({ setContactOpen }) {
           </div>
 
           <div className="panoramic-trusted-by">
-            <span className="text-white/65 font-['Poppins',Arial,sans-serif] text-[11px] font-bold tracking-[0.14em] uppercase">TRUSTED BY</span>
+            <span className="text-white/65 font-['Poppins',Arial,sans-serif] text-[11px] font-bold tracking-[0.14em] uppercase">
+              TRUSTED BY
+            </span>
             <div className="flex items-center gap-[12px] text-white font-['Poppins',Arial,sans-serif] text-[14px] font-bold tracking-[0.04em]">
               <span className="trusted-logo">InfyStrat</span>
               <span className="trusted-logo-dot">•</span>

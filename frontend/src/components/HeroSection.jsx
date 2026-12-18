@@ -18,7 +18,10 @@ export function HeroSection({
         data-camera=""
         style={cameraStyle(checkpoints[0])}
       >
-        <div className="journey__entrance absolute inset-0" data-playing={autoplayActive}>
+        <div
+          className="journey__entrance absolute inset-0"
+          data-playing={autoplayActive}
+        >
           <img
             className="absolute inset-0 w-full h-full max-w-none"
             src={heroImage}
@@ -28,7 +31,11 @@ export function HeroSection({
             alt="A graduate approaches the glass doors beneath the Kaizentrix Global Solutions Private Limited logo and motto, “Continuous Innovation, Global Impact.”"
           />
           {/* Coordinates follow the fascia in the original photograph. */}
-          <svg className="absolute inset-0 w-full h-full max-w-none" viewBox="0 0 800 450" aria-hidden="true">
+          <svg
+            className="absolute inset-0 w-full h-full max-w-none"
+            viewBox="0 0 800 450"
+            aria-hidden="true"
+          >
             <defs>
               <clipPath id="arrival-sign">
                 <path d="M425 77 L753 30 L755 97 L425 130 Z" />

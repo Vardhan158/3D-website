@@ -1,31 +1,3 @@
-/* Main Layout Rules */
-
-@media (prefers-reduced-motion: reduce) {
-  .journey-page *,
-  .journey-page *::before,
-  .journey-page *::after {
-    animation: none !important;
-    scroll-behavior: auto !important;
-    transition-duration: 100ms !important;
-  }
-}
-
-main.journey-page > section.journey-scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  z-index: 0;
-
-  --shot-start: scale(1.055);
-}
-
 main.journey-page > section.journey-scene.is-visible {
   opacity: 1;
   visibility: visible;
@@ -196,7 +168,6 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
     padding: 5px;
     gap: 4px;
   }
-
 }
 
 .hire-scene {
@@ -284,12 +255,19 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
 .hire-scene__stage {
   --map-width: max(100cqw, calc(100cqh * 1672 / 941));
 }
-main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) {
-  inset: 0 auto auto min(0px, calc(97% - .917 * var(--map-width)), calc(65% - .65 * var(--map-width)));
+main.journey-page
+  #hire-train-deploy
+  :is(.hire-scene__fallback, .roadmap-layer) {
+  inset: 0 auto auto
+    min(
+      0px,
+      calc(97% - 0.917 * var(--map-width)),
+      calc(65% - 0.65 * var(--map-width))
+    );
   width: var(--map-width);
   height: auto;
   aspect-ratio: 1672 / 941;
-  top: min(0px, calc(12% - .067536 * var(--map-width)));
+  top: min(0px, calc(12% - 0.067536 * var(--map-width)));
   pointer-events: none;
 }
 .roadmap-layer {
@@ -299,20 +277,29 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
 .roadmap-step {
   position: absolute;
   translate: -50% -100%;
-  padding: .3cqw .48cqw;
-  border-radius: .3cqw;
+  padding: 0.3cqw 0.48cqw;
+  border-radius: 0.3cqw;
   background: white;
   box-shadow: 0 2px 6px #08245c33;
   color: #08245c;
-  font-size: .78cqw;
+  font-size: 0.78cqw;
   font-weight: 650;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
 }
-.roadmap-step--interview { left: 63.94%; top: 25.95%; }
-.roadmap-step--hired { left: 71.77%; top: 20.55%; }
-.roadmap-step--training { left: 79.72%; top: 15.25%; }
+.roadmap-step--interview {
+  left: 63.94%;
+  top: 25.95%;
+}
+.roadmap-step--hired {
+  left: 71.77%;
+  top: 20.55%;
+}
+.roadmap-step--training {
+  left: 79.72%;
+  top: 15.25%;
+}
 .roadmap-step--projects {
   left: 87.05%;
   top: 19.3%;
@@ -334,7 +321,9 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   background: #25796e;
   color: white;
 }
-.roadmap-step--complete svg { width: 75%; }
+.roadmap-step--complete svg {
+  width: 75%;
+}
 @media (max-aspect-ratio: 3/2) {
   .hire-scene__stage {
     --map-width: min(311cqw, calc(100cqh * 1672 / 941));
@@ -462,7 +451,9 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
     mask-image: linear-gradient(black 82%, transparent);
   }
 }
-.deployment-effects { z-index: 1; }
+.deployment-effects {
+  z-index: 1;
+}
 .deployment-effects .sunlight {
   mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
 }
@@ -477,20 +468,34 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   stroke-linecap: round;
   stroke-dasharray: 1;
 }
-#deployment:not(.is-current) .calendar-marks :is(text, path) { display: none; }
+#deployment:not(.is-current) .calendar-marks :is(text, path) {
+  display: none;
+}
 .calendar-marks text {
   stroke: none;
   fill: white;
-  font: 700 26px Arial, sans-serif;
+  font:
+    700 26px Arial,
+    sans-serif;
 }
-.calendar-marks > g:not(:last-child) text { opacity: 0; }
+.calendar-marks > g:not(:last-child) text {
+  opacity: 0;
+}
 @keyframes calendar-day {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 @keyframes calendar-final {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .calendar-marks > g:not(:last-child) text {
@@ -500,14 +505,26 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
     animation: calendar-final 1ms step-end var(--mark-at) both;
   }
   .calendar-marks path {
-    animation: roadmap-check .16s ease-out var(--mark-at) both;
+    animation: roadmap-check 0.16s ease-out var(--mark-at) both;
   }
   .calendar-marks path + path {
-    animation-delay: calc(var(--mark-at) + .16s);
+    animation-delay: calc(var(--mark-at) + 0.16s);
   }
-  .deployment-check:nth-child(4) { --tick-at: 2.79s; }
-  #deployment .deployment-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
-  #deployment .deployment-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) .calendar-marks :is(path, text) {
+  .deployment-check:nth-child(4) {
+    --tick-at: 2.79s;
+  }
+  #deployment
+    .deployment-scene__stage:is(
+      [data-playing="false"],
+      :has([data-hidden="true"])
+    ),
+  #deployment
+    .deployment-scene__stage:is(
+      [data-playing="false"],
+      :has([data-hidden="true"])
+    )
+    .calendar-marks
+    :is(path, text) {
     animation-play-state: paused !important;
   }
 }
@@ -628,34 +645,60 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   }
 }
 @media (max-width: 768px) and (max-aspect-ratio: 1/2) {
-  #life-at-kgs .scene-notes { top: 60cqw; }
+  #life-at-kgs .scene-notes {
+    top: 60cqw;
+  }
 }
-.talk-art { z-index: 1; }
-.talk-art .sunlight { mask-image: radial-gradient(ellipse closest-side, black 65%, transparent); }
-.talk-art .spot--lineRun path { stroke-width: 10; stroke-dasharray: 12 120; }
-.talk-slide { display: block; width: 100%; }
+.talk-art {
+  z-index: 1;
+}
+.talk-art .sunlight {
+  mask-image: radial-gradient(ellipse closest-side, black 65%, transparent);
+}
+.talk-art .spot--lineRun path {
+  stroke-width: 10;
+  stroke-dasharray: 12 120;
+}
+.talk-slide {
+  display: block;
+  width: 100%;
+}
 @media (prefers-reduced-motion: no-preference) {
   #life-at-kgs.is-current .talk-slide g {
     transform-box: fill-box;
-    animation: talk-title .9s ease-out .4s both;
+    animation: talk-title 0.9s ease-out 0.4s both;
   }
   #life-at-kgs.is-current .talk-slide rect {
     transform-box: fill-box;
     transform-origin: center;
     animation: talk-beat var(--beat) ease-in-out infinite alternate;
   }
-  #life-at-kgs .culture-scene__stage:has([data-playing="false"], [data-hidden="true"]),
-  #life-at-kgs .talk-art:is([data-playing="false"], :has([data-hidden="true"])) .talk-slide * {
+  #life-at-kgs
+    .culture-scene__stage:has([data-playing="false"], [data-hidden="true"]),
+  #life-at-kgs
+    .talk-art:is([data-playing="false"], :has([data-hidden="true"]))
+    .talk-slide
+    * {
     animation-play-state: paused !important;
   }
 }
 @keyframes talk-title {
-  from { opacity: 0; clip-path: inset(-10% 100% -10% -5%); }
-  to { opacity: 1; clip-path: inset(-10% -5% -10% -5%); }
+  from {
+    opacity: 0;
+    clip-path: inset(-10% 100% -10% -5%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-10% -5% -10% -5%);
+  }
 }
 @keyframes talk-beat {
-  from { transform: scaleY(.3); }
-  to { transform: scaleY(1.12); }
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1.12);
+  }
 }
 .culture-scene__canvas {
   z-index: 1;
@@ -1095,15 +1138,25 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   translate: calc(-1 * var(--subject-x)) -12%;
   pointer-events: none;
 }
-.assignment-effects .sunlight { mask-image: radial-gradient(ellipse closest-side, black 55%, transparent); }
-.assignment-effects .spot--shimmer::before { animation-iteration-count: 1; animation-fill-mode: both; }
-.phone-alert, .assignment-seal i { display: none; }
+.assignment-effects .sunlight {
+  mask-image: radial-gradient(ellipse closest-side, black 55%, transparent);
+}
+.assignment-effects .spot--shimmer::before {
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.phone-alert,
+.assignment-seal i {
+  display: none;
+}
 .assignment-seal {
   position: relative;
   width: fit-content;
   margin: auto;
 }
-.assignment-seal svg { display: block; }
+.assignment-seal svg {
+  display: block;
+}
 @media (max-width: 768px) and (orientation: portrait) {
   #talent-achievements .achievement-confirmation {
     left: 5%;
@@ -1123,19 +1176,21 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
   .phone-alert circle {
     transform-box: fill-box;
     transform-origin: center;
-    animation: phone-ping 1.2s ease-out .4s both;
+    animation: phone-ping 1.2s ease-out 0.4s both;
   }
-  .phone-alert circle + circle { animation-delay: .78s; }
+  .phone-alert circle + circle {
+    animation-delay: 0.78s;
+  }
   .achievement-scene.is-current .achievement-confirmation {
-    animation: confirmation-in .4s ease-out 1s both;
+    animation: confirmation-in 0.4s ease-out 1s both;
   }
   .is-current .assignment-seal circle {
     stroke-dasharray: 64;
-    animation: seal-ring .7s ease-out 1s both;
+    animation: seal-ring 0.7s ease-out 1s both;
   }
   .is-current .assignment-seal path {
     stroke-dasharray: 16;
-    animation: seal-check .42s ease-out 1.6s both;
+    animation: seal-check 0.42s ease-out 1.6s both;
   }
   .is-current .assignment-seal i {
     display: block;
@@ -1151,29 +1206,73 @@ main.journey-page #hire-train-deploy :is(.hire-scene__fallback, .roadmap-layer) 
     height: 8px;
     border-radius: 4px;
     background: #f2cf87;
-    animation: seal-ray .85s ease-out 1.94s both;
+    animation: seal-ray 0.85s ease-out 1.94s both;
   }
-  .assignment-seal i:nth-child(even)::before { background: #a2e4c2; animation-delay: 2.05s; }
+  .assignment-seal i:nth-child(even)::before {
+    background: #a2e4c2;
+    animation-delay: 2.05s;
+  }
   .achievement-scene.is-current .achievement-confirmation h2 {
-    animation: confirmation-in .55s ease-out 2.15s both;
+    animation: confirmation-in 0.55s ease-out 2.15s both;
   }
-  .achievement-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
-  .achievement-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) *::before,
-  .achievement-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) * {
+  .achievement-scene__stage:is(
+    [data-playing="false"],
+    :has([data-hidden="true"])
+  ),
+  .achievement-scene__stage:is(
+      [data-playing="false"],
+      :has([data-hidden="true"])
+    )
+    *::before,
+  .achievement-scene__stage:is(
+      [data-playing="false"],
+      :has([data-hidden="true"])
+    )
+    * {
     animation-play-state: paused !important;
   }
 }
 @keyframes phone-ping {
-  from { opacity: 0; transform: scale(.8); }
-  16% { opacity: .8; }
-  to { opacity: 0; transform: scale(2.05); }
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  16% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.05);
+  }
 }
-@keyframes seal-ring { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
-@keyframes seal-check { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+@keyframes seal-ring {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes seal-check {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 @keyframes seal-ray {
-  from { opacity: 0; transform: translateY(0); }
-  30% { opacity: 1; }
-  to { opacity: 0; transform: translateY(-26px) scale(.45); }
+  from {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.45);
+  }
 }
 @keyframes confirmation-in {
   from {
@@ -1208,7 +1307,10 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   align-items: center;
   gap: 6px;
   color: #65b32e;
-  font: 700 11px/1 Poppins, Arial, sans-serif;
+  font:
+    700 11px/1 Poppins,
+    Arial,
+    sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 4px;
@@ -1237,7 +1339,10 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 }
 .hero-banner-item {
   color: #08245c;
-  font: 700 12px/1 Poppins, Arial, sans-serif;
+  font:
+    700 12px/1 Poppins,
+    Arial,
+    sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1296,7 +1401,10 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   border-radius: 6px;
   background: #e8f1fc;
   color: #123e75;
-  font: 600 15px/1.35 Poppins, Arial, sans-serif;
+  font:
+    600 15px/1.35 Poppins,
+    Arial,
+    sans-serif;
 }
 .journey-caption strong {
   color: #08245c;
@@ -1450,7 +1558,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
     transition: opacity 320ms ease;
   }
   .journey-details-scrim[data-closing] > .journey-details-panel {
-    transition: transform 380ms cubic-bezier(.22, 1, .36, 1);
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .journey-details-scrim[data-closing="true"] {
     opacity: 0;
@@ -1458,7 +1566,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   }
   .journey-details-scrim[data-closing="true"] > .journey-details-panel {
     transform: translateX(48px);
-    transition: transform 260ms cubic-bezier(.4, 0, .6, 1);
+    transition: transform 260ms cubic-bezier(0.4, 0, 0.6, 1);
   }
   @starting-style {
     .journey-details-scrim[data-closing="false"] {
@@ -1548,7 +1656,9 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .journey-controls .journey-timeline__label {
-  text-shadow: 0 0 5px white, 0 0 2px white;
+  text-shadow:
+    0 0 5px white,
+    0 0 2px white;
 }
 .journey-timeline {
   min-width: 0;
@@ -1619,7 +1729,11 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   border-radius: 50%;
   color: #475569;
   background: #e2e8f0;
-  transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease, color 200ms ease;
+  transition:
+    transform 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease,
+    color 200ms ease;
 }
 .journey-timeline__badge {
   position: absolute;
@@ -1642,10 +1756,15 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 }
 .journey-timeline__label {
   color: #475569;
-  font: 500 clamp(12px, 0.85vw, 14px)/1.2 Poppins, Arial, sans-serif;
+  font:
+    500 clamp(12px, 0.85vw, 14px)/1.2 Poppins,
+    Arial,
+    sans-serif;
   text-align: center;
   text-wrap: balance;
-  transition: color 200ms ease, font-weight 200ms ease;
+  transition:
+    color 200ms ease,
+    font-weight 200ms ease;
 }
 .journey-timeline__step.is-done .journey-timeline__icon {
   color: #fff;
@@ -1691,16 +1810,21 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   border-radius: 6px;
   background: #fff;
   color: #08245c;
-  font: 600 12px Poppins, sans-serif;
+  font:
+    600 12px Poppins,
+    sans-serif;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
   transform: translate(8px, -50%);
-  transition: opacity 180ms ease, transform 180ms ease;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
   box-shadow: 0 6px 18px rgba(8, 36, 92, 0.2);
 }
 .journey-floating-actions__button:hover .journey-floating-actions__label,
-.journey-floating-actions__button:focus-visible .journey-floating-actions__label {
+.journey-floating-actions__button:focus-visible
+  .journey-floating-actions__label {
   opacity: 1;
   transform: translate(0, -50%);
 }
@@ -1758,7 +1882,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   font-size: 12px;
   font-weight: 700;
 }
-
 
 .journey-fixed-copy {
   left: min(4vw, 98px);
@@ -1842,10 +1965,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   font-size: 14px;
 }
 .journey-scene
-  :is(
-    .culture-event-card__eyebrow,
-    .global-presence-card__eyebrow
-  ) {
+  :is(.culture-event-card__eyebrow, .global-presence-card__eyebrow) {
   color: #0056b3;
 }
 
@@ -2063,7 +2183,8 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
     inset: auto;
     order: 3;
     height: auto;
-    margin: 8px max(12px, env(safe-area-inset-right)) 14px max(12px, env(safe-area-inset-left));
+    margin: 8px max(12px, env(safe-area-inset-right)) 14px
+      max(12px, env(safe-area-inset-left));
   }
   .journey-details-scrim {
     z-index: 200;
@@ -2096,8 +2217,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   transition-duration: 1ms !important;
 }
 
-
-
 /* Desktop copy ends at 36vw. Leave space for the scene transition. */
 @media (min-width: 769px) {
   .culture-event-card,
@@ -2109,7 +2228,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   .journey-fixed-copy {
     overflow-wrap: anywhere;
   }
-
 }
 
 @media (min-width: 769px) and (max-width: 1100px) {
@@ -2121,9 +2239,7 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
     grid-area: auto;
     padding: 4px 0;
   }
-
 }
-
 
 /* Keep the checkpoint message and its action together at every width. */
 .journey-caption {
@@ -2150,7 +2266,10 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   border-radius: 99px;
   background: rgba(8, 36, 92, 0.07);
   color: #08245c;
-  font: 600 11px/1.2 Poppins, Arial, sans-serif;
+  font:
+    600 11px/1.2 Poppins,
+    Arial,
+    sans-serif;
   letter-spacing: 0.02em;
 }
 .journey-caption h2 {
@@ -2178,7 +2297,10 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   cursor: pointer;
   animation: tech-pop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   animation-delay: calc(var(--i, 0) * 80ms);
-  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
 }
 .journey-tech-icon:hover,
 .journey-tech-icon:focus-visible {
@@ -2196,13 +2318,19 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   border-radius: 6px;
   background: #08245c;
   color: #ffffff;
-  font: 600 11px/1.2 Poppins, Arial, sans-serif;
+  font:
+    600 11px/1.2 Poppins,
+    Arial,
+    sans-serif;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
   box-shadow: 0 4px 12px rgba(8, 36, 92, 0.25);
-  transition: opacity 200ms ease, transform 200ms ease, visibility 200ms ease;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 200ms ease;
 }
 .journey-tech-icon:hover .journey-tech-icon__tooltip,
 .journey-tech-icon:focus-visible .journey-tech-icon__tooltip {
@@ -2249,7 +2377,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 .journey-conversion .journey-start-button {
   margin: 0;
 }
-
 
 .deployment-gallery {
   position: absolute;
@@ -2352,7 +2479,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   }
 }
 
-
 /* All source frames are 16:9. Keep the artwork and its annotations together. */
 main.journey-page {
   --scene-wash: linear-gradient(
@@ -2383,17 +2509,31 @@ main.journey-page > section.journey-scene > div[class$="__stage"] {
   overflow: hidden;
   container-type: size;
 }
-main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art, .achievement-scene__portrait) {
+main.journey-page
+  .journey-scene
+  :is(
+    [class$="__fallback"],
+    .training-scene__art,
+    .achievement-scene__portrait
+  ) {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--subject-x, 65%) 12%;
   mask-image: none;
 }
-.about-kgs { --subject-x: 75%; }
-.global-scene { --subject-x: 70%; }
-.achievement-scene { --subject-x: 53%; }
-.training-scene__image { object-position: 55% 20%; }
+.about-kgs {
+  --subject-x: 75%;
+}
+.global-scene {
+  --subject-x: 70%;
+}
+.achievement-scene {
+  --subject-x: 53%;
+}
+.training-scene__image {
+  object-position: 55% 20%;
+}
 
 /* Training photos use the same source dimensions. */
 .training-effects {
@@ -2408,11 +2548,20 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
 .training-scene__stage:has([data-playing="false"], [data-hidden="true"]) {
   animation-play-state: paused !important;
 }
-#data-engineering { --training-width: 144cqw; }
-#ai-ml { --training-width: 175cqw; }
-:is(#java-full-stack, #ai-ml, #data-engineering) :is(.training-scene__image, .training-effects) {
+#data-engineering {
+  --training-width: 144cqw;
+}
+#ai-ml {
+  --training-width: 175cqw;
+}
+:is(#java-full-stack, #ai-ml, #data-engineering)
+  :is(.training-scene__image, .training-effects) {
   position: absolute;
-  width: clamp(100cqw, calc(100cqh * 1672 / 941), var(--training-width, 200cqw));
+  width: clamp(
+    100cqw,
+    calc(100cqh * 1672 / 941),
+    var(--training-width, 200cqw)
+  );
   height: auto;
   aspect-ratio: 1672 / 941;
   left: 100%;
@@ -2431,15 +2580,20 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
     translate: -100% -50%;
   }
   #data-engineering .training-scene__image {
-    mask-image: linear-gradient(90deg, transparent, black 24%),
+    mask-image:
+      linear-gradient(90deg, transparent, black 24%),
       linear-gradient(transparent, black 6%, black 90%, transparent);
     mask-composite: intersect;
   }
 }
-#data-engineering .sunlight, #ai-ml .sunlight, #java-full-stack .sunlight {
+#data-engineering .sunlight,
+#ai-ml .sunlight,
+#java-full-stack .sunlight {
   mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
 }
-.service-flow, .neural-flow, .pipeline-flow {
+.service-flow,
+.neural-flow,
+.pipeline-flow {
   display: none;
   position: absolute;
   inset: 0;
@@ -2447,15 +2601,17 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   height: 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .is-current :is(.service-flow, .neural-flow, .pipeline-flow) { display: block; }
+  .is-current :is(.service-flow, .neural-flow, .pipeline-flow) {
+    display: block;
+  }
   :is(.neural-flow, .pipeline-flow) path {
     fill: none;
     stroke: #a5ffff;
     stroke-width: 3;
     stroke-linecap: round;
-    stroke-dasharray: .23 2;
+    stroke-dasharray: 0.23 2;
     filter: drop-shadow(0 0 3px #13ccff);
-    animation: service-signal .72s linear var(--signal) both;
+    animation: service-signal 0.72s linear var(--signal) both;
   }
   :is(.neural-flow, .pipeline-flow) .learning-curve {
     stroke: #afffe3;
@@ -2465,10 +2621,10 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   :is(.neural-flow, .pipeline-flow) circle {
     fill: white;
     filter: drop-shadow(0 0 7px #95ffed);
-    animation: service-flash .8s ease-out var(--signal) both;
+    animation: service-flash 0.8s ease-out var(--signal) both;
   }
   .pipeline-flow g:has(> path:only-child) path {
-    animation-duration: .36s;
+    animation-duration: 0.36s;
   }
   .pipeline-flow .learning-curve {
     animation-delay: 3.35s;
@@ -2477,88 +2633,138 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   }
   .pipeline-flow rect {
     fill: white;
-    animation: service-flash .7s ease-out var(--signal) both;
+    animation: service-flash 0.7s ease-out var(--signal) both;
   }
   .neural-flow .reply-dot {
-    animation: typing-dot .65s ease-in-out var(--signal) 2 both;
+    animation: typing-dot 0.65s ease-in-out var(--signal) 2 both;
   }
   .java-labels tspan {
-    animation: java-type 85ms step-end calc(var(--signal, .35s) + var(--letter-delay)) both;
+    animation: java-type 85ms step-end
+      calc(var(--signal, 0.35s) + var(--letter-delay)) both;
   }
   .service-flow path {
     fill: none;
     stroke: #86fbff;
     stroke-width: 4;
     stroke-linecap: round;
-    stroke-dasharray: .23 2;
+    stroke-dasharray: 0.23 2;
     filter: drop-shadow(0 0 3px #0098ee);
-    animation: service-signal .85s linear var(--signal) both;
+    animation: service-signal 0.85s linear var(--signal) both;
   }
   .service-flow g:has(path:nth-child(3)) path:not(:first-child) {
-    animation-delay: calc(var(--signal) + .35s);
-    animation-duration: .62s;
+    animation-delay: calc(var(--signal) + 0.35s);
+    animation-duration: 0.62s;
   }
   .service-flow ellipse {
     fill: white;
     filter: blur(6px);
-    animation: service-flash 1s ease-out var(--signal, .35s) both;
+    animation: service-flash 1s ease-out var(--signal, 0.35s) both;
   }
-  .training-effects:is([data-playing="false"], :has([data-hidden="true"])) :is(.service-flow, .neural-flow, .pipeline-flow) * {
+  .training-effects:is([data-playing="false"], :has([data-hidden="true"]))
+    :is(.service-flow, .neural-flow, .pipeline-flow)
+    * {
     animation-play-state: paused;
   }
 }
 @keyframes trace-learning-curve {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @keyframes typing-dot {
-  0%, 100% { opacity: 0; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(-4px); }
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
 }
 .pipeline-labels {
-  font: 700 16px Arial, sans-serif;
+  font:
+    700 16px Arial,
+    sans-serif;
   fill: #112f56;
 }
 .pipeline-labels > text[fill="white"] {
   filter: drop-shadow(0 1px 2px #102b50);
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-current .pipeline-flow { display: block; }
-  .pipeline-flow :is(path, circle, rect) { display: none; }
+  .is-current .pipeline-flow {
+    display: block;
+  }
+  .pipeline-flow :is(path, circle, rect) {
+    display: none;
+  }
 }
 .ai-labels {
-  font: 600 15px Arial, sans-serif;
+  font:
+    600 15px Arial,
+    sans-serif;
   fill: white;
 }
 .ai-labels text {
   filter: drop-shadow(0 1px 2px #0a233c);
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-current .neural-flow { display: block; }
-  .neural-flow :is(path, circle) { display: none; }
+  .is-current .neural-flow {
+    display: block;
+  }
+  .neural-flow :is(path, circle) {
+    display: none;
+  }
 }
 .java-labels {
-  font: 700 15px Arial, sans-serif;
+  font:
+    700 15px Arial,
+    sans-serif;
   fill: #09234a;
   text-anchor: middle;
   dominant-baseline: central;
 }
 @keyframes java-type {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-current .service-flow { display: block; }
-  .service-flow :is(path, ellipse) { display: none; }
+  .is-current .service-flow {
+    display: block;
+  }
+  .service-flow :is(path, ellipse) {
+    display: none;
+  }
 }
 @keyframes service-signal {
-  from { stroke-dashoffset: .23; opacity: 0; }
-  15%, 85% { opacity: 1; }
-  to { stroke-dashoffset: -1; opacity: 0; }
+  from {
+    stroke-dashoffset: 0.23;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
 }
 @keyframes service-flash {
-  0%, 100% { opacity: 0; }
-  32% { opacity: .65; }
+  0%,
+  100% {
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.65;
+  }
 }
 .spot--steam {
   overflow: hidden;
@@ -2571,11 +2777,21 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   filter: blur(3px);
   animation: steam-rise 3s ease-in-out infinite;
 }
-.spot--steam path + path { animation-delay: -1.5s; }
+.spot--steam path + path {
+  animation-delay: -1.5s;
+}
 @keyframes steam-rise {
-  from { opacity: 0; transform: translateY(72px); }
-  40% { opacity: .48; }
-  to { opacity: 0; transform: translate(7px, -42px); }
+  from {
+    opacity: 0;
+    transform: translateY(72px);
+  }
+  40% {
+    opacity: 0.48;
+  }
+  to {
+    opacity: 0;
+    transform: translate(7px, -42px);
+  }
 }
 :is(#python-full-stack, #data-engineering) .training-effects::after {
   content: "";
@@ -2588,7 +2804,8 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
   border-radius: 50%;
   background:
     linear-gradient(transparent 78%, white 78%),
-    white url("/images/logo-kgs-transparent.png") center 125% / 120% auto no-repeat;
+    white url("/images/logo-kgs-transparent.png") center 125% / 120% auto
+      no-repeat;
   box-shadow: 0 1px 2px #34251c55;
 }
 #data-engineering .training-effects::after {
@@ -2619,25 +2836,33 @@ main.journey-page .journey-scene :is([class$="__fallback"], .training-scene__art
 }
 .journey-controls .journey-timeline__step .journey-timeline__label {
   color: white;
-  text-shadow: 0 1px 4px #061930, 0 0 8px #061930;
+  text-shadow:
+    0 1px 4px #061930,
+    0 0 8px #061930;
 }
 main.journey-page::after {
   content: "";
   position: fixed;
   inset: auto 0 0;
   height: var(--navigation-space);
-  background: linear-gradient(transparent, rgba(5, 21, 41, .64));
+  background: linear-gradient(transparent, rgba(5, 21, 41, 0.64));
   z-index: 3;
   pointer-events: none;
 }
 @media (max-width: 768px) {
-  .journey-mobile-scene-space { height: 50dvh; }
+  .journey-mobile-scene-space {
+    height: 50dvh;
+  }
   .journey-page .journey-fixed-copy {
     padding: 16px;
-    background: rgba(255,255,255,.88);
+    background: rgba(255, 255, 255, 0.88);
     border-radius: 14px;
   }
-  .journey-page .scene-notes { top: 24%; bottom: auto; max-height: 25%; }
+  .journey-page .scene-notes {
+    top: 24%;
+    bottom: auto;
+    max-height: 25%;
+  }
   .journey-page .achievement-confirmation {
     top: 42%;
     right: 5%;
@@ -2664,7 +2889,7 @@ main.journey-page::after {
     left: auto;
     right: 5%;
     width: min(32vw, 440px);
-    background: rgba(8, 36, 92, 0.90);
+    background: rgba(8, 36, 92, 0.9);
     backdrop-filter: blur(16px);
     border: 1px solid rgba(214, 181, 116, 0.4);
     border-radius: 16px;
@@ -2729,10 +2954,13 @@ main.journey-page::after {
   }
 }
 @keyframes camera-push {
-  from { transform: scale(1); }
-  to { transform: scale(1.015); }
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.015);
+  }
 }
-
 
 /* The reception display sits above the graduate's head in the artwork. */
 .about-kgs .about-screen {
@@ -2765,17 +2993,28 @@ main.journey-page::after {
   }
 }
 
-
 /* Transition 01: the reception sits behind the entrance doors, inside the doorway. */
-main.journey-page.is-walking > #arrival { z-index: 1; }
-main.journey-page.is-walking > #about-kgs { z-index: 2; }
-.is-walking :is(#arrival, #about-kgs) > div { animation: none !important; }
+main.journey-page.is-walking > #arrival {
+  z-index: 1;
+}
+main.journey-page.is-walking > #about-kgs {
+  z-index: 2;
+}
+.is-walking :is(#arrival, #about-kgs) > div {
+  animation: none !important;
+}
 .is-walking > :is(#arrival, #about-kgs),
-.is-walking > #about-kgs > div { transform-origin: 0 0; }
-.is-walking > #arrival > div { transform-origin: var(--camera-origin); }
+.is-walking > #about-kgs > div {
+  transform-origin: 0 0;
+}
+.is-walking > #arrival > div {
+  transform-origin: var(--camera-origin);
+}
 /* Let the camera pan onto artwork that the resting crop hides. */
 main.journey-page.is-walking > #arrival,
-main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visible; }
+main.journey-page.is-walking > #arrival > div[class$="__stage"] {
+  overflow: visible;
+}
 .entrance-doors {
   display: none;
   position: fixed;
@@ -2790,7 +3029,9 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 /* The soft light on the left of both plates stays put, so the fixed headline
    remains readable while the entrance passes behind it. */
-.entrance-haze { display: none; }
+.entrance-haze {
+  display: none;
+}
 @media (min-width: 769px) {
   .is-walking .entrance-haze {
     display: block;
@@ -2798,39 +3039,67 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: linear-gradient(90deg, #f9ede3 0 27%, #f9ede3d9 34%, #f9ede300 47%);
+    background: linear-gradient(
+      90deg,
+      #f9ede3 0 27%,
+      #f9ede3d9 34%,
+      #f9ede300 47%
+    );
   }
 }
-.is-walking .entrance-doors { display: block; }
+.is-walking .entrance-doors {
+  display: block;
+}
 /* Without this Chrome redraws both layers at the closest zoom and drops frames. */
-.is-walking > :is(#arrival, .entrance-doors) { will-change: transform; }
+.is-walking > :is(#arrival, .entrance-doors) {
+  will-change: transform;
+}
 .entrance-glass {
   position: absolute;
   inset: 0 50% 0 0;
-  border: calc(var(--jamb) * .4) solid #2f3b45;
+  border: calc(var(--jamb) * 0.4) solid #2f3b45;
 }
-.entrance-glass + .entrance-glass { inset: 0 0 0 50%; }
+.entrance-glass + .entrance-glass {
+  inset: 0 0 0 50%;
+}
 .entrance-glass i {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(112deg, transparent 22%, #e3eef45c 23% 36%, transparent 37% 43%, #e3eef433 44% 49%, transparent 50%),
+    linear-gradient(
+      112deg,
+      transparent 22%,
+      #e3eef45c 23% 36%,
+      transparent 37% 43%,
+      #e3eef433 44% 49%,
+      transparent 50%
+    ),
     linear-gradient(#8fa9b8, #a9bcc4 38%, #7e9388 60%, #66767a 74%, #75828a);
 }
 
 @media (min-width: 769px) {
-  main.journey-page:is([data-active-scene="0"], [data-active-scene="1"]) .journey-fixed-copy {
-    top: max(16px, calc((var(--hero-height) - var(--navigation-space)) / 2 - 190px));
+  main.journey-page:is([data-active-scene="0"], [data-active-scene="1"])
+    .journey-fixed-copy {
+    top: max(
+      16px,
+      calc((var(--hero-height) - var(--navigation-space)) / 2 - 190px)
+    );
     transform: none;
   }
 }
 @media (max-aspect-ratio: 1/1) {
-  #about-kgs { --subject-x: 85%; }
-  #about-kgs .about-screen { left: max(56.8%, calc(85% - 84cqw)); }
+  #about-kgs {
+    --subject-x: 85%;
+  }
+  #about-kgs .about-screen {
+    left: max(56.8%, calc(85% - 84cqw));
+  }
 }
 
 /* Keep CP01 highlights inside the photograph, independent of the fixed copy. */
-.arrival-trace { opacity: 0; }
+.arrival-trace {
+  opacity: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   .journey-page:not(.is-walking) #arrival.is-current {
     .arrival-glint {
@@ -2847,18 +3116,35 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   }
 }
 @keyframes arrival-light-pass {
-  from { transform: translateX(35px); }
-  to { transform: translateX(510px); }
+  from {
+    transform: translateX(35px);
+  }
+  to {
+    transform: translateX(510px);
+  }
 }
 
 @keyframes arrival-sign-line {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  20% { opacity: 1; }
-  82% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  82% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
 }
 
-.scene-effects { display: none; }
+.scene-effects {
+  display: none;
+}
 @media (prefers-reduced-motion: no-preference) {
   .journey-page:not(.is-walking) .is-current > [data-camera] {
     animation: scene-push var(--camera-time) linear both;
@@ -2872,45 +3158,72 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   }
 }
 @keyframes scene-push {
-  from { transform: translateZ(0) scale(1); }
-  to { transform: translateZ(0) scale(var(--camera-scale)); }
+  from {
+    transform: translateZ(0) scale(1);
+  }
+  to {
+    transform: translateZ(0) scale(var(--camera-scale));
+  }
 }
-.spot, .sunlight { position: absolute; }
+.spot,
+.sunlight {
+  position: absolute;
+}
 .spot--glow {
   background: radial-gradient(ellipse closest-side, #ffbf69, transparent);
   mix-blend-mode: screen;
   animation: lobby-light 3.8s ease-in-out infinite alternate;
 }
 @keyframes lobby-light {
-  from { opacity: .09; }
-  to { opacity: .36; }
+  from {
+    opacity: 0.09;
+  }
+  to {
+    opacity: 0.36;
+  }
 }
-.spot--shimmer, .sunlight {
+.spot--shimmer,
+.sunlight {
   overflow: hidden;
   mix-blend-mode: screen;
 }
-.spot--shimmer { clip-path: polygon(0 6%,100% 0,100% 100%,0 98%); }
-.spot--shimmer::before, .sunlight::before {
+.spot--shimmer {
+  clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 98%);
+}
+.spot--shimmer::before,
+.sunlight::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(113deg, transparent 30%, #fff9de 49%, transparent 56%, #fff 59%, transparent 61%);
-  opacity: .21;
+  background: linear-gradient(
+    113deg,
+    transparent 30%,
+    #fff9de 49%,
+    transparent 56%,
+    #fff 59%,
+    transparent 61%
+  );
+  opacity: 0.21;
   animation: glass-pass 2.5s ease-in-out infinite;
 }
 .sunlight::before {
   background: linear-gradient(120deg, transparent, #ffedba, transparent);
-  opacity: .08;
+  opacity: 0.08;
   animation: glass-pass 7s linear -2s infinite;
 }
 @keyframes glass-pass {
-  from { transform: translateX(-100%); }
-  85%, to { transform: translateX(100%); }
+  from {
+    transform: translateX(-100%);
+  }
+  85%,
+  to {
+    transform: translateX(100%);
+  }
 }
 .spot--sway {
   transform-origin: right 90%;
   filter: blur(2px);
-  opacity: .84;
+  opacity: 0.84;
   animation: palm 4s ease-in-out infinite alternate;
 }
 .spot--sway + .spot--sway {
@@ -2919,8 +3232,12 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   animation-delay: -4s;
 }
 @keyframes palm {
-  from { transform: rotate(-4deg); }
-  to { transform: rotate(4deg); }
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
 }
 .sunlight i {
   position: absolute;
@@ -2932,9 +3249,17 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   animation: mote linear infinite;
 }
 @keyframes mote {
-  0%, 100% { opacity: 0; }
-  35%, 65% { opacity: .72; }
-  to { transform: translate3d(18px,-12vh,0); }
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35%,
+  65% {
+    opacity: 0.72;
+  }
+  to {
+    transform: translate3d(18px, -12vh, 0);
+  }
 }
 .scene-effects[data-hidden="true"] *,
 .scene-effects[data-hidden="true"] *::before,
@@ -2953,13 +3278,22 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   right: calc(28% - 28cqw - 3%);
 }
 @media (max-aspect-ratio: 1/1) {
-  #arrival .spot--sway { width: 17cqw !important; height: 6% !important; }
-  #arrival .spot--sway + .spot--sway { width: 32cqw !important; }
-  #arrival .spot--glow { width: 13% !important; height: 17% !important; }
+  #arrival .spot--sway {
+    width: 17cqw !important;
+    height: 6% !important;
+  }
+  #arrival .spot--sway + .spot--sway {
+    width: 32cqw !important;
+  }
+  #arrival .spot--glow {
+    width: 13% !important;
+    height: 17% !important;
+  }
 }
 
 /* Match the reception photo's cover dimensions and object-position. */
-.reception-motion, .reception-board {
+.reception-motion,
+.reception-board {
   position: absolute;
   z-index: 1;
   pointer-events: none;
@@ -2969,8 +3303,12 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   top: 12%;
   translate: calc(-1 * var(--subject-x)) -12%;
 }
-.reception-board { z-index: 3; }
-.is-walking #about-kgs.is-current .about-screen { visibility: hidden; }
+.reception-board {
+  z-index: 3;
+}
+.is-walking #about-kgs.is-current .about-screen {
+  visibility: hidden;
+}
 @media (prefers-reduced-motion: no-preference) {
   .journey-page:not(.is-walking) #about-kgs.is-current .group-branch {
     animation: group-reveal 450ms ease-out 350ms backwards;
@@ -2980,7 +3318,9 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   }
 }
 @keyframes group-reveal {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 .spot--screenPulse {
   background: radial-gradient(ellipse, white, #e2f6ff);
@@ -2988,22 +3328,36 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   animation: screen-pulse 2.5s ease-in-out infinite;
 }
 @keyframes screen-pulse {
-  0%, 100% { opacity: 0; }
-  50% { opacity: .45; }
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.45;
+  }
 }
 .spot--lineRun path {
   fill: none;
   stroke: white;
-  stroke-width: .24;
+  stroke-width: 0.24;
   stroke-linecap: round;
   stroke-dasharray: 3 105;
   filter: drop-shadow(0 0 3px white);
   animation: desk-highlight 3.8s ease-in-out 1s both;
 }
 @keyframes desk-highlight {
-  from { stroke-dashoffset: 4; opacity: 0; }
-  12%, 88% { opacity: .9; }
-  to { stroke-dashoffset: -101; opacity: 0; }
+  from {
+    stroke-dashoffset: 4;
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 0.9;
+  }
+  to {
+    stroke-dashoffset: -101;
+    opacity: 0;
+  }
 }
 .about-kgs__stage:has([data-playing="false"], [data-hidden="true"]) {
   animation-play-state: paused !important;
@@ -3021,55 +3375,86 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   stroke-linecap: round;
   display: none;
 }
-.roadmap-route mask { fill: black; }
+.roadmap-route mask {
+  fill: black;
+}
 .roadmap-trail {
   --start: 1000px;
   stroke: #7aece1;
   stroke-width: 3;
   stroke-dasharray: 1000;
-  opacity: .8;
+  opacity: 0.8;
 }
 .roadmap-light {
   --start: 0px;
   stroke: white;
   stroke-width: 9;
-  stroke-dasharray: .01 2000;
+  stroke-dasharray: 0.01 2000;
   filter: drop-shadow(0 0 4px #53fff3);
 }
 /* Each 900ms leg reaches the next pin as its label appears. */
 @keyframes follow-road {
-  from { stroke-dashoffset: var(--start); }
-  33.333% { stroke-dashoffset: calc(var(--start) - 354px); }
-  66.667% { stroke-dashoffset: calc(var(--start) - 631px); }
-  to { stroke-dashoffset: calc(var(--start) - 1000px); }
+  from {
+    stroke-dashoffset: var(--start);
+  }
+  33.333% {
+    stroke-dashoffset: calc(var(--start) - 354px);
+  }
+  66.667% {
+    stroke-dashoffset: calc(var(--start) - 631px);
+  }
+  to {
+    stroke-dashoffset: calc(var(--start) - 1000px);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hire-scene.is-current .roadmap-route { display: block; }
+  .hire-scene.is-current .roadmap-route {
+    display: block;
+  }
   .hire-scene.is-current .roadmap-route use {
-    animation: follow-road 2.7s linear .45s both;
+    animation: follow-road 2.7s linear 0.45s both;
   }
   .hire-scene.is-current .roadmap-step {
-    animation: roadmap-arrive .62s cubic-bezier(.2,.75,.3,1) var(--reveal, .45s) both;
+    animation: roadmap-arrive 0.62s cubic-bezier(0.2, 0.75, 0.3, 1)
+      var(--reveal, 0.45s) both;
   }
-  .roadmap-step--hired { --reveal: 1.35s; }
-  .roadmap-step--training { --reveal: 2.25s; }
-  .roadmap-step--projects { --reveal: 3.15s; }
-  .roadmap-step--complete { --reveal: 4s; }
+  .roadmap-step--hired {
+    --reveal: 1.35s;
+  }
+  .roadmap-step--training {
+    --reveal: 2.25s;
+  }
+  .roadmap-step--projects {
+    --reveal: 3.15s;
+  }
+  .roadmap-step--complete {
+    --reveal: 4s;
+  }
   .hire-scene.is-current .roadmap-step--complete path {
     stroke-dasharray: 1;
-    animation: roadmap-check .5s ease-out 4.25s both;
+    animation: roadmap-check 0.5s ease-out 4.25s both;
   }
   .hire-scene.is-current .roadmap-layer[data-playing="false"] * {
     animation-play-state: paused;
   }
 }
 @keyframes roadmap-arrive {
-  from { opacity: 0; transform: translateY(10px) scale(.9); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 @keyframes roadmap-check {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Keep the sign and frame reflections in the Hall of Fame photo coordinates. */
@@ -3081,8 +3466,13 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   aspect-ratio: 1672 / 941;
   pointer-events: none;
 }
-.hall-art { z-index: 3; container-type: inline-size; }
-.hall-art .sunlight { mask-image: radial-gradient(ellipse closest-side, black 60%, transparent); }
+.hall-art {
+  z-index: 3;
+  container-type: inline-size;
+}
+.hall-art .sunlight {
+  mask-image: radial-gradient(ellipse closest-side, black 60%, transparent);
+}
 .hall-art .fame-sign {
   left: 45.4%;
   top: 14.6%;
@@ -3099,9 +3489,11 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   justify-self: center;
 }
 .fame-sign span {
-  border-left: .1cqw solid #183b6259;
+  border-left: 0.1cqw solid #183b6259;
   color: #102f57;
-  font: 700 3.25cqw/1.5 Georgia, serif;
+  font:
+    700 3.25cqw/1.5 Georgia,
+    serif;
   text-align: center;
   white-space: nowrap;
   text-shadow: 0 1px 1px #fff9;
@@ -3112,15 +3504,22 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   width: 100%;
   z-index: 4;
 }
-.hall-focus, .hall-flash { opacity: 0; }
+.hall-focus,
+.hall-flash {
+  opacity: 0;
+}
 .hall-focus {
   fill: none;
   stroke: white;
   stroke-width: 3;
   filter: drop-shadow(0 1px 3px #102544);
 }
-.hall-vacancy { fill: #eedfc9; }
-.hall-snapshot { transform: skewY(-22deg) scaleX(.46); }
+.hall-vacancy {
+  fill: #eedfc9;
+}
+.hall-snapshot {
+  transform: skewY(-22deg) scaleX(0.46);
+}
 .hall-frames {
   position: absolute;
   inset: 0;
@@ -3169,9 +3568,16 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
     grid-row: 2;
     line-height: 1.35;
   }
-  #hall-of-fame .deployment-dedication svg { grid-row: span 2; }
-  #hall-of-fame .deployment-dedication h2 { font-size: 17px; margin: 0; }
-  #hall-of-fame .deployment-dedication p { font-size: 14px; }
+  #hall-of-fame .deployment-dedication svg {
+    grid-row: span 2;
+  }
+  #hall-of-fame .deployment-dedication h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+  #hall-of-fame .deployment-dedication p {
+    font-size: 14px;
+  }
 }
 @media (max-width: 768px) {
   #hall-of-fame .deployment-gallery {
@@ -3187,9 +3593,17 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
     padding: 10px;
     text-align: left;
   }
-  #hall-of-fame .deployment-dedication svg { grid-row: span 2; }
-  #hall-of-fame .deployment-dedication h2 { margin: 0; font-size: 14px; }
-  #hall-of-fame .deployment-dedication p { margin: 0; font-size: 12px; }
+  #hall-of-fame .deployment-dedication svg {
+    grid-row: span 2;
+  }
+  #hall-of-fame .deployment-dedication h2 {
+    margin: 0;
+    font-size: 14px;
+  }
+  #hall-of-fame .deployment-dedication p {
+    margin: 0;
+    font-size: 12px;
+  }
 }
 @media (max-aspect-ratio: 1/1) {
   #hall-of-fame .fame-scene__fallback {
@@ -3206,76 +3620,153 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   }
   #hall-of-fame.is-current .hall-focus {
     transform-origin: 1141px 325px;
-    animation: hall-focus .95s ease-out 3.45s both;
+    animation: hall-focus 0.95s ease-out 3.45s both;
   }
   #hall-of-fame.is-current .hall-flash {
-    animation: hall-flash .48s ease-out 4.35s both;
+    animation: hall-flash 0.48s ease-out 4.35s both;
   }
   #hall-of-fame.is-current .hall-arc {
     animation: hall-arc 2.85s 4.43s both;
   }
   #hall-of-fame.is-current .hall-snapshot {
-    animation: hall-flight 2.85s cubic-bezier(.37,0,.48,1) 4.43s both,
+    animation:
+      hall-flight 2.85s cubic-bezier(0.37, 0, 0.48, 1) 4.43s both,
       hall-print 2.85s ease-in-out 4.43s both;
   }
-  #hall-of-fame .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) :is(.hall-story *, .hall-vacancy) {
+  #hall-of-fame
+    .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"]))
+    :is(.hall-story *, .hall-vacancy) {
     animation-play-state: paused;
   }
-  #hall-of-fame.is-current .hall-frames rect { animation: hall-light 1.15s ease-in-out var(--frame-delay) both; }
-  #hall-of-fame.is-current .hall-frames g + g > rect { animation-delay: calc(var(--frame-delay) + .25s); }
+  #hall-of-fame.is-current .hall-frames rect {
+    animation: hall-light 1.15s ease-in-out var(--frame-delay) both;
+  }
+  #hall-of-fame.is-current .hall-frames g + g > rect {
+    animation-delay: calc(var(--frame-delay) + 0.25s);
+  }
   #hall-of-fame.is-current .fame-sign::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(115deg, transparent 35%, #fff0b96b, transparent 65%);
-    animation: glass-pass 2s ease-in-out .3s both;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      #fff0b96b,
+      transparent 65%
+    );
+    animation: glass-pass 2s ease-in-out 0.3s both;
   }
   #hall-of-fame.is-current .deployment-gallery {
-    animation: roadmap-arrive .65s ease-out .45s both;
+    animation: roadmap-arrive 0.65s ease-out 0.45s both;
   }
-  #hall-of-fame .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
-  #hall-of-fame .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) :is(.deployment-gallery, rect),
-  #hall-of-fame .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])) .fame-sign::after {
+  #hall-of-fame
+    .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"])),
+  #hall-of-fame
+    .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"]))
+    :is(.deployment-gallery, rect),
+  #hall-of-fame
+    .fame-scene__stage:is([data-playing="false"], :has([data-hidden="true"]))
+    .fame-sign::after {
     animation-play-state: paused !important;
   }
 }
 @keyframes hall-camera {
-  0% { transform: translateX(1%) scale(1.06); }
-  43%, 54% { transform: translateX(-1%) scale(1.14); }
-  85%, 100% { transform: translateX(-4%) scale(1.28); }
+  0% {
+    transform: translateX(1%) scale(1.06);
+  }
+  43%,
+  54% {
+    transform: translateX(-1%) scale(1.14);
+  }
+  85%,
+  100% {
+    transform: translateX(-4%) scale(1.28);
+  }
 }
 @keyframes hall-spotlight {
-  0%, 100% { fill: #eedfc9; filter: drop-shadow(0 0 0 transparent); }
-  50% { fill: #fff9e7; filter: drop-shadow(0 0 14px #ffd47a); }
+  0%,
+  100% {
+    fill: #eedfc9;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    fill: #fff9e7;
+    filter: drop-shadow(0 0 14px #ffd47a);
+  }
 }
 @keyframes hall-focus {
-  0% { opacity: 0; transform: scale(1.6); }
-  55%, 94% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1); }
+  0% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+  55%,
+  94% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
 }
 @keyframes hall-flash {
-  0%, 100% { opacity: 0; }
-  14% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
 }
 @keyframes hall-arc {
-  0% { transform: translateY(-79px); animation-timing-function: ease-out; }
-  42% { transform: translateY(-164px); animation-timing-function: cubic-bezier(.45,0,.32,1); }
-  100% { transform: translateY(0); }
+  0% {
+    transform: translateY(-79px);
+    animation-timing-function: ease-out;
+  }
+  42% {
+    transform: translateY(-164px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.32, 1);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 @keyframes hall-flight {
-  from { translate: -434.5px 0; }
-  to { translate: 0 0; }
+  from {
+    translate: -434.5px 0;
+  }
+  to {
+    translate: 0 0;
+  }
 }
 @keyframes hall-print {
-  0% { opacity: 0; transform: rotate(0deg) skewY(0deg) scale(2.25); }
-  6% { opacity: 1; }
-  25% { transform: rotate(-4deg) skewY(0deg) scale(2.65); filter: drop-shadow(3px 6px 5px #22150966); }
-  60% { transform: rotate(3deg) skewY(0deg) scale(1.8); }
-  100% { transform: rotate(0deg) skewY(-22deg) scale(.46, 1); filter: none; }
+  0% {
+    opacity: 0;
+    transform: rotate(0deg) skewY(0deg) scale(2.25);
+  }
+  6% {
+    opacity: 1;
+  }
+  25% {
+    transform: rotate(-4deg) skewY(0deg) scale(2.65);
+    filter: drop-shadow(3px 6px 5px #22150966);
+  }
+  60% {
+    transform: rotate(3deg) skewY(0deg) scale(1.8);
+  }
+  100% {
+    transform: rotate(0deg) skewY(-22deg) scale(0.46, 1);
+    filter: none;
+  }
 }
 @keyframes hall-light {
-  0%, 100% { opacity: 0; }
-  45% { opacity: .95; }
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.95;
+  }
 }
 
 .journey-page[data-paused="true"] > section,
@@ -3318,7 +3809,11 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   object-fit: cover;
   object-position: top;
 }
-.site-bar nav { display: flex; gap: clamp(10px, 1vw, 20px); height: 100%; }
+.site-bar nav {
+  display: flex;
+  gap: clamp(10px, 1vw, 20px);
+  height: 100%;
+}
 .site-bar nav span {
   display: flex;
   align-items: center;
@@ -3364,10 +3859,20 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 .site-bar .site-portal:hover {
   background: #549824;
 }
-.site-toggle { display: none; }
+.site-toggle {
+  display: none;
+}
 @media (max-width: 1199px) {
-  .site-toggle { display: grid; order: 3; margin-left: 12px; }
-  .site-actions { margin-left: auto; order: 2; gap: 6px; }
+  .site-toggle {
+    display: grid;
+    order: 3;
+    margin-left: 12px;
+  }
+  .site-actions {
+    margin-left: auto;
+    order: 2;
+    gap: 6px;
+  }
   .site-bar .site-contact,
   .site-bar .site-portal {
     font-size: 10px;
@@ -3385,8 +3890,13 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
     padding: 8px 4vw 16px;
     gap: 0;
   }
-  .site-bar nav[data-open="true"] { display: grid; }
-  .site-bar nav span { font-size: 14px; padding: 10px 0; }
+  .site-bar nav[data-open="true"] {
+    display: grid;
+  }
+  .site-bar nav span {
+    font-size: 14px;
+    padding: 10px 0;
+  }
 }
 /* Keep fixed scene layers and controls inside the hero viewport. */
 #root {
@@ -3411,7 +3921,9 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   height: var(--hero-height);
   overflow: hidden;
 }
-.hero-section-wrapper > main.journey-page > section.journey-scene { height: 100%; }
+.hero-section-wrapper > main.journey-page > section.journey-scene {
+  height: 100%;
+}
 
 /* Below Hero Section — Vertical Column Layout */
 .below-hero-section {
@@ -3450,8 +3962,8 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 
 .below-hero-banner__text {
-  color: #0B3470 !important;
-  font-family: 'Poppins', Arial, sans-serif !important;
+  color: #0b3470 !important;
+  font-family: "Poppins", Arial, sans-serif !important;
   font-size: clamp(18px, 2.4vw, 32px) !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
@@ -3461,7 +3973,9 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   display: inline-block;
   animation: word-pulse 3.2s ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * 0.4s);
-  transition: transform 250ms ease, text-shadow 250ms ease;
+  transition:
+    transform 250ms ease,
+    text-shadow 250ms ease;
   cursor: default;
 }
 
@@ -3471,8 +3985,8 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 
 .below-hero-banner__dot {
-  color: #70B62C !important;
-  font-family: 'Poppins', Arial, sans-serif !important;
+  color: #70b62c !important;
+  font-family: "Poppins", Arial, sans-serif !important;
   font-size: clamp(20px, 2.6vw, 36px) !important;
   font-weight: 700 !important;
   line-height: 1 !important;
@@ -3481,7 +3995,9 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   display: inline-block;
   animation: dot-glow 3.2s ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * 0.4s);
-  transition: transform 250ms ease, filter 250ms ease;
+  transition:
+    transform 250ms ease,
+    filter 250ms ease;
 }
 
 .below-hero-banner__dot:hover {
@@ -3490,9 +4006,10 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 
 @keyframes word-pulse {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) scale(1);
-    color: #0B3470;
+    color: #0b3470;
     text-shadow: none;
   }
   25% {
@@ -3502,15 +4019,16 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   }
   50% {
     transform: translateY(0) scale(1);
-    color: #0B3470;
+    color: #0b3470;
     text-shadow: none;
   }
 }
 
 @keyframes dot-glow {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
-    color: #70B62C;
+    color: #70b62c;
     filter: none;
   }
   25% {
@@ -3520,7 +4038,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   }
   50% {
     transform: scale(1);
-    color: #70B62C;
+    color: #70b62c;
     filter: none;
   }
 }
@@ -3573,8 +4091,8 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 
 /* Centered Headings */
 .panoramic-label {
-  color: #70BF44;
-  font-family: 'Poppins', Arial, sans-serif;
+  color: #70bf44;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -3583,8 +4101,8 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 
 .panoramic-heading {
-  color: #FFFFFF;
-  font-family: 'Poppins', Arial, sans-serif;
+  color: #ffffff;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: clamp(32px, 4.2vw, 56px);
   font-weight: 800;
   line-height: 1.15;
@@ -3594,12 +4112,12 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 
 .panoramic-heading--accent {
-  color: #70BF44;
+  color: #70bf44;
 }
 
 .panoramic-subtitle {
   color: rgba(255, 255, 255, 0.9);
-  font-family: 'Poppins', Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: clamp(14px, 1.25vw, 18px);
   font-weight: 400;
   max-width: 720px;
@@ -3609,7 +4127,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 
 /* Continuous White Horizontal Statistics Bar */
 .panoramic-stats-bar {
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 16px;
   box-shadow: 0 16px 40px rgba(11, 36, 80, 0.28);
   display: flex;
@@ -3631,8 +4149,8 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 
 .stats-bar-num {
-  color: #0B2450;
-  font-family: 'Poppins', Arial, sans-serif;
+  color: #0b2450;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: clamp(28px, 3vw, 44px);
   font-weight: 800;
   line-height: 1;
@@ -3648,8 +4166,8 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 
 .stats-bar-tag {
-  color: #70BF44;
-  font-family: 'Poppins', Arial, sans-serif;
+  color: #70bf44;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -3659,7 +4177,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 
 .stats-bar-desc {
   color: #334155;
-  font-family: 'Poppins', Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.25;
@@ -3668,7 +4186,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 
 .stats-bar-divider {
   width: 1px;
-  background: #E2E8F0;
+  background: #e2e8f0;
   flex-shrink: 0;
   margin: 12px 0;
 }
@@ -3683,7 +4201,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 
 .trusted-logo-dot {
-  color: #70BF44;
+  color: #70bf44;
   font-size: 12px;
 }
 
@@ -3727,7 +4245,8 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
 }
 
 /* Keep checkpoint text, navigation, dialogs and inline SVG labels consistent. */
-#root, #root * {
+#root,
+#root * {
   font-family: "Poppins", Arial, sans-serif;
   font-weight: 600;
 }
