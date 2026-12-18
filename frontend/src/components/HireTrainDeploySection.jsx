@@ -1,0 +1,105 @@
+import React from "react";
+
+export function HireTrainDeploySection({ autoplayActive }) {
+  return (
+    <section
+      className="hire-scene"
+      id="hire-train-deploy"
+      aria-label="Checkpoint 2: Hire, Train and Deploy"
+    >
+      <div className="hire-scene__stage">
+        <img
+          className="hire-scene__fallback"
+          src="/images/hire-train-deploy-interview-corporate.webp"
+          alt="A graduate and recruiter smile across a desk in a bright interview room."
+        />
+        <div className="hire-scene__wash" />
+
+        <div
+          className="roadmap-layer"
+          data-playing={autoplayActive}
+          aria-label="Hire, train and deploy journey"
+        >
+          <svg viewBox="0 0 1672 941" width="100%" aria-hidden="true">
+            <image
+              href="/images/logo-kgs-transparent.png"
+              width="96"
+              height="64"
+              transform="translate(988 162) skewY(-6)"
+            />
+            <g transform="translate(1132 491) rotate(1) skewX(16)">
+              <circle r="18" fill="#fff" fillOpacity=".95" />
+              <svg x="-21" y="-11" width="42" height="21" overflow="hidden">
+                <image
+                  href="/images/logo-kgs-transparent.png"
+                  width="42"
+                  height="28"
+                />
+              </svg>
+            </g>
+          </svg>
+          <svg
+            className="roadmap-route"
+            viewBox="0 0 1672 941"
+            aria-hidden="true"
+          >
+            <defs>
+              <path
+                id="hire-road"
+                pathLength="1000"
+                d="M1070 347 C1140 324 1257 313 1257 293 C1257 284 1234 282 1205 277 C1175 270 1164 262 1195 251 C1220 240 1286 228 1334 220 C1392 213 1455 205 1455 194 C1455 181 1390 182 1390 175 C1390 169 1426 163 1456 163"
+              />
+              <mask
+                id="hire-road-pins"
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="1672"
+                height="941"
+              >
+                <rect width="1672" height="941" fill="white" />
+                <ellipse cx="1070" cy="349" rx="32" ry="11" />
+                <ellipse cx="1206" cy="280" rx="28" ry="9" />
+                <path d="M1173 225a27 27 0 1 1 54 0q0 12-12 26l-10 27-16-27q-16-12-16-26" />
+                <ellipse cx="1334" cy="215" rx="22" ry="6" />
+                <ellipse cx="1456" cy="163" rx="6" ry="6" />
+              </mask>
+            </defs>
+            <g mask="url(#hire-road-pins)">
+              <use href="#hire-road" className="roadmap-trail" />
+              <use href="#hire-road" className="roadmap-light" />
+            </g>
+          </svg>
+          <div className="roadmap-step roadmap-step--interview">
+            <span>Interview</span>
+          </div>
+          <div className="roadmap-step roadmap-step--hired">
+            <span>Selected &amp; Hired ✓</span>
+          </div>
+          <div className="roadmap-step roadmap-step--training">
+            <span>CWDP / CSAP</span>
+          </div>
+          <div className="roadmap-step roadmap-step--projects">
+            <span>Client &amp; In-house Projects</span>
+          </div>
+          <div
+            className="roadmap-step roadmap-step--complete"
+            aria-label="Journey complete"
+          >
+            <svg viewBox="0 0 20 20" width="75%" aria-hidden="true">
+              <path
+                d="M3 10l5 5L17 5"
+                pathLength="1"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

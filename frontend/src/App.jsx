@@ -26,6 +26,9 @@ import { checkpointDetails } from "./content/details";
 import { checkpointTransitions } from "./content/transitions";
 import { talentRecords } from "./content/talent";
 import { TechLogo, techNames } from "./components/TechLogos";
+import { Navbar } from "./components/Navbar";
+import { HeroSection } from "./components/HeroSection";
+import { HireTrainDeploySection } from "./components/HireTrainDeploySection";
 import { AUTOPLAY_SECONDS } from "./config";
 import "./App.css";
 
@@ -678,166 +681,28 @@ function App() {
 
   return (
     <>
-      <header className="site-bar" inert={detailsOpen || contactOpen}
-        onBlur={event => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
-        }}
-        onKeyDown={event => {
-          if (event.key === "Escape") {
-            setMenuOpen(false);
-            event.currentTarget.querySelector(".site-toggle").focus();
-          }
-        }}>
-        <span className="site-brand">
-          <img src="/images/logo-kgs-transparent.png" alt="KGS" />
-        </span>
-        <button className="site-toggle" aria-expanded={menuOpen} aria-controls="site-links"
-          aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-        <nav id="site-links" aria-label="Primary" data-open={menuOpen}>
-          {navLabels.map(label => (
-            <span key={label}>{label}</span>
-          ))}
-        </nav>
-        <div className="site-actions">
-          <span className="site-contact" onClick={() => setContactOpen(true)}>Contact us</span>
-          <a
-            className="site-portal"
-            href="https://skillmeter.kaizentrixglobal.com"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Student Portal <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </header>
-    <main
-      className="journey-page"
-      data-paused={!isPlaying}
-      data-reduce-motion={reduceMotion}
-      style={{ "--shot-duration": `${AUTOPLAY_SECONDS}s` }}
-    >
-      <section
-        className="journey"
-        id="arrival"
-        aria-label="Checkpoint 1: Journey Begins"
+      <Navbar
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        navLabels={navLabels}
+        setContactOpen={setContactOpen}
+        detailsOpen={detailsOpen}
+        contactOpen={contactOpen}
+      />
+      <main
+        className="journey-page"
+        data-paused={!isPlaying}
+        data-reduce-motion={reduceMotion}
+        style={{ "--shot-duration": `${AUTOPLAY_SECONDS}s` }}
       >
-        <div className="journey__stage" data-camera="" style={cameraStyle(checkpoints[0])}>
-          <div className="journey__entrance" data-playing={autoplayActive}>
-            <img
-              src={HERO_IMAGE}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              alt="A graduate approaches the glass doors beneath the Kaizentrix Global Solutions Private Limited logo and motto, “Continuous Innovation, Global Impact.”"
-            />
-            {/* Coordinates follow the fascia in the original photograph. */}
-            <svg viewBox="0 0 800 450" aria-hidden="true">
-              <defs>
-                <clipPath id="arrival-sign">
-                  <path d="M425 77 L753 30 L755 97 L425 130 Z" />
-                </clipPath>
-                <linearGradient id="arrival-light">
-                  <stop stopColor="white" stopOpacity="0" />
-                  <stop offset=".45" stopColor="#fff5d8" stopOpacity=".55" />
-                  <stop offset=".52" stopColor="white" stopOpacity=".96" />
-                  <stop offset=".59" stopColor="#fff5d8" stopOpacity=".55" />
-                  <stop offset="1" stopColor="white" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <g clipPath="url(#arrival-sign)">
-                <rect x="425" y="30" width="330" height="100" fill="#fffef9" />
-                {/* Lay out the two parts of the official artwork along the fascia. */}
-                <g transform="matrix(1 -.121 .014 1 425 104)">
-                  <svg x="7" y="-23" width="78" height="46" viewBox="100 0 400 236" overflow="hidden">
-                    <image href="/images/logo-kgs-transparent.png" width="600" height="400" />
-                  </svg>
-                  <path d="M92 -21 V21" stroke="#c4ccd3" />
-                  <svg x="100" y="-21" width="219" height="42" viewBox="16 284 568 108" overflow="hidden">
-                    <image href="/images/logo-kgs-transparent.png" width="600" height="400" />
-                  </svg>
-                </g>
-                <g fill="url(#arrival-light)" pointerEvents="none" opacity=".16">
-                  <path className="arrival-glint" d="M310 20 H386 L336 135 H260 Z" />
-                </g>
-              </g>
-              <path className="arrival-trace" d="M426 129 L754 96" fill="none" stroke="#ffdf97" strokeWidth="2" pathLength="1" />
-            </svg>
-            {activeSceneIndex === 0 && <SceneEffects checkpoint={1} />}
-          </div>
-          <div className="journey__wash" />
-        </div>
-      </section>
+        <HeroSection
+          activeSceneIndex={activeSceneIndex}
+          autoplayActive={autoplayActive}
+          checkpoints={checkpoints}
+          heroImage={HERO_IMAGE}
+        />
 
-      <section
-        className="hire-scene"
-        id="hire-train-deploy"
-        aria-label="Checkpoint 2: Hire, Train and Deploy"
-      >
-        <div className="hire-scene__stage">
-          <img
-            className="hire-scene__fallback"
-            src="/images/hire-train-deploy-interview-corporate.webp"
-            alt="A graduate and recruiter smile across a desk in a bright interview room."
-          />
-          <div className="hire-scene__wash" />
-
-          <div
-            className="roadmap-layer" data-playing={autoplayActive}
-            aria-label="Hire, train and deploy journey"
-          >
-            <svg viewBox="0 0 1672 941" width="100%" aria-hidden="true">
-              <image href="/images/logo-kgs-transparent.png" width="96" height="64"
-                transform="translate(988 162) skewY(-6)" />
-              <g transform="translate(1132 491) rotate(1) skewX(16)">
-                <circle r="18" fill="#fff" fillOpacity=".95" />
-                <svg x="-21" y="-11" width="42" height="21" overflow="hidden">
-                  <image href="/images/logo-kgs-transparent.png" width="42" height="28" />
-                </svg>
-              </g>
-            </svg>
-            <svg className="roadmap-route" viewBox="0 0 1672 941" aria-hidden="true">
-              <defs>
-                <path id="hire-road" pathLength="1000"
-                  d="M1070 347 C1140 324 1257 313 1257 293 C1257 284 1234 282 1205 277 C1175 270 1164 262 1195 251 C1220 240 1286 228 1334 220 C1392 213 1455 205 1455 194 C1455 181 1390 182 1390 175 C1390 169 1426 163 1456 163" />
-                <mask id="hire-road-pins" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
-                  <rect width="1672" height="941" fill="white" />
-                  <ellipse cx="1070" cy="349" rx="32" ry="11" />
-                  <ellipse cx="1206" cy="280" rx="28" ry="9" />
-                  <path d="M1173 225a27 27 0 1 1 54 0q0 12-12 26l-10 27-16-27q-16-12-16-26" />
-                  <ellipse cx="1334" cy="215" rx="22" ry="6" />
-                  <ellipse cx="1456" cy="163" rx="6" ry="6" />
-                </mask>
-              </defs>
-              <g mask="url(#hire-road-pins)">
-                <use href="#hire-road" className="roadmap-trail" />
-                <use href="#hire-road" className="roadmap-light" />
-              </g>
-            </svg>
-            <div className="roadmap-step roadmap-step--interview">
-              <span>Interview</span>
-            </div>
-            <div className="roadmap-step roadmap-step--hired">
-              <span>Selected &amp; Hired ✓</span>
-            </div>
-            <div className="roadmap-step roadmap-step--training">
-              <span>CWDP / CSAP</span>
-            </div>
-            <div className="roadmap-step roadmap-step--projects">
-              <span>Client &amp; In-house Projects</span>
-            </div>
-            <div
-              className="roadmap-step roadmap-step--complete"
-              aria-label="Journey complete"
-            >
-              <svg viewBox="0 0 20 20" width="75%" aria-hidden="true">
-                <path d="M3 10l5 5L17 5" pathLength="1" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </section>
+        <HireTrainDeploySection autoplayActive={autoplayActive} />
 
       <section
         className="about-kgs"
