@@ -28,9 +28,10 @@ export function DeploymentStoriesSection() {
       type: "custom-instagram",
       handle: "@kaizentrix_global_solutions",
       avatar: "/images/LOGO.webp",
-      permalink: "https://www.instagram.com/reel/DgE2nrTPMtT/?utm_source=ig_web_copy_link&hvrq=NTc4MTIwNjQ2YQ==",
-      caption: "A post shared by Kaizentrix Global Solutions — Successful graduate placement & deployment stories! 🚀",
-      stream: "Instagram Reel",
+      permalink: "https://www.instagram.com/p/Dg7jB2fvf_M/?utm_source=ig_web_copy_link",
+      embedUrl: "https://www.instagram.com/p/Dg7jB2fvf_M/embed/",
+      caption: "A post shared by Kaizentrix Global Solutions — Successful graduate placement & deployment success story! 🚀",
+      stream: "Instagram Post",
     },
     {
       type: "card",
@@ -95,7 +96,7 @@ export function DeploymentStoriesSection() {
                     <div className="custom-ig-thumbnail">
                       <img
                         src="/images/tech-park-panoramic-corporate.webp"
-                        alt="Instagram Reel Preview"
+                        alt="Instagram Post Preview"
                         className="custom-ig-thumb-img"
                       />
                       <div className="custom-ig-play-overlay">
@@ -112,7 +113,7 @@ export function DeploymentStoriesSection() {
                       onClick={() => setIsModalOpen(true)}
                       className="custom-ig-cta-btn w-full"
                     >
-                      Watch Reel in Popup ▶
+                      View Post in Popup ▶
                     </button>
                   </div>
                 </div>
@@ -144,7 +145,7 @@ export function DeploymentStoriesSection() {
         </div>
       </div>
 
-      {/* Instagram Reel Popup Modal */}
+      {/* Instagram Popup Modal */}
       {isModalOpen && (
         <div
           className="fixed inset-0 z-[300] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
@@ -160,7 +161,7 @@ export function DeploymentStoriesSection() {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm">Kaizentrix Global Solutions</h4>
-                  <span className="text-xs text-white/70">Instagram Reel</span>
+                  <span className="text-xs text-white/70">Instagram Post</span>
                 </div>
               </div>
               <button
@@ -174,11 +175,11 @@ export function DeploymentStoriesSection() {
             </div>
 
             <div className="p-4 bg-slate-50 flex items-center justify-center overflow-auto">
-              <div className="w-full aspect-[9/16] max-h-[60vh] rounded-xl overflow-hidden shadow-inner bg-black flex items-center justify-center">
+              <div className="w-full aspect-[4/5] max-h-[60vh] rounded-xl overflow-hidden shadow-inner bg-black flex items-center justify-center">
                 <iframe
-                  src="https://www.instagram.com/reel/DgE2nrTPMtT/embed/"
+                  src="https://www.instagram.com/p/Dg7jB2fvf_M/embed/"
                   className="w-full h-full border-0"
-                  title="Instagram Reel"
+                  title="Instagram Post"
                   allow="encrypted-media"
                 />
               </div>
@@ -186,7 +187,7 @@ export function DeploymentStoriesSection() {
 
             <div className="p-4 bg-white border-t border-slate-100 flex items-center justify-between">
               <a
-                href="https://www.instagram.com/reel/DgE2nrTPMtT/?utm_source=ig_web_copy_link&hvrq=NTc4MTIwNjQ2YQ=="
+                href="https://www.instagram.com/p/Dg7jB2fvf_M/?utm_source=ig_web_copy_link"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-bold text-[#0b3470] hover:text-[#70b62c] transition-colors"
