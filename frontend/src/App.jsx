@@ -1255,7 +1255,7 @@ function App() {
 
       <footer className="journey-controls" inert={detailsOpen || contactOpen}>
         <nav
-          className={`journey-timeline${autoplayActive ? " is-playing" : " is-paused"}`}
+          className="journey-timeline"
           aria-label="Journey checkpoints"
         >
           <div
@@ -1281,22 +1281,6 @@ function App() {
                 >
                   <span className="journey-timeline__icon">
                     <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-                    {isActive && autoplayActive && (
-                      <svg
-                        className="journey-timeline__ring"
-                        viewBox="0 0 40 40"
-                        aria-hidden="true"
-                      >
-                        <circle
-                          cx="20"
-                          cy="20"
-                          r="18"
-                          style={{
-                            animationDuration: `${activeSceneDurationSeconds}s`,
-                          }}
-                        />
-                      </svg>
-                    )}
                   </span>
                   <span className="journey-timeline__label">
                     <span className="journey-timeline__label-full">{label}</span>

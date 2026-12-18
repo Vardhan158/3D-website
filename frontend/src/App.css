@@ -2176,33 +2176,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
 .journey-timeline__step:hover .journey-timeline__icon {
   box-shadow: 0 0 0 4px #c5dcf5;
 }
-.journey-timeline__ring {
-  position: absolute;
-  inset: -6px;
-  width: 54px;
-  height: 54px;
-  overflow: visible;
-  transform: rotate(-90deg);
-  pointer-events: none;
-}
-.journey-timeline__ring circle {
-  fill: none;
-  stroke: #0056b3;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 113.1;
-  stroke-dashoffset: 113.1;
-  filter: drop-shadow(0 0 4px rgba(0, 86, 179, 0.4));
-  animation: timeline-ring-fill linear forwards;
-}
-.journey-timeline.is-paused .journey-timeline__ring circle {
-  animation-play-state: paused;
-}
-@keyframes timeline-ring-fill {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 .journey-timeline__label {
   color: #475569;
   font: 500 clamp(12px, 0.85vw, 14px)/1.2 Poppins, Arial, sans-serif;
