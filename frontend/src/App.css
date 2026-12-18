@@ -3830,7 +3830,13 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   padding: 0;
   cursor: pointer;
 }
-.site-brand img { display: block; height: calc(var(--bar-height) - 10px); }
+.site-brand img {
+  display: block;
+  height: calc(var(--bar-height) - 18px);
+  aspect-ratio: 600 / 240;
+  object-fit: cover;
+  object-position: top;
+}
 .site-bar nav { display: flex; gap: clamp(12px, 1.25vw, 28px); height: 100%; }
 .site-bar nav a {
   display: flex;
