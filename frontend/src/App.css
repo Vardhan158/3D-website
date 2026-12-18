@@ -4117,33 +4117,33 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   border: 0;
 }
 
-/* Darker Gradient Overlay for Maximum Text Contrast */
+/* Smooth White Gradient Overlay: 60% Left -> Transparent Right */
 .below-hero-panoramic__gradient {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(6, 25, 60, 0.88) 0%,
-    rgba(6, 25, 60, 0.72) 38%,
-    rgba(6, 25, 60, 0.35) 60%,
-    transparent 80%
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.55) 30%,
+    rgba(255, 255, 255, 0.2) 48%,
+    transparent 62%
   );
   pointer-events: none;
   z-index: 2;
 }
 
-/* Horizontal Statistics Row in Left 60% with Description Above Number */
+/* Horizontal Statistics Row in Left 50% with Descriptions Above and Vertical Separators */
 .below-hero-stats-row {
   position: absolute;
   top: 50%;
   left: 0;
-  width: min(60%, 820px);
+  width: min(50%, 680px);
   transform: translateY(-50%);
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-around;
-  padding: 0 clamp(20px, 3vw, 48px);
+  justify-content: space-between;
+  padding: 0 clamp(20px, 3.5vw, 56px);
   box-sizing: border-box;
   z-index: 5;
   pointer-events: auto;
@@ -4155,29 +4155,38 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   align-items: center;
   text-align: center;
   gap: 8px;
-  max-width: 220px;
+  flex: 1;
+  min-width: 0;
   animation: stat-item-fade-up 700ms cubic-bezier(0.25, 1, 0.5, 1) both;
   animation-delay: calc(var(--i, 0) * 200ms);
 }
 
+.stat-separator {
+  width: 1px;
+  height: 52px;
+  background: rgba(8, 36, 92, 0.22);
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+
 .stat-item__label {
-  color: #ffffff !important;
+  color: #08245c !important;
   font-family: 'Poppins', Arial, sans-serif !important;
-  font-size: clamp(12px, 1.05vw, 15px) !important;
+  font-size: clamp(11px, 1vw, 14px) !important;
   font-weight: 600 !important;
   line-height: 1.35 !important;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6) !important;
   letter-spacing: 0.01em !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
 }
 
 .stat-item__number {
-  color: #ffffff !important;
+  color: #0056b3 !important;
   font-family: 'Poppins', Arial, sans-serif !important;
-  font-size: clamp(36px, 4.2vw, 62px) !important;
+  font-size: clamp(32px, 3.8vw, 58px) !important;
   font-weight: 800 !important;
   line-height: 1 !important;
   letter-spacing: -0.02em !important;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6) !important;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9) !important;
 }
 
 @keyframes stat-item-fade-up {
@@ -4195,26 +4204,29 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   .below-hero-stats-row {
     width: 85%;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     padding: 0 20px;
   }
   .below-hero-panoramic__gradient {
     background: linear-gradient(
       90deg,
-      rgba(8, 36, 92, 0.72) 0%,
-      rgba(8, 36, 92, 0.45) 60%,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.7) 60%,
       transparent 100%
     );
   }
+  .stat-separator {
+    display: none;
+  }
   .stat-item {
-    gap: 4px;
+    gap: 2px;
     max-width: 100%;
   }
   .stat-item__label {
-    font-size: clamp(11px, 3vw, 13px) !important;
+    font-size: clamp(10px, 3.2vw, 13px) !important;
   }
   .stat-item__number {
-    font-size: clamp(28px, 6.5vw, 38px) !important;
+    font-size: clamp(26px, 6.5vw, 36px) !important;
   }
 }
 
@@ -4243,24 +4255,6 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   .below-hero-banner__dot,
   .stat-item {
     animation: none !important;
-  }
-}
-
-@media (max-width: 600px) {
-  .below-hero-section,
-  .below-hero-banner {
-    height: 80px;
-    min-height: 80px;
-    padding: 0 16px;
-  }
-  .below-hero-banner__content {
-    gap: 8px;
-  }
-  .below-hero-banner__text {
-    font-size: clamp(15px, 4.8vw, 22px) !important;
-  }
-  .below-hero-banner__dot {
-    font-size: clamp(16px, 5vw, 24px) !important;
   }
 }
 

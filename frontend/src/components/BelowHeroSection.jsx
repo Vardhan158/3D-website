@@ -96,12 +96,16 @@ export function BelowHeroSection() {
             </span>
           </div>
 
+          <div className="stat-separator" aria-hidden="true" />
+
           <div className="stat-item" style={{ "--i": 1 }}>
             <span className="stat-item__label">Streams we train in</span>
             <span className="stat-item__number">
               <CountUpNumber target={4} suffix="" duration={1500} delay={300} startAnimate={startAnimate} />
             </span>
           </div>
+
+          <div className="stat-separator" aria-hidden="true" />
 
           <div className="stat-item" style={{ "--i": 2 }}>
             <span className="stat-item__label">Clients we deploy to</span>
