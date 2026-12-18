@@ -1160,9 +1160,6 @@ function App() {
         className={`journey-fixed-copy${nextCheckpoint ? "" : " is-final"}`}
         inert={detailsOpen || contactOpen}
       >
-        <span className="journey-fixed-copy__eyebrow">
-          HIRE <i>•</i> TRAIN <i>•</i> DEPLOY
-        </span>
         <h1>
           Experience the Industry,
           <br />

@@ -1765,19 +1765,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   transform: translateY(-50%);
   color: #08245c;
 }
-.journey-fixed-copy__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #08245c;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-}
-.journey-fixed-copy__eyebrow i {
-  color: #0056b3;
-  font-style: normal;
-}
 .journey-fixed-copy h1 {
   margin: 22px 0 15px;
   color: #08245c;
@@ -2025,10 +2012,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
     left: 20px;
     width: calc(100% - 40px);
     transform: none;
-  }
-  .journey-fixed-copy__eyebrow {
-    font-size: 8px;
-    letter-spacing: 0.19em;
   }
   .journey-fixed-copy h1 {
     margin: 10px 0 7px;
@@ -2300,12 +2283,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   left: min(4vw, 98px);
   width: min(32vw, 620px);
 }
-.journey-fixed-copy__eyebrow {
-  color: #08245c;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-}
 .journey-fixed-copy h1 {
   margin: 22px 0 15px;
   color: #08245c;
@@ -2395,9 +2372,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
   .journey-fixed-copy {
     left: 20px;
     width: calc(100% - 40px);
-  }
-  .journey-fixed-copy__eyebrow {
-    font-size: 12px;
   }
   .journey-fixed-copy h1 {
     margin: 10px 0 7px;
@@ -2569,10 +2543,6 @@ main.journey-page > section.journey-scene [class$="__copy"] > .journey__kicker {
     max-width: none;
     margin: 18px 20px 10px;
     transform: none;
-  }
-  .journey-fixed-copy__eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.15em;
   }
   .journey-fixed-copy h1 {
     margin: 10px 0;
