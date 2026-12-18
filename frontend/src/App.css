@@ -3838,27 +3838,21 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
   object-position: top;
 }
 .site-bar nav { display: flex; gap: clamp(12px, 1.25vw, 28px); height: 100%; }
-.site-bar nav a {
+.site-bar nav span {
   display: flex;
   align-items: center;
   white-space: nowrap;
   text-decoration: none;
   color: #102c56;
   font-size: clamp(12px, .94vw, 16px);
-  border-block: 3px solid transparent;
-}
-.site-bar nav a:is(:hover, :focus-visible) {
-  color: #0066cd;
-  border-bottom-color: currentColor;
 }
 .site-bar .site-contact {
+  font-size: clamp(13px, 1vw, 16px);
   color: white;
   background: #064c9a;
   padding: 11px 18px;
   border-radius: 8px;
 }
-.site-contact span { margin-left: 6px; }
-.site-bar .site-contact:hover { background: #083574; }
 .site-toggle { display: none; }
 @media (max-width: 1199px) {
   .site-toggle { display: grid; order: 3; margin-left: 18px; }
@@ -3876,7 +3870,7 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] { overflow: visi
     gap: 0;
   }
   .site-bar nav[data-open="true"] { display: grid; }
-  .site-bar nav a { font-size: 14px; padding: 10px 0; }
+  .site-bar nav span { font-size: 14px; padding: 10px 0; }
 }
 /* Keep fixed scene layers and controls inside the hero viewport. */
 #root > main.journey-page {

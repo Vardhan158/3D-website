@@ -31,16 +31,16 @@ import "./App.css";
 
 const HERO_IMAGE = "/images/graduate-journey-hero-corporate.webp";
 
-const navLinks = [
-  ["HOME", "https://dheecodinglab.com/"],
-  ["PROGRAMS", "https://dheecodinglab.com/courses"],
-  ["ABOUT US", "https://dheecodinglab.com/team"],
-  ["STUDENT PORTAL", "https://student.dheecodinglab.com/"],
-  ["ONLINE-LEARNING", "https://dheecodinglab.com/#e-learning"],
-  ["SUCCESS STORIES", "https://dheecodinglab.com/testimonials"],
-  ["NEW BATCHES", "https://dheecodinglab.com/new-batches"],
-  ["NEWS & INSIGHTS", "https://dheecodinglab.com/news"],
-  ["BLOGS", "https://dheecodinglab.com/blogs"],
+const navLabels = [
+  "HOME",
+  "PROGRAMS",
+  "ABOUT US",
+  "STUDENT PORTAL",
+  "ONLINE-LEARNING",
+  "SUCCESS STORIES",
+  "NEW BATCHES",
+  "NEWS & INSIGHTS",
+  "BLOGS",
 ];
 
 const timelineSteps = [
@@ -689,26 +689,19 @@ function App() {
             event.currentTarget.querySelector(".site-toggle").focus();
           }
         }}>
-        <button className="site-brand" aria-label="KGS home" onClick={() => {
-          setMenuOpen(false);
-          window.scrollTo(0, 0);
-          navigateRef.current?.(-activeSceneIndex, true);
-        }}>
+        <span className="site-brand">
           <img src="/images/logo-kgs-transparent.png" alt="KGS" />
-        </button>
+        </span>
         <button className="site-toggle" aria-expanded={menuOpen} aria-controls="site-links"
           aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav id="site-links" aria-label="Primary" data-open={menuOpen}>
-          {navLinks.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+          {navLabels.map(label => (
+            <span key={label}>{label}</span>
           ))}
         </nav>
-        <button className="site-contact" onClick={() => {
-          setMenuOpen(false);
-          setContactOpen(true);
-        }}>Contact us <span aria-hidden="true">&#8599;</span></button>
+        <span className="site-contact">Contact us</span>
       </header>
     <main
       className="journey-page"
