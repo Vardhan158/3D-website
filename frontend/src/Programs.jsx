@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowUpRight, ArrowRight, ArrowLeft, BriefcaseBusiness, Rocket } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowLeft } from "lucide-react";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/600.css";
 import "./index.css";
@@ -45,11 +45,14 @@ function Topics({ items }) {
 const programs = [
   { id: "python", name: "Python Full Stack", logo: "python-logo-notext.png", page: 4 },
   { id: "java", name: "Java Full Stack", logo: "java-logo.webp", page: 5 },
-  { id: "ai-ml", name: "AI & Machine Learning", logo: "aiml-logo.jpg", page: 6 },
+  { id: "ai-ml", name: "Artificial Intelligence & Machine Learning", logo: "aiml-logo.jpg", page: 6 },
   { id: "data", name: "Data Engineering", logo: "data-engineering-logo.webp", page: 7 },
-  { id: "cwdp", name: "Corporate Workforce Development", Icon: BriefcaseBusiness, page: 3, pathway: 3,
+];
+
+const pathways = [
+  { id: "cwdp", name: "Corporate Workforce Development", page: 3, pathway: 3,
     summary: "Build enterprise engineering skills through a structured program with KGS engineers, from project planning to delivery." },
-  { id: "csap", name: "Corporate Skill Accelerator", Icon: Rocket, page: 3, pathway: 4,
+  { id: "csap", name: "Corporate Skill Accelerator", page: 3, pathway: 4,
     summary: "Apply your internship or project experience in an intensive program that prepares you for project delivery." },
 ];
 
@@ -68,18 +71,20 @@ function Catalog() {
       <h1 className="mb-9 flex items-center justify-center gap-5 text-3xl uppercase sm:text-[42px] before:h-px before:w-24 before:bg-[#0056b3] after:h-px after:w-24 after:bg-[#0056b3]">
         <span><span className="text-[#0056b3]">Pro</span>grams</span>
       </h1>
-      <div className="grid gap-3 min-[365px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
-        {programs.map(({ id, name, logo, Icon, page, pathway }) => (
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {programs.map(({ id, name, logo, page }, index) => (
           <article key={id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-[0_5px_20px_#09295712] transition hover:-translate-y-1 hover:shadow-lg sm:p-4">
             <div className="flex min-h-20 items-center gap-2 max-[480px]:flex-col max-[480px]:items-start">
-              {Icon ? <Icon className="size-11 shrink-0 text-[#0056b3]" strokeWidth={1.6} /> :
-                <img className="size-11 shrink-0 rounded-lg object-contain" src={"/images/" + logo} alt="" />}
-              <h2 className="text-sm leading-snug xl:text-[13px]">{name}</h2>
+              <img className="size-14 shrink-0 rounded-lg object-contain" src={"/images/" + logo} alt="" />
+              <div>
+                <span className="text-xs tracking-wide text-[#0056b3] uppercase">Stream {index + 1}</span>
+                <h2 className="text-base leading-snug">{name}</h2>
+              </div>
             </div>
             <div className="mt-auto mb-5 space-y-3 pt-3 text-xs">
               <div className="h-0.5 w-5 bg-[#0056b3]" />
-              <p>{pathway ? id.toUpperCase() : guide[page].items[1].children.length + " skill areas"}</p>
-              <p>{pathway ? (id === "cwdp" ? "Structured pathway" : "Intensive pathway") : rolesFor(page).length + " project roles"}</p>
+              <p className="text-sm">{streams[index][2]}</p>
+              <p>{guide[page].items[1].children.length} skill areas · {rolesFor(page).length} project roles</p>
             </div>
             <a href={"?program=" + id} aria-label={"Explore " + name} className="flex items-center justify-center gap-2 rounded-md border border-[#0056b3] py-2.5 text-xs text-[#0056b3] transition-colors hover:bg-[#0056b3] hover:text-white">
               Explore <ArrowRight size={16} />
@@ -87,6 +92,14 @@ function Catalog() {
           </article>
         ))}
       </div>
+      <nav aria-label="Hiring pathways" className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm">
+        <h2>Hiring pathways</h2>
+        {pathways.map(({ id, name }) => (
+          <a key={id} href={"?program=" + id} className="text-[#0056b3] hover:underline">
+            {name} Program ({id.toUpperCase()}) ↗
+          </a>
+        ))}
+      </nav>
     </section>
   );
 }
@@ -152,7 +165,7 @@ export default function Programs() {
   const [menuOpen, setMenuOpen] = useState(false);
   const contact = useRef(null);
   const selected = new URLSearchParams(window.location.search).get("program");
-  const program = [...programs, ...extras].find(item => item.id === selected);
+  const program = [...programs, ...pathways, ...extras].find(item => item.id === selected);
   return (
     <div className="flex min-h-dvh flex-col [--bar-height:clamp(58px,8.4dvh,80px)]">
       <Navbar programsActive menuOpen={menuOpen} setMenuOpen={setMenuOpen}
