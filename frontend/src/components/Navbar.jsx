@@ -11,7 +11,7 @@ export function Navbar({
 }) {
   return (
     <header
-      className="fixed inset-x-0 top-0 h-[var(--bar-height)] z-50 flex items-center justify-between px-4 sm:px-6 md:px-[2.5vw] rounded-b-2xl sm:rounded-b-3xl bg-white/95 backdrop-blur-md shadow-[0_1px_12px_rgba(9,41,97,0.08)] transition-all duration-200"
+      className="fixed inset-x-0 top-0 h-[var(--bar-height)] z-50 flex items-center justify-between px-4 sm:px-6 md:px-[2.5vw] rounded-b-2xl sm:rounded-b-3xl bg-white shadow-[0_1px_12px_rgba(9,41,97,0.08)] transition-all duration-200"
       inert={detailsOpen || contactOpen ? "" : undefined}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {

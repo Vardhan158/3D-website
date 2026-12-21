@@ -892,7 +892,7 @@ function App() {
 
   return (
     <>
-      <div className="hero-section-wrapper relative w-full h-screen supports-[height:100dvh]:h-dvh shrink-0 overflow-hidden">
+      <div className="hero-section-wrapper relative w-full h-screen supports-[height:100dvh]:h-dvh shrink-0 overflow-hidden bg-[#f5f4ee]">
         <Navbar
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}
