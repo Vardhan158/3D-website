@@ -4,6 +4,7 @@ import { BrainCircuit, BriefcaseBusiness, Coffee, Database, Rocket, CodeXml, Che
 const symbols = { python: CodeXml, java: Coffee, "ai-ml": BrainCircuit, data: Database, cwdp: BriefcaseBusiness, csap: Rocket };
 
 const backgrounds = {
+  csap: "bg-[radial-gradient(ellipse_at_95%_95%,#98471c,transparent_50%),radial-gradient(ellipse_at_0%_10%,#5735b1,transparent_56%),linear-gradient(135deg,#171943,#321946)]",
   cwdp: "bg-[radial-gradient(ellipse_at_100%_95%,#397836,transparent_53%),radial-gradient(ellipse_at_0%_10%,#065cb4,transparent_55%),linear-gradient(135deg,#071a40,#063945)]",
   python: "bg-[radial-gradient(ellipse_at_98%_85%,#916319,transparent_46%),radial-gradient(ellipse_at_0%_20%,#12649e,transparent_60%),linear-gradient(135deg,#081e40,#13264a)]",
   java: "bg-[radial-gradient(ellipse_at_5%_90%,#b14125,transparent_50%),radial-gradient(ellipse_at_100%_5%,#245584,transparent_55%),linear-gradient(145deg,#351931,#171d42)]",

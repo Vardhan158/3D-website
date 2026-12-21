@@ -136,7 +136,12 @@ const features = {
     [Layers, "Projects", "cwdp-projects.svg"],
     [Rocket, "Deployment", "cwdp-deployment.svg"],
   ],
-  csap: [[Briefcase,"Experience"],[Zap,"Immersion"],[ListChecks,"Readiness"],[Rocket,"Deployment"]],
+  csap: [
+    [Briefcase, "Experience", "csap-experience.svg"],
+    [Zap, "Immersion", "csap-immersion.svg"],
+    [ListChecks, "Readiness", "csap-readiness.svg"],
+    [Rocket, "Deployment", "cwdp-deployment.svg"],
+  ],
 };
 
 function ProgramDetail({ program }) {
