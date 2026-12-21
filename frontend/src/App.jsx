@@ -49,7 +49,7 @@ const navLabels = [
 
 const timelineSteps = [
   { label: "Journey Begins", Icon: Compass },
-  { label: "Hire · Train · Deploy", Icon: Handshake },
+  { label: "Interview · Hire · Train · Deploy", Icon: Handshake },
   { label: "About KGS", Icon: Building2 },
   { label: "Python Full Stack", Icon: Code2 },
   { label: "Java Full Stack", Icon: Server },

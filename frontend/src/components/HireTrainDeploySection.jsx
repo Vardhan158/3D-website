@@ -5,7 +5,7 @@ export function HireTrainDeploySection({ autoplayActive }) {
     <section
       className="hire-scene relative h-[220vh] bg-[#102958]"
       id="hire-train-deploy"
-      aria-label="Checkpoint 2: Hire, Train and Deploy"
+      aria-label="Checkpoint 2: Interview, Hire, Train and Deploy"
     >
       <div className="absolute inset-0 isolate overflow-hidden bg-[#f3f0e4] [container-type:size] hire-scene__stage">
         {/* Scale the photo and roadmap together in the same 1672 x 941 frame. */}
@@ -20,7 +20,7 @@ export function HireTrainDeploySection({ autoplayActive }) {
           <div
             className="roadmap-layer pointer-events-none absolute inset-0 z-[3] [container-type:inline-size]"
             data-playing={autoplayActive}
-            aria-label="Hire, train and deploy journey"
+            aria-label="Interview, hire, train and deploy journey"
           >
             <svg className="absolute inset-0 size-full" viewBox="0 0 1672 941" aria-hidden="true">
               <image
@@ -76,13 +76,13 @@ export function HireTrainDeploySection({ autoplayActive }) {
               <span>Interview</span>
             </div>
             <div className="roadmap-step roadmap-step--hired absolute -translate-x-1/2 -translate-y-full p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-white shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-[#08245c] text-[0.78cqw] font-[650] leading-[1.2] text-center whitespace-nowrap left-[71.77%] top-[20.55%]">
-              <span>Selected &amp; Hired ✓</span>
+              <span>Hire</span>
             </div>
             <div className="roadmap-step roadmap-step--training absolute -translate-x-1/2 -translate-y-full p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-white shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-[#08245c] text-[0.78cqw] font-[650] leading-[1.2] text-center whitespace-nowrap left-[79.72%] top-[15.25%]">
-              <span>CWDP / CSAP</span>
+              <span>Train</span>
             </div>
             <div className="roadmap-step roadmap-step--projects absolute -translate-x-1/2 translate-y-0 p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-white shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-[#08245c] text-[0.78cqw] font-[650] leading-[1.2] text-center w-[8.6cqw] whitespace-normal [text-wrap:balance] left-[87.05%] top-[19.3%]">
-              <span>Client &amp; In-house Projects</span>
+              <span>Deploy</span>
             </div>
             <div
               className="roadmap-step roadmap-step--complete absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center w-[1.86cqw] aspect-square p-0 rounded-full bg-[#25796e] text-white left-[87.05%] top-[13.6%]"

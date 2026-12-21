@@ -60,7 +60,7 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
     ],
   },
   "3": {
-    title: "Hire · Train · Deploy / Outsourcing",
+    title: "Interview · Hire · Train · Deploy / Outsourcing",
     items: [
       {
         text: "A company-led model to integrate and deploy high-performing technology teams.",

@@ -25,11 +25,11 @@ export const checkpoints: CheckpointCaption[] = [
   {
     id: 2,
     durationSeconds: 6,
-    title: "Hire · Train · Deploy",
-    headline: "Hire, Train & Deploy",
-    headlineEm: "Company-Led Path",
+    title: "Interview · Hire · Train · Deploy",
+    headline: "Interview, Hire,",
+    headlineEm: "Train & Deploy",
     caption:
-      "See how KGS selects candidates, trains them with engineering teams and makes them industry ready.",
+      "See how KGS interviews and hires candidates, trains them with engineering teams and deploys them to projects.",
     highlight: "Company-Led Talent Model",
   },
   {
