@@ -48,7 +48,7 @@ export function Navbar({
             href={label === "PROGRAMS" ? "/programs/" : undefined}
             aria-current={programsActive && label === "PROGRAMS" ? "page" : undefined}
             key={label}
-            className="flex items-center whitespace-nowrap no-underline text-[#102c56] text-[13px] font-medium tracking-[0.02em] hover:text-[#0056b3] transition-colors cursor-pointer"
+            className="flex items-center whitespace-nowrap no-underline text-[#102c56] text-[13px] font-medium tracking-[0.02em] aria-[current=page]:border-b-[3px] aria-[current=page]:border-[#65b32e] aria-[current=page]:text-[#0056b3] hover:text-[#0056b3] transition-colors cursor-pointer"
           >
             {label}
           </a>
@@ -96,7 +96,7 @@ export function Navbar({
               aria-current={programsActive && label === "PROGRAMS" ? "page" : undefined}
               key={label}
               onClick={() => setMenuOpen(false)}
-              className="flex items-center text-[#102c56] text-base font-semibold py-3 border-b border-slate-100 last:border-b-0 cursor-pointer hover:text-[#0056b3] transition-colors"
+              className="flex items-center text-[#102c56] text-base font-semibold py-3 border-b border-slate-100 last:border-b-0 cursor-pointer aria-[current=page]:border-b-[3px] aria-[current=page]:border-[#65b32e] aria-[current=page]:text-[#0056b3] hover:text-[#0056b3] transition-colors"
             >
               {label}
             </a>
