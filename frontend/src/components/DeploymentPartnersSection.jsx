@@ -65,7 +65,7 @@ const companies = partners.flatMap((name, index) =>
 function LogoGrid() {
   return (
     <div className="mt-7 overflow-x-auto pb-3" role="region" aria-label="Partner networks and clients" tabIndex={0}>
-      <ul className="grid grid-flow-col grid-rows-3 auto-cols-[minmax(92px,1fr)] gap-1.5 xl:auto-cols-fr">
+      <ul className="grid grid-flow-col grid-rows-3 auto-cols-[max(92px,calc(10%_-_9px))] gap-[10px]">
         {companies.map(name => {
           const slug = name.toLowerCase().replaceAll(" ", "-").replaceAll(".", "");
           return (
