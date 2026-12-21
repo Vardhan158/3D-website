@@ -897,6 +897,7 @@ function App() {
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}
           navLabels={navLabels}
+          setContactOpen={setContactOpen}
           detailsOpen={detailsOpen}
           contactOpen={contactOpen}
         />
