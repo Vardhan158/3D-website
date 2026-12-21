@@ -1712,8 +1712,8 @@ function App() {
       <BelowHeroSection setContactOpen={setContactOpen} />
       <DeploymentStoriesSection />
       <FeaturedDeploymentsSection />
-      <PresenceSection />
       <DeploymentPartnersSection />
+      <PresenceSection />
     </>
   );
 }
