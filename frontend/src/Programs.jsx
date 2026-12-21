@@ -153,6 +153,14 @@ const technologyLogos = {
   AWS: "aws.png",
   Jenkins: "jenkins.svg",
   ChatGPT: "chatgpt.svg",
+  Java: "java-original.svg",
+  OpenAI: "chatgpt.svg",
+  "Supervised Learning": "supervised-learning.png",
+  "Neural Networks": "neural-networks.png",
+  "LLMs & Prompt Engineering": "llm-prompt.png",
+  MLflow: "mlflow.png",
+  Spark: "apachespark.svg",
+  SHAP: "shap.png",
 };
 
 function ProgramDetail({ program }) {
