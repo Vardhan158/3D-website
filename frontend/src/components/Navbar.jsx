@@ -1,10 +1,12 @@
 import React from "react";
 import { Menu, X } from "lucide-react";
 
+const navLabels = ["PROGRAMS", "ABOUT US", "SUCCESS STORIES", "NEWS & INSIGHTS", "BLOGS"];
+
 export function Navbar({
   menuOpen,
   setMenuOpen,
-  navLabels,
+  programsActive = false,
   setContactOpen,
   detailsOpen,
   contactOpen,
@@ -26,13 +28,13 @@ export function Navbar({
       }}
     >
       <div className="flex min-w-0 items-center">
-        <span className="block w-[min(28vw,calc((var(--bar-height)-6px)*2.5))] aspect-[600/240] cursor-pointer">
+        <a href="/" aria-label="KGS home" className="block w-[min(28vw,calc((var(--bar-height)-6px)*2.5))] aspect-[600/240] cursor-pointer">
           <img
             src="/images/logo-kgs-transparent.png"
             alt="KGS"
             className="block w-full h-full object-contain scale-125 sm:scale-100"
           />
-        </span>
+        </a>
       </div>
 
       {/* Desktop Navigation */}
@@ -42,23 +44,25 @@ export function Navbar({
         className="hidden xl:flex absolute left-1/2 -translate-x-1/2 items-center gap-6 h-full"
       >
         {navLabels.map((label) => (
-          <span
+          <a
+            href={label === "PROGRAMS" ? "/programs/" : undefined}
+            aria-current={programsActive && label === "PROGRAMS" ? "page" : undefined}
             key={label}
             className="flex items-center whitespace-nowrap no-underline text-[#102c56] text-[13px] font-medium tracking-[0.02em] hover:text-[#0056b3] transition-colors cursor-pointer"
           >
             {label}
-          </span>
+          </a>
         ))}
       </nav>
 
       {/* Action Buttons & Mobile Menu Toggle */}
       <div className="flex items-center gap-2.5 sm:gap-3">
-        <span
+        <button type="button"
           className="text-xs sm:text-[13px] font-semibold text-white bg-[#064c9a] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-[#08245c] shadow-sm whitespace-nowrap"
           onClick={() => setContactOpen(true)}
         >
           Contact us
-        </span>
+        </button>
         <a
           className="text-xs sm:text-[13px] font-semibold text-white bg-[#65b32e] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg no-underline inline-flex items-center gap-1 whitespace-nowrap transition-all duration-200 hover:bg-[#549824] shadow-sm"
           href="https://skillmeter.kaizentrixglobal.com"
@@ -87,13 +91,15 @@ export function Navbar({
           className="xl:hidden absolute top-full inset-x-0 bg-white/98 backdrop-blur-lg shadow-xl border-t border-slate-100 px-6 py-4 flex flex-col gap-2 animate-fade-in z-50 max-h-[calc(100vh-var(--bar-height))] overflow-y-auto"
         >
           {navLabels.map((label) => (
-            <span
+            <a
+              href={label === "PROGRAMS" ? "/programs/" : undefined}
+              aria-current={programsActive && label === "PROGRAMS" ? "page" : undefined}
               key={label}
               onClick={() => setMenuOpen(false)}
               className="flex items-center text-[#102c56] text-base font-semibold py-3 border-b border-slate-100 last:border-b-0 cursor-pointer hover:text-[#0056b3] transition-colors"
             >
               {label}
-            </span>
+            </a>
           ))}
         </nav>
       )}

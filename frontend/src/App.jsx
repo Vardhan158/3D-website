@@ -39,13 +39,6 @@ import "./App.css";
 
 const HERO_IMAGE = "/images/graduate-journey-hero-corporate.webp";
 
-const navLabels = [
-  "PROGRAMS",
-  "ABOUT US",
-  "SUCCESS STORIES",
-  "NEWS & INSIGHTS",
-  "BLOGS",
-];
 
 const timelineSteps = [
   { label: "Journey Begins", Icon: Compass },
@@ -896,7 +889,6 @@ function App() {
         <Navbar
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}
-          navLabels={navLabels}
           setContactOpen={setContactOpen}
           detailsOpen={detailsOpen}
           contactOpen={contactOpen}
