@@ -160,6 +160,8 @@ const technologyLogos = {
   "LLMs & Prompt Engineering": "llm-prompt.png",
   MLflow: "mlflow.png",
   Spark: "apachespark.svg",
+  APIs: "apis.png",
+  "Power BI": "powerbi.svg",
   SHAP: "shap.png",
 };
 
