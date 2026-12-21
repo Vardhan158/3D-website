@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowLeft, BrainCircuit, BriefcaseBusiness, Coffee, Database, Rocket, CodeXml, ChevronDown } from "lucide-react";
+import { BrainCircuit, BriefcaseBusiness, Coffee, Database, Rocket, CodeXml, ChevronDown } from "lucide-react";
 
 const symbols = { python: CodeXml, java: Coffee, "ai-ml": BrainCircuit, data: Database, cwdp: BriefcaseBusiness, csap: Rocket };
 
@@ -115,7 +115,6 @@ export default function ProgramHero({ program, title, summary, features }) {
   return (
     <section ref={section} className="motion-safe:h-[calc(190svh_-_var(--bar-height))]">
       <div className="sticky top-[var(--bar-height)] flex h-[calc(100svh_-_var(--bar-height))] flex-col items-center justify-evenly overflow-hidden bg-[radial-gradient(ellipse_at_50%_110%,#086795,#092957_50%,#041830)] px-4 text-center text-white max-[540px]:px-2">
-        <a href="/programs/" className="inline-flex items-center gap-2 text-sm hover:underline"><ArrowLeft size={16}/> All streams</a>
         <div className="relative grid h-[36svh] w-full max-w-6xl place-items-center">
           <h1 className="text-3xl text-balance sm:text-5xl">{title}</h1>
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />

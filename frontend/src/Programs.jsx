@@ -1,6 +1,6 @@
 import ProgramHero from "./components/ProgramHero";
 import { useRef, useState } from "react";
-import { ArrowUpRight, ArrowRight, ArrowLeft, CodeXml, Globe, Database, Cloud, Coffee, Layers, Network, Brain, Eye, Bot, Shield, Zap, ChartColumn, Users, Rocket, Briefcase, ListChecks, Workflow, Check, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ArrowRight, CodeXml, Globe, Database, Cloud, Coffee, Layers, Network, Brain, Eye, Bot, Shield, Zap, ChartColumn, Users, Rocket, Briefcase, ListChecks, Workflow, Check, ChevronDown } from "lucide-react";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/600.css";
 import "./index.css";
@@ -120,7 +120,6 @@ function ProgramDetail({ program }) {
   const stream = streams.find(([number]) => number === page);
   if (!stream && !pathway) {
     return <section className={sectionStyle}>
-      <a href="/programs/" className="mb-6 inline-flex items-center gap-2"><ArrowLeft size={16}/> All streams</a>
       <h1 className={heading}>{name}</h1>
       <p>{summary}</p>
       <Topics items={page === 8 ? items.slice(2) : items[1].children.filter(item => item.text.includes(": "))} />
@@ -213,7 +212,6 @@ function ProgramFooter() {
         </div>
         <nav aria-label="Stream resources" className="flex flex-col items-start gap-2">
           <h2 className="uppercase text-green-300">Stream resources</h2>
-          <a href="/programs/" className="hover:underline">All streams</a>
           {extras.map(item => <a key={item.id} className="hover:underline" href={"?program=" + item.id}>{item.name} ↗</a>)}
         </nav>
         <address className="flex flex-col gap-2 font-normal not-italic">
