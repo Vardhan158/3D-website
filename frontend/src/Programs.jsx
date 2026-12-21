@@ -145,6 +145,16 @@ const features = {
   ],
 };
 
+const technologyLogos = {
+  HTML: "html5.svg",
+  Python: "python-logo-notext.png",
+  MySQL: "mysql.svg",
+  "Generative AI": "generative-ai.png",
+  AWS: "aws.png",
+  Jenkins: "jenkins.svg",
+  ChatGPT: "chatgpt.svg",
+};
+
 function ProgramDetail({ program }) {
   const { page, pathway, name, summary, id } = program;
   const { items } = guide[page];
@@ -205,7 +215,7 @@ function ProgramDetail({ program }) {
                 {stream ? tools.map((label,i) => {
                   const Icon = toolIcons[i];
                   return <div key={label} className="wrap-anywhere">
-                    {label === "Python" ? <img src="/images/python-logo-notext.png" alt="" className="mx-auto mb-2 size-10 rounded-lg bg-blue-50 p-2"/> :
+                    {technologyLogos[label] ? <img src={"/images/" + technologyLogos[label]} alt="" className="mx-auto mb-2 size-12 rounded-xl bg-white object-contain p-2 shadow-sm ring-1 ring-blue-100"/> :
                       <Icon className="mx-auto mb-2 size-10 rounded-lg bg-blue-50 p-2 text-[#0056b3]"/>}
                     {label}
                   </div>;
