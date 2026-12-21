@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowLeft, BriefcaseBusiness, Rocket } from "lucide-react";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/600.css";
 import "./index.css";
@@ -9,8 +9,6 @@ import { globalPresence } from "./content/global";
 
 const sectionStyle = "scroll-mt-[var(--bar-height)] border-b border-[#e1e9f2] px-[max(6vw,calc((100vw_-_1120px)/2))] py-[clamp(32px,5vw,64px)]";
 const heading = "mb-3 text-[clamp(28px,3vw,40px)] leading-[1.2] text-balance";
-const subheading = "my-1.5 text-[clamp(20px,2vw,26px)] leading-[1.2] text-balance";
-const eyebrow = "text-[13px] uppercase tracking-[0.12em] text-[#0056b3]";
 const action = "cursor-pointer rounded-[9px] bg-[#0754a6] px-4 py-2.5 text-sm text-white hover:bg-[#092957]";
 
 const streams = [
@@ -44,92 +42,123 @@ function Topics({ items }) {
   );
 }
 
-function Stream({ page, image, summary }) {
-  const { title, items } = guide[page];
-  const roles = items[0].text.split(": ")[1].split(" · ");
+const programs = [
+  { id: "python", name: "Python Full Stack", logo: "python-logo-notext.png", page: 4 },
+  { id: "java", name: "Java Full Stack", logo: "java-logo.webp", page: 5 },
+  { id: "ai-ml", name: "AI & Machine Learning", logo: "aiml-logo.jpg", page: 6 },
+  { id: "data", name: "Data Engineering", logo: "data-engineering-logo.webp", page: 7 },
+  { id: "cwdp", name: "Corporate Workforce Development", Icon: BriefcaseBusiness, page: 3, pathway: 3,
+    summary: "Build enterprise engineering skills through a structured program with KGS engineers, from project planning to delivery." },
+  { id: "csap", name: "Corporate Skill Accelerator", Icon: Rocket, page: 3, pathway: 4,
+    summary: "Apply your internship or project experience in an intensive program that prepares you for project delivery." },
+];
+
+const extras = [
+  { id: "deployment", name: "15 days to project deployment", page: 8, summary: "Prepare for your first assignment with a client or an internal KGS team." },
+  { id: "techtalk", name: "KGS TechTalk Friday", page: 9, summary: "Monthly technology sessions with industry speakers featured in the guide." },
+];
+
+function rolesFor(page) {
+  return guide[page].items[0].text.split(": ")[1].split(" · ");
+}
+
+function Catalog() {
   return (
-    <details className="group mt-5 rounded-[18px] border border-[#d7e3ef]">
-      <summary className="group/summary grid cursor-pointer grid-cols-[1fr_auto] items-center gap-3.5 p-[18px] min-[761px]:grid-cols-[24%_1fr_auto] min-[761px]:gap-[3%] [&::-webkit-details-marker]:hidden">
-        <img className="col-span-full aspect-[1.7] w-full rounded-xl object-cover min-[761px]:col-auto" src={`/images/${image}-corporate.webp`} alt="" loading="lazy" />
-        <div>
-          <small className={eyebrow}>Stream 0{page - 3}</small>
-          <h3 className={subheading + " group-hover/summary:text-[#0056b3]"}>{title.split(" (Stream")[0]}</h3>
-          <p>{summary}</p>
-        </div>
-        <ChevronDown className="group-open:rotate-180" aria-hidden="true" />
-      </summary>
-      <div className="px-[4%] pb-7">
-        <h4 className="mt-[22px] mb-3 text-xl">Skills and technologies</h4>
-        <Topics items={items[1].children} />
-        <h4 className="mt-[22px] mb-3 text-xl">Project roles</h4>
-        <ul className="flex flex-wrap gap-2 [&>li]:rounded-lg [&>li]:bg-[#f1f7ff] [&>li]:px-3 [&>li]:py-1.5 [&>li]:text-sm">{roles.map(role => <li key={role}>{role}</li>)}</ul>
-        <GuideLink page={page} />
+    <section className="mx-auto max-w-[1240px] px-5 pt-12 pb-14 lg:pt-20">
+      <h1 className="mb-9 flex items-center justify-center gap-5 text-3xl uppercase sm:text-[42px] before:h-px before:w-24 before:bg-[#0056b3] after:h-px after:w-24 after:bg-[#0056b3]">
+        <span><span className="text-[#0056b3]">Pro</span>grams</span>
+      </h1>
+      <div className="grid gap-3 min-[365px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
+        {programs.map(({ id, name, logo, Icon, page, pathway }) => (
+          <article key={id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-[0_5px_20px_#09295712] transition hover:-translate-y-1 hover:shadow-lg sm:p-4">
+            <div className="flex min-h-20 items-center gap-2 max-[480px]:flex-col max-[480px]:items-start">
+              {Icon ? <Icon className="size-11 shrink-0 text-[#0056b3]" strokeWidth={1.6} /> :
+                <img className="size-11 shrink-0 rounded-lg object-contain" src={"/images/" + logo} alt="" />}
+              <h2 className="text-sm leading-snug xl:text-[13px]">{name}</h2>
+            </div>
+            <div className="mt-auto mb-5 space-y-3 pt-3 text-xs">
+              <div className="h-0.5 w-5 bg-[#0056b3]" />
+              <p>{pathway ? id.toUpperCase() : guide[page].items[1].children.length + " skill areas"}</p>
+              <p>{pathway ? (id === "cwdp" ? "Structured pathway" : "Intensive pathway") : rolesFor(page).length + " project roles"}</p>
+            </div>
+            <a href={"?program=" + id} aria-label={"Explore " + name} className="flex items-center justify-center gap-2 rounded-md border border-[#0056b3] py-2.5 text-xs text-[#0056b3] transition-colors hover:bg-[#0056b3] hover:text-white">
+              Explore <ArrowRight size={16} />
+            </a>
+          </article>
+        ))}
       </div>
-    </details>
+    </section>
+  );
+}
+
+function ProgramDetail({ program }) {
+  const { page, pathway, name, summary } = program;
+  const { items, title } = guide[page];
+  const stream = streams.find(([number]) => number === page);
+  const path = items[pathway];
+  const topics = stream ? items[1].children : page === 8 ? items.slice(2) :
+    page === 9 ? items[1].children.filter(item => item.text.includes(": ")) : [];
+  return (
+    <>
+      <section className="bg-linear-to-br from-[#092957] to-[#0056b3] px-5 py-14 text-center text-white sm:py-20">
+        <a href="/programs/" className="inline-flex items-center gap-2 text-sm hover:underline"><ArrowLeft size={16} /> All programs</a>
+        <h1 className="mx-auto my-6 max-w-4xl text-3xl text-balance sm:text-5xl">
+          {stream ? title.split(" (Stream")[0] : pathway ? name + " Program (" + program.id.toUpperCase() + ")" : name}
+        </h1>
+        <div className="mx-auto max-w-2xl font-normal leading-7">{summary || stream[2]}</div>
+      </section>
+      <section className={sectionStyle}>
+        <h2 className={heading}>{stream ? "Skills and technologies" : pathway ? "Program highlights" : page === 8 ? "Deployment preparation" : "Industry speakers"}</h2>
+        {pathway ? <>
+          <p>Interview · Hire · Train · Deploy</p>
+          <ul className="mt-5 ml-5 list-disc space-y-2 marker:text-[#579b28]">{path.children.map(item => <li key={item.text}>{item.text}</li>)}</ul>
+        </> : <Topics items={topics} />}
+        {stream && <>
+          <h2 className={heading + " mt-10"}>Project roles</h2>
+          <ul className="flex flex-wrap gap-2">{rolesFor(page).map(role => <li className="rounded-lg bg-[#f1f7ff] px-3 py-1.5 text-sm" key={role}>{role}</li>)}</ul>
+        </>}
+        <GuideLink page={page} />
+      </section>
+    </>
+  );
+}
+
+function ProgramFooter() {
+  return (
+    <footer className="grow bg-[#092957] px-6 py-12 text-sm leading-7 text-white">
+      <div className="mx-auto grid max-w-[1200px] gap-9 md:grid-cols-3">
+        <div>
+          <a href="/"><img className="mb-4 w-32 rounded-lg bg-white" src="/images/logo-kgs-transparent.png" alt="KGS home" /></a>
+          <div>Kaizentrix Global Solutions</div>
+          <a href="https://skillmeter.kaizentrixglobal.com" className="text-green-300 hover:underline">Student Portal ↗</a>
+        </div>
+        <nav aria-label="Program resources" className="flex flex-col items-start gap-2">
+          <h2 className="uppercase text-green-300">Program resources</h2>
+          <a href="/programs/" className="hover:underline">All programs</a>
+          {extras.map(item => <a key={item.id} className="hover:underline" href={"?program=" + item.id}>{item.name} ↗</a>)}
+        </nav>
+        <address className="flex flex-col gap-2 font-normal not-italic">
+          <h2 className="font-semibold text-green-300 uppercase">Contact KGS</h2>
+          <a className="hover:underline" href={globalPresence.mapUrl}>{globalPresence.address}</a>
+          <a href="tel:+919187980031">+91 91879 80031</a>
+          <a className="wrap-anywhere" href="mailto:enquiry@kaizentrixglobal.com">enquiry@kaizentrixglobal.com</a>
+        </address>
+      </div>
+    </footer>
   );
 }
 
 export default function Programs() {
   const [menuOpen, setMenuOpen] = useState(false);
   const contact = useRef(null);
-  const pathways = guide[3].items.slice(3, 5);
+  const selected = new URLSearchParams(window.location.search).get("program");
+  const program = [...programs, ...extras].find(item => item.id === selected);
   return (
-    <div className="[--bar-height:clamp(58px,8.4dvh,80px)]">
+    <div className="flex min-h-dvh flex-col [--bar-height:clamp(58px,8.4dvh,80px)]">
       <Navbar programsActive menuOpen={menuOpen} setMenuOpen={setMenuOpen}
         setContactOpen={() => { setMenuOpen(false); contact.current.showModal(); }} />
-      <main className="bg-white pt-[var(--bar-height)] pb-16 text-[#092957] [&_:is(p,li,dd)]:font-normal [&_:is(p,li,dd)]:text-[#354b65] [&_:is(p,li,dd)]:leading-[1.65]">
-        <section className={sectionStyle + " relative isolate bg-[#f5f9ff] [&_p]:mt-5 min-[761px]:[&_p]:max-w-[min(48%,490px)]"}>
-          <div aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-[url(/images/hire-train-deploy-interview-corporate.webp)] bg-size-[68%_auto] bg-position-[right_40%] bg-no-repeat mask-[linear-gradient(90deg,transparent_38%,black_76%)] min-[761px]:block" />
-          <small className={eyebrow}>KGS Industry Experience Guide</small>
-          <h1 className="text-[clamp(44px,6vw,80px)] leading-[1.2] tracking-[-0.05em]">Programs</h1>
-          <p>Compare two routes into KGS engineering teams and explore the skills you’ll use on client and in-house projects.</p>
-          <nav className="mt-5 flex flex-wrap gap-2 min-[761px]:max-w-[min(48%,490px)]" aria-label="Program sections">
-            <a className={action} href="#pathways">Hiring pathways</a>
-            <a className={action} href="#streams">Technical streams</a>
-            <a className={action} href="#deployment">15-day preparation</a>
-            <a className={action} href="#techtalk">TechTalk Friday</a>
-          </nav>
-        </section>
-        <section className={sectionStyle} id="pathways">
-          <small className={eyebrow}>Interview · Hire · Train · Deploy</small>
-          <h2 className={heading}>Hiring pathways</h2>
-          <p>After interviews and selection, KGS hires candidates for one of two development programs.</p>
-          <div className="mt-6 grid gap-5 min-[761px]:grid-cols-2">
-            {pathways.map(({ text, children }, index) => {
-              const [code, name] = text.split(": ");
-              return (
-                <article className="rounded-[20px] bg-[#f1f7ff] p-[clamp(20px,3vw,36px)] even:bg-[#f2f9ec]" key={code}>
-                  <small className={eyebrow}>{code}</small>
-                  <h3 className={subheading}>{name.split(" (")[0]}</h3>
-                  <p>{index === 0
-                    ? "Build enterprise engineering skills through a structured program with KGS engineers, from project planning to delivery."
-                    : "If you have internship or project experience, apply those skills in an intensive program that prepares you for project delivery."}</p>
-                  <ul className="mt-4 ml-5 list-disc marker:text-[#579b28]">{children.map(item => <li key={item.text}>{item.text}</li>)}</ul>
-                </article>
-              );
-            })}
-          </div>
-          <GuideLink page={3} />
-        </section>
-        <section className={sectionStyle} id="streams">
-          <h2 className={heading}>Technical streams</h2>
-          <p>Open a stream to compare the curriculum, technologies and project roles.</p>
-          {streams.map(([page, image, summary]) =>
-            <Stream key={page} page={page} image={image} summary={summary} />
-          )}
-        </section>
-        <section className={sectionStyle} id="deployment">
-          <h2 className={heading}>15 days to project deployment</h2>
-          <p>Prepare for your first assignment with a client or an internal KGS team.</p>
-          <Topics items={guide[8].items.slice(2)} />
-          <GuideLink page={8} />
-        </section>
-        <section className={sectionStyle} id="techtalk">
-          <h2 className={heading}>KGS TechTalk Friday</h2>
-          <p>Monthly technology sessions with industry speakers featured in the guide.</p>
-          <Topics items={guide[9].items[1].children.filter(item => item.text.includes(": "))} />
-          <GuideLink page={9} />
-        </section>
+      <main className="bg-white pt-[var(--bar-height)] text-[#092957] [&_:is(p,li,dd)]:font-normal [&_:is(p,li,dd)]:text-[#354b65] [&_:is(p,li,dd)]:leading-[1.65]">
+        {program ? <ProgramDetail program={program} /> : <Catalog />}
         <dialog className="m-auto w-[min(90%,460px)] rounded-[18px] p-7 text-inherit backdrop:bg-[#092957]/40 [&_a]:my-3.5 [&_a]:block [&_a]:wrap-anywhere [&_a]:text-[#0056b3]" ref={contact} aria-labelledby="contact-heading">
           <h2 className={heading} id="contact-heading">Contact KGS</h2>
           <a href="tel:+919187980031">+91 91879 80031</a>
@@ -139,6 +168,7 @@ export default function Programs() {
           <form method="dialog"><button className={action}>Close</button></form>
         </dialog>
       </main>
+      <ProgramFooter />
     </div>
   );
 }
