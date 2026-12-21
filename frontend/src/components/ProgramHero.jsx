@@ -38,7 +38,8 @@ export default function ProgramHero({ program, title, summary, features }) {
     const source = icon.current.cloneNode(true);
     source.setAttribute("xmlns", "http://www.w3.org/2000/svg");
     source.setAttribute("stroke", "#000");
-    image.src = program.id === "python" ? "/images/python-logo-notext.png" :
+    const logo = features[0][2];
+    image.src = logo ? "/images/" + logo :
       "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(source));
 
     function paint() {
@@ -57,7 +58,7 @@ export default function ProgramHero({ program, title, summary, features }) {
         ctx.fillStyle = color;
         ctx.fillRect(x + (u-x)*t + dx*spread, y + (v-y)*t + dy*spread, step*.94, step*.94);
       }
-      if (program.id === "python" && t > .9) {
+      if (logo && t > .9) {
         const side = Math.min(surface.width, surface.height) * .91;
         ctx.globalAlpha = Math.min(1, (t - .9) * 10);
         ctx.drawImage(image, (surface.width-side)/2, (surface.height-side)/2, side, side);
@@ -116,7 +117,7 @@ export default function ProgramHero({ program, title, summary, features }) {
       window.removeEventListener("scroll", scroll);
       motion.removeEventListener("change", layout);
     };
-  }, [program.id, title]);
+  }, [features, title]);
 
   return (
     <section ref={section} className="motion-safe:h-[calc(190svh_-_var(--bar-height))]">
