@@ -69,28 +69,32 @@ export function BelowHeroSection({ setContactOpen }) {
       className="relative z-10 w-full flex flex-col m-0 p-0 bg-white box-border"
       aria-label="Hire Train Deploy Model"
     >
-      {/* 1. Big Marquee Banner (Right to Left with Side Opacity Fade) */}
-      <div className="relative w-full h-[140px] min-h-[140px] bg-white overflow-hidden flex items-center shadow-sm border-y border-slate-100 max-sm:h-[90px] max-sm:min-h-[90px]">
-        <div className="absolute inset-y-0 left-0 w-[15%] bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-[15%] bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-
-        <div className="flex w-max animate-[marquee-rtl_28s_linear_infinite] hover:[animation-play-state:paused]">
-          {[...Array(3)].map((_, rep) => (
-            <div key={rep} className="flex items-center shrink-0 gap-[48px] px-[24px]">
-              <span className="text-[#0b3470] font-['Poppins',Arial,sans-serif] text-[clamp(32px,5.2vw,72px)] font-extrabold tracking-[0.1em] uppercase leading-none whitespace-nowrap">
-                HIRE
-              </span>
-              <span className="text-[#70b62c] text-[clamp(36px,5.8vw,80px)] font-bold select-none whitespace-nowrap">•</span>
-              <span className="text-[#0b3470] font-['Poppins',Arial,sans-serif] text-[clamp(32px,5.2vw,72px)] font-extrabold tracking-[0.1em] uppercase leading-none whitespace-nowrap">
-                TRAIN
-              </span>
-              <span className="text-[#70b62c] text-[clamp(36px,5.8vw,80px)] font-bold select-none whitespace-nowrap">•</span>
-              <span className="text-[#0b3470] font-['Poppins',Arial,sans-serif] text-[clamp(32px,5.2vw,72px)] font-extrabold tracking-[0.1em] uppercase leading-none whitespace-nowrap">
-                DEPLOY
-              </span>
-              <span className="text-[#70b62c] text-[clamp(36px,5.8vw,80px)] font-bold select-none whitespace-nowrap">•</span>
-            </div>
-          ))}
+      {/* 1. Existing Standalone Banner */}
+      <div className="flex items-center justify-center w-full h-[110px] min-h-[110px] bg-white box-border px-[4vw] m-0 max-sm:h-[80px] max-sm:min-h-[80px] max-sm:px-[16px]">
+        <div className="flex items-center justify-center flex-nowrap whitespace-nowrap gap-[clamp(12px,2.2vw,28px)] text-center max-sm:gap-[8px]">
+          <span className="text-[#0b3470] font-['Poppins',Arial,sans-serif] text-[clamp(18px,2.4vw,32px)] font-bold tracking-[0.12em] uppercase leading-none whitespace-nowrap inline-block animate-[word-pulse_3.2s_ease-in-out_infinite] [animation-delay:calc(var(--i,0)*0.4s)] transition-all duration-250 cursor-default hover:-translate-y-[3px] hover:scale-[1.06] hover:drop-shadow-[0_4px_14px_rgba(11,52,112,0.25)] max-sm:text-[clamp(14px,4.5vw,20px)]" style={{ "--i": 0 }}>
+            HIRE
+          </span>
+          <span
+            className="text-[#70b62c] font-['Poppins',Arial,sans-serif] text-[clamp(20px,2.6vw,36px)] font-bold leading-none select-none whitespace-nowrap inline-block animate-[dot-glow_3.2s_ease-in-out_infinite] [animation-delay:calc(var(--i,0)*0.4s)] transition-all duration-250 hover:scale-[1.25] hover:rotate-90 hover:drop-shadow-[0_0_8px_rgba(112,182,44,0.7)] max-sm:text-[clamp(15px,4.8vw,22px)]"
+            aria-hidden="true"
+            style={{ "--i": 1 }}
+          >
+            •
+          </span>
+          <span className="text-[#0b3470] font-['Poppins',Arial,sans-serif] text-[clamp(18px,2.4vw,32px)] font-bold tracking-[0.12em] uppercase leading-none whitespace-nowrap inline-block animate-[word-pulse_3.2s_ease-in-out_infinite] [animation-delay:calc(var(--i,0)*0.4s)] transition-all duration-250 cursor-default hover:-translate-y-[3px] hover:scale-[1.06] hover:drop-shadow-[0_4px_14px_rgba(11,52,112,0.25)] max-sm:text-[clamp(14px,4.5vw,20px)]" style={{ "--i": 2 }}>
+            TRAIN
+          </span>
+          <span
+            className="text-[#70b62c] font-['Poppins',Arial,sans-serif] text-[clamp(20px,2.6vw,36px)] font-bold leading-none select-none whitespace-nowrap inline-block animate-[dot-glow_3.2s_ease-in-out_infinite] [animation-delay:calc(var(--i,0)*0.4s)] transition-all duration-250 hover:scale-[1.25] hover:rotate-90 hover:drop-shadow-[0_0_8px_rgba(112,182,44,0.7)] max-sm:text-[clamp(15px,4.8vw,22px)]"
+            aria-hidden="true"
+            style={{ "--i": 3 }}
+          >
+            •
+          </span>
+          <span className="text-[#0b3470] font-['Poppins',Arial,sans-serif] text-[clamp(18px,2.4vw,32px)] font-bold tracking-[0.12em] uppercase leading-none whitespace-nowrap inline-block animate-[word-pulse_3.2s_ease-in-out_infinite] [animation-delay:calc(var(--i,0)*0.4s)] transition-all duration-250 cursor-default hover:-translate-y-[3px] hover:scale-[1.06] hover:drop-shadow-[0_4px_14px_rgba(11,52,112,0.25)] max-sm:text-[clamp(14px,4.5vw,20px)]" style={{ "--i": 4 }}>
+            DEPLOY
+          </span>
         </div>
       </div>
 
