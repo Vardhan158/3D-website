@@ -1523,7 +1523,7 @@ function App() {
           >
             <nav className="journey-timeline bg-transparent [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden min-w-0 p-[10px_14px_12px] overflow-x-auto overflow-y-hidden max-w-[760px] mx-auto w-full" aria-label="Journey checkpoints">
               <div
-                className="journey-timeline__steps [--marker:36px] [--marker-inset:18px] [--step-padding:3px] relative grid grid-cols-[repeat(var(--step-count),_minmax(0,_1fr))] min-w-[calc(var(--step-count)_*_68px)] pt-[var(--marker-inset)]"
+                className="journey-timeline__steps [--marker:44px] [--marker-inset:22px] [--step-padding:4px] relative grid grid-cols-[repeat(var(--step-count),_minmax(0,_1fr))] min-w-[calc(var(--step-count)_*_82px)] pt-[var(--marker-inset)]"
                 style={{ "--step-count": timelineSteps.length }}
               >
                 <div className="journey-timeline__line -translate-y-1/2 [inset-inline:calc(50%/var(--step-count))] absolute top-[calc(var(--marker-inset)_+_var(--step-padding)_+_var(--marker)_/_2)] h-[5px] overflow-hidden rounded-[99px] bg-[#d4e0ee]" aria-hidden="true">
@@ -1536,7 +1536,7 @@ function App() {
                     <button
                       key={label}
                       type="button"
-                      className={`journey-timeline__step group/step justify-items-center content-start border-0 bg-transparent cursor-pointer transition-[background] duration-200 ease-[ease] hover:bg-[#0056b3]/4 focus-visible:outline-3 focus-visible:outline-[#0056b3] focus-visible:outline-offset-2 relative grid gap-[6px] min-h-[84px] min-w-[44px] p-[var(--step-padding)_6px] rounded-[12px]${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}`}
+                      className={`journey-timeline__step group/step justify-items-center content-start border-0 bg-transparent cursor-pointer transition-[background] duration-200 ease-[ease] hover:bg-[#0056b3]/4 focus-visible:outline-3 focus-visible:outline-[#0056b3] focus-visible:outline-offset-2 relative grid gap-[6px] min-h-[90px] min-w-[50px] p-[var(--step-padding)_6px] rounded-[12px]${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}`}
                       data-step-index={index}
                       aria-label={`Go to checkpoint ${index + 1}: ${label}`}
                       aria-current={isActive ? "step" : undefined}
@@ -1544,8 +1544,8 @@ function App() {
                         navigateRef.current?.(index - activeSceneIndex, true)
                       }
                     >
-                      <span className="journey-timeline__icon relative grid size-[var(--marker)] scale-[0.66] place-items-center rounded-full bg-[#e2e8f0] text-[#475569] motion-safe:transition-[scale,translate,background-color,box-shadow,color] motion-safe:duration-300 ease-out group-[.is-done]/step:text-white group-[.is-done]/step:bg-[#0056b3] group-[.is-active]/step:-translate-y-2 group-[.is-active]/step:scale-110 group-[.is-active]/step:text-white group-[.is-active]/step:bg-[#08245c] group-[.is-active]/step:shadow-[0_0_0_4px_#ffffff80]">
-                        <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
+                      <span className="journey-timeline__icon relative grid size-[var(--marker)] scale-95 place-items-center rounded-full bg-[#e2e8f0] text-[#475569] motion-safe:transition-[scale,translate,background-color,box-shadow,color] motion-safe:duration-300 ease-out group-[.is-done]/step:text-white group-[.is-done]/step:bg-[#0056b3] group-[.is-active]/step:-translate-y-2.5 group-[.is-active]/step:scale-120 group-[.is-active]/step:text-white group-[.is-active]/step:bg-[#08245c] group-[.is-active]/step:shadow-[0_0_0_5px_#ffffff80]">
+                        <Icon size={22} strokeWidth={1.9} aria-hidden="true" />
                       </span>
                       <span className="journey-timeline__label invisible group-[.is-active]/step:visible -translate-y-1 text-white text-[clamp(12px,0.85vw,14px)] leading-[1.2] text-balance [text-shadow:0_1px_4px_#061930,0_0_8px_#061930] text-center">
                         <span className="journey-timeline__label-full [@media(max-width:1535px)]:hidden">
