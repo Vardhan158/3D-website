@@ -1,4 +1,5 @@
 import { PresenceSection } from "./components/PresenceSection";
+import { SiteFooter } from "./components/SiteFooter";
 import { globalPresence } from "./content/global";
 import InteractiveGlobe from "./InteractiveGlobe";
 import CompanyGroup from "./CompanyGroup";
@@ -1714,6 +1715,7 @@ function App() {
       <FeaturedDeploymentsSection />
       <DeploymentPartnersSection />
       <PresenceSection />
+      <SiteFooter />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { SiteFooter } from "./components/SiteFooter";
 import ProgramHero from "./components/ProgramHero";
 import { useRef, useState } from "react";
 import { ArrowUpRight, ArrowRight, CodeXml, Globe, Database, Cloud, Coffee, Layers, Network, Brain, Eye, Bot, Shield, Zap, ChartColumn, Users, Rocket, Briefcase, ListChecks, Workflow, Check, ChevronDown } from "lucide-react";
@@ -235,30 +236,6 @@ function ProgramDetail({ program }) {
   );
 }
 
-function ProgramFooter() {
-  return (
-    <footer className="grow bg-[#092957] px-6 py-12 text-sm leading-7 text-white">
-      <div className="mx-auto grid max-w-[1200px] gap-9 md:grid-cols-3">
-        <div>
-          <a href="/"><img className="mb-4 w-32 rounded-lg bg-white" src="/images/logo-kgs-transparent.png" alt="KGS home" /></a>
-          <div>Kaizentrix Global Solutions</div>
-          <a href="https://skillmeter.kaizentrixglobal.com" className="text-green-300 hover:underline">Student Portal ↗</a>
-        </div>
-        <nav aria-label="Stream resources" className="flex flex-col items-start gap-2">
-          <h2 className="uppercase text-green-300">Stream resources</h2>
-          {extras.map(item => <a key={item.id} className="hover:underline" href={"?program=" + item.id}>{item.name} ↗</a>)}
-        </nav>
-        <address className="flex flex-col gap-2 font-normal not-italic">
-          <h2 className="font-semibold text-green-300 uppercase">Contact KGS</h2>
-          <a className="hover:underline" href={globalPresence.mapUrl}>{globalPresence.address}</a>
-          <a href="tel:+919187980031">+91 91879 80031</a>
-          <a className="wrap-anywhere" href="mailto:enquiry@kaizentrixglobal.com">enquiry@kaizentrixglobal.com</a>
-        </address>
-      </div>
-    </footer>
-  );
-}
-
 export default function Programs() {
   const [menuOpen, setMenuOpen] = useState(false);
   const contact = useRef(null);
@@ -279,7 +256,7 @@ export default function Programs() {
           <form method="dialog"><button className={action}>Close</button></form>
         </dialog>
       </main>
-      <ProgramFooter />
+      <SiteFooter />
     </div>
   );
 }
