@@ -118,7 +118,12 @@ const features = {
     [Network, "Microservices", "microservices.svg"],
     [Cloud, "Cloud", "googlecloud.svg"],
   ],
-  "ai-ml": [[Brain,"Machine learning"],[Eye,"Vision"],[Bot,"AI agents"],[Shield,"AI security"]],
+  "ai-ml": [
+    [Brain, "Machine learning", "machine-learning.svg"],
+    [Eye, "Vision", "computer-vision.svg"],
+    [Bot, "AI agents", "ai-agents.svg"],
+    [Shield, "AI security", "ai-security.svg"],
+  ],
   data: [[Database,"SQL"],[Network,"Kafka"],[Zap,"Spark"],[ChartColumn,"Power BI"]],
   cwdp: [[Users,"KGS teams"],[CodeXml,"Engineering"],[Layers,"Projects"],[Rocket,"Deployment"]],
   csap: [[Briefcase,"Experience"],[Zap,"Immersion"],[ListChecks,"Readiness"],[Rocket,"Deployment"]],
