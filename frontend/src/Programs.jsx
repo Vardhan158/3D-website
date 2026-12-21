@@ -130,7 +130,12 @@ const features = {
     [Zap, "Spark", "apachespark.svg"],
     [ChartColumn, "Power BI", "powerbi.svg"],
   ],
-  cwdp: [[Users,"KGS teams"],[CodeXml,"Engineering"],[Layers,"Projects"],[Rocket,"Deployment"]],
+  cwdp: [
+    [Users, "KGS teams", "kgs-teams.svg"],
+    [CodeXml, "Engineering", "cwdp-engineering.svg"],
+    [Layers, "Projects", "cwdp-projects.svg"],
+    [Rocket, "Deployment", "cwdp-deployment.svg"],
+  ],
   csap: [[Briefcase,"Experience"],[Zap,"Immersion"],[ListChecks,"Readiness"],[Rocket,"Deployment"]],
 };
 
