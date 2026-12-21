@@ -112,7 +112,12 @@ const features = {
     [Database, "SQL", "mysql.svg"],
     [Cloud, "Cloud", "googlecloud.svg"],
   ],
-  java: [[Coffee,"Java"],[Layers,"Spring Boot"],[Network,"Microservices"],[Cloud,"Cloud"]],
+  java: [
+    [Coffee, "Java", "java-original.svg"],
+    [Layers, "Spring Boot", "spring-boot.svg"],
+    [Network, "Microservices", "microservices.svg"],
+    [Cloud, "Cloud", "googlecloud.svg"],
+  ],
   "ai-ml": [[Brain,"Machine learning"],[Eye,"Vision"],[Bot,"AI agents"],[Shield,"AI security"]],
   data: [[Database,"SQL"],[Network,"Kafka"],[Zap,"Spark"],[ChartColumn,"Power BI"]],
   cwdp: [[Users,"KGS teams"],[CodeXml,"Engineering"],[Layers,"Projects"],[Rocket,"Deployment"]],
