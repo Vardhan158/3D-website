@@ -1159,7 +1159,7 @@ function App() {
                   <h3>
                     KGS TechTalk Friday
                     <br />
-                    <em>&mdash; Insights from Industry</em>
+                    <em>Insights from Industry</em>
                   </h3>
                   <span className="culture-event-card__link">
                     A place to learn from each other <b>↗</b>

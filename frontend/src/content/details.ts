@@ -44,13 +44,13 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
         text: "Group of companies:",
         children: [
           {
-            text: "InfyStrat — IT Services & Solutions (South Africa): Digital & Technology Services · Global Delivery & Consulting · Business & IT Solutions",
+            text: "InfyStrat: IT Services & Solutions (South Africa): Digital & Technology Services · Global Delivery & Consulting · Business & IT Solutions",
           },
           {
-            text: "StratNex — IT Services & Solutions (India): IT Services & Managed Services · Cloud, Infrastructure & Security · Application Development & Support",
+            text: "StratNex: IT Services & Solutions (India): IT Services & Managed Services · Cloud, Infrastructure & Security · Application Development & Support",
           },
           {
-            text: "GTV Power Pvt. Ltd. — Power & Energy Business: power infrastructure and data centre solutions, 17+ years across India",
+            text: "GTV Power Pvt. Ltd.: Power & Energy Business: power infrastructure and data centre solutions, 17+ years across India",
           },
         ],
       },
@@ -72,7 +72,7 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
         text: "Top job roles we hire: Forward Deployed Engineer (FDE) · Full Stack Developer (Python / Java) · AI Integration Engineer · Cloud & DevOps Engineer · Data Engineer · Software Engineer · AI/ML Engineer · Applied AI Engineer · + many more roles",
       },
       {
-        text: "CWDP — Corporate Workforce Development Program (Structured Development Pathway): a high-intensity, project-immersive engagement to build enterprise engineering capabilities within KGS.",
+        text: "CWDP: Corporate Workforce Development Program (Structured Development Pathway): a high-intensity, project-immersive engagement to build enterprise engineering capabilities within KGS.",
         children: [
           {
             text: "Integrated with KGS Engineering Teams",
@@ -89,7 +89,7 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
         ],
       },
       {
-        text: "CSAP — Corporate Skill Accelerator Program (Intensive Career Accelerator): a focused acceleration engagement for KGS-hired talent with prior internship or project experience to enhance delivery readiness.",
+        text: "CSAP: Corporate Skill Accelerator Program (Intensive Career Accelerator): a focused acceleration engagement for KGS-hired talent with prior internship or project experience to enhance delivery readiness.",
         children: [
           {
             text: "Accelerated Project Immersion",
@@ -109,16 +109,16 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
         text: "Our active products:",
         children: [
           {
-            text: "WareHub 360 — Inventory and Warehouse Automation — https://warehub360.kaizentrixglobal.com",
+            text: "WareHub 360: Inventory and Warehouse Automation https://warehub360.kaizentrixglobal.com",
           },
           {
-            text: "Kaizen Care — Teleconsultation, Doctor & Patient Management — https://kaizencare.kaizentrixglobal.com",
+            text: "Kaizen Care: Teleconsultation, Doctor & Patient Management https://kaizencare.kaizentrixglobal.com",
           },
           {
-            text: "Kaizen Defense — Cloud Protection and Cybersecurity — https://kaizendefense.kaizentrixglobal.com",
+            text: "Kaizen Defense: Cloud Protection and Cybersecurity https://kaizendefense.kaizentrixglobal.com",
           },
           {
-            text: "Kaizen AI Gateway — Centralized AI Model Integration — https://kaizenaigateway.kaizentrixglobal.com",
+            text: "Kaizen AI Gateway: Centralized AI Model Integration https://kaizenaigateway.kaizentrixglobal.com",
           },
           {
             text: "And many more products…",
@@ -273,34 +273,34 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
         text: "Look Ready. Sound Ready. Meet Ready. Work Ready. Grow Ready.",
       },
       {
-        text: "A. Body Language — 7-second walk-in: posture, handshake, eye contact, real smile.",
+        text: "A. Body Language: 7-second walk-in: posture, handshake, eye contact, real smile.",
       },
       {
-        text: "B. Wardrobe Engineering — 5 pieces, 15 looks: formal vs casual, fit, grooming, rain-ready.",
+        text: "B. Wardrobe Engineering: 5 pieces, 15 looks: formal vs casual, fit, grooming, rain-ready.",
       },
       {
-        text: 'C. Clear Talk & Email — speak clearly, write simple emails, say "No" politely, use Teams properly.',
+        text: 'C. Clear Talk & Email: speak clearly, write simple emails, say "No" politely, use Teams properly.',
       },
       {
-        text: "D. Outlook & Teams Setup — profile, signature, Out of Office, status and notifications.",
+        text: "D. Outlook & Teams Setup: profile, signature, Out of Office, status and notifications.",
       },
       {
-        text: "E. Zoom & Teams Meetings — schedule, agenda, audio check, raise hand, breakouts.",
+        text: "E. Zoom & Teams Meetings: schedule, agenda, audio check, raise hand, breakouts.",
       },
       {
-        text: "F. Looking Good on Camera — eye-level frame, light, right colours, 1-minute update.",
+        text: "F. Looking Good on Camera: eye-level frame, light, right colours, 1-minute update.",
       },
       {
-        text: "G. Communities & Network — Teams channels, LinkedIn profile, Bengaluru meetups.",
+        text: "G. Communities & Network: Teams channels, LinkedIn profile, Bengaluru meetups.",
       },
       {
-        text: "H. Stay Safe Online — spot phishing and fake offers, use MFA, never share OTPs.",
+        text: "H. Stay Safe Online: spot phishing and fake offers, use MFA, never share OTPs.",
       },
       {
-        text: "Office Life & Financial Planning Nobody Teaches — CTC vs in-hand, taxation, PF, probation, leave, timesheets, desk manners.",
+        text: "Office Life & Financial Planning Nobody Teaches: CTC vs in-hand, taxation, PF, probation, leave, timesheets, desk manners.",
       },
       {
-        text: "Resume Writing & Personal Branding for Your Deployment — Resume Building & ATS Optimization · LinkedIn Profile Optimization · Professional Profile Development · Professional Networking & Visibility · Personal Branding & Career Identity · Career Portfolio & Interview Readiness.",
+        text: "Resume Writing & Personal Branding for Your Deployment: Resume Building & ATS Optimization · LinkedIn Profile Optimization · Professional Profile Development · Professional Networking & Visibility · Personal Branding & Career Identity · Career Portfolio & Interview Readiness.",
       },
     ],
   },
@@ -308,28 +308,28 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
     title: "KGS TechTalk Friday & Life at KGS",
     items: [
       {
-        text: "KGS TechTalk Friday — Insights from Industry: monthly expert-led technology sessions.",
+        text: "KGS TechTalk Friday Insights from Industry: monthly expert-led technology sessions.",
       },
       {
         text: "Speakers:",
         children: [
           {
-            text: "Vivek Sridhar — Chief Technology Officer, Microsoft for Startups",
+            text: "Vivek Sridhar: Chief Technology Officer, Microsoft for Startups",
           },
           {
-            text: "Emmanuel R Williams — Director – Architecture, American Express",
+            text: "Emmanuel R Williams: Director – Architecture, American Express",
           },
           {
-            text: "Geo Joseph — Partner Sales Account Manager, Red Hat",
+            text: "Geo Joseph: Partner Sales Account Manager, Red Hat",
           },
           {
-            text: "Amith Ajith — Senior Manager, Datacenter & Cloud, AB InBev",
+            text: "Amith Ajith: Senior Manager, Datacenter & Cloud, AB InBev",
           },
           {
-            text: "Tapas Paul — Senior Engineering Manager, A.P. Moller – Maersk",
+            text: "Tapas Paul: Senior Engineering Manager, A.P. Moller – Maersk",
           },
           {
-            text: "Praveen Balasundar — Founder & Director, Finwisdemy",
+            text: "Praveen Balasundar: Founder & Director, Finwisdemy",
           },
           {
             text: "+ many more experts",

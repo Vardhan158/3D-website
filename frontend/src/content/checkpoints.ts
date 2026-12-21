@@ -47,7 +47,7 @@ export const checkpoints: CheckpointCaption[] = [
     durationSeconds: 5,
     technologies: ["python", "django", "react", "docker"],
     title: "Stream 1: Python Full Stack",
-    headline: "Stream 1 — Python",
+    headline: "Stream 1: Python",
     headlineEm: "Full Stack",
     caption:
       "Build a web app that takes a customer request from a React form to a Django service.",
@@ -58,7 +58,7 @@ export const checkpoints: CheckpointCaption[] = [
     durationSeconds: 5,
     technologies: ["java", "springboot", "react", "docker"],
     title: "Stream 2: Java Full Stack",
-    headline: "Stream 2 — Java",
+    headline: "Stream 2: Java",
     headlineEm: "Microservices",
     caption:
       "Split an application into services so teams can release updates independently.",
@@ -69,7 +69,7 @@ export const checkpoints: CheckpointCaption[] = [
     durationSeconds: 5,
     technologies: ["python", "pytorch", "langchain", "rag"],
     title: "Stream 3: AI & ML",
-    headline: "Stream 3 — Artificial",
+    headline: "Stream 3: Artificial",
     headlineEm: "Intelligence & ML",
     caption:
       "Build an assistant that finds answers in company documents and shows where they came from.",
@@ -80,7 +80,7 @@ export const checkpoints: CheckpointCaption[] = [
     durationSeconds: 5,
     technologies: ["python", "kafka", "spark", "airflow"],
     title: "Stream 4: Data Engineering",
-    headline: "Stream 4 — Data",
+    headline: "Stream 4: Data",
     headlineEm: "Pipelines & Analytics",
     caption:
       "Collect live events with Kafka and process them with Spark to produce reliable reports.",
