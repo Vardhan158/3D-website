@@ -106,7 +106,12 @@ function Catalog() {
 }
 
 const features = {
-  python: [[CodeXml,"Python"],[Globe,"Django"],[Database,"SQL"],[Cloud,"Cloud"]],
+  python: [
+    [CodeXml, "Python", "python-logo-notext.png"],
+    [Globe, "Django", "django.svg"],
+    [Database, "SQL", "mysql.svg"],
+    [Cloud, "Cloud", "googlecloud.svg"],
+  ],
   java: [[Coffee,"Java"],[Layers,"Spring Boot"],[Network,"Microservices"],[Cloud,"Cloud"]],
   "ai-ml": [[Brain,"Machine learning"],[Eye,"Vision"],[Bot,"AI agents"],[Shield,"AI security"]],
   data: [[Database,"SQL"],[Network,"Kafka"],[Zap,"Spark"],[ChartColumn,"Power BI"]],

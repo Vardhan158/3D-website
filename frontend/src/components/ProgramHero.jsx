@@ -127,8 +127,8 @@ export default function ProgramHero({ program, title, summary, features }) {
           <Symbol ref={icon} aria-hidden="true" size={256} strokeWidth={1.6} className="hidden" />
         </div>
         <div className="grid w-full max-w-3xl grid-cols-4 divide-x divide-white/25">
-          {features.map(([Icon,label]) => <div key={label} className="flex flex-col items-center gap-2 px-1 text-[10px] sm:text-sm">
-            {label === "Python" ? <img src={"/images/" + program.logo} alt="" className="size-6 sm:size-8"/> :
+          {features.map(([Icon,label,logo]) => <div key={label} className="flex flex-col items-center gap-2 px-1 text-[10px] sm:text-sm">
+            {logo ? <img src={"/images/" + logo} alt="" className="size-10 rounded-xl bg-white object-contain p-1.5 sm:size-12 sm:p-2"/> :
               <Icon className="size-6 text-cyan-300 sm:size-8" aria-hidden="true"/>}{label}
           </div>)}
         </div>
