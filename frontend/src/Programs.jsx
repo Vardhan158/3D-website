@@ -124,7 +124,12 @@ const features = {
     [Bot, "AI agents", "ai-agents.svg"],
     [Shield, "AI security", "ai-security.svg"],
   ],
-  data: [[Database,"SQL"],[Network,"Kafka"],[Zap,"Spark"],[ChartColumn,"Power BI"]],
+  data: [
+    [Database, "SQL", "sql-database.svg"],
+    [Network, "Kafka", "apachekafka.svg"],
+    [Zap, "Spark", "apachespark.svg"],
+    [ChartColumn, "Power BI", "powerbi.svg"],
+  ],
   cwdp: [[Users,"KGS teams"],[CodeXml,"Engineering"],[Layers,"Projects"],[Rocket,"Deployment"]],
   csap: [[Briefcase,"Experience"],[Zap,"Immersion"],[ListChecks,"Readiness"],[Rocket,"Deployment"]],
 };
