@@ -1,3 +1,5 @@
+import React from "react";
+
 const partners = [
   "Cognizant",
   "Capgemini",
@@ -62,24 +64,55 @@ const companies = partners.flatMap((name, index) =>
   index < clients.length ? [name, clients[index]] : [name]
 );
 
-function LogoGrid() {
+function MarqueeRow({ items, speed }) {
   return (
-    <div className="mt-7 overflow-x-auto pb-3" role="region" aria-label="Partner networks and clients" tabIndex={0}>
-      <ul className="grid grid-flow-col grid-rows-3 auto-cols-[max(92px,calc(10%_-_9px))] gap-[10px]">
-        {companies.map(name => {
+    <div className="relative w-full overflow-hidden py-1.5 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+      <div
+        className="flex gap-2.5 w-max animate-[marquee-rtl_var(--speed)_linear_infinite] hover:[animation-play-state:paused]"
+        style={{ "--speed": speed }}
+      >
+        {[...items, ...items, ...items].map((name, index) => {
           const slug = name.toLowerCase().replaceAll(" ", "-").replaceAll(".", "");
           return (
-            <li key={name} className="grid h-16 min-w-0 place-items-center rounded-lg border border-slate-200 bg-white px-1.5">
+            <div
+              key={`${name}-${index}`}
+              className="grid h-16 w-[120px] sm:w-[140px] shrink-0 place-items-center rounded-lg border border-slate-200 bg-white px-2 shadow-sm"
+            >
               <img
                 src={`/images/partners/${slug}.png`}
                 alt={name}
                 loading="lazy"
-                className="h-10 w-full min-w-0 object-contain"
+                className="h-10 w-full object-contain"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                  if (e.currentTarget.nextSibling) {
+                    e.currentTarget.nextSibling.style.display = "block";
+                  }
+                }}
               />
-            </li>
+              <span className="hidden text-xs font-semibold text-[#0b3470] text-center truncate w-full">
+                {name}
+              </span>
+            </div>
           );
         })}
-      </ul>
+      </div>
+    </div>
+  );
+}
+
+function LogoGrid() {
+  const totalItems = companies.length;
+  const rowSize = Math.ceil(totalItems / 3);
+  const row1 = companies.slice(0, rowSize);
+  const row2 = companies.slice(rowSize, rowSize * 2);
+  const row3 = companies.slice(rowSize * 2);
+
+  return (
+    <div className="mt-7 flex flex-col gap-2.5 overflow-hidden" role="region" aria-label="Partner networks and clients">
+      <MarqueeRow items={row1} speed="38s" />
+      <MarqueeRow items={row2} speed="46s" />
+      <MarqueeRow items={row3} speed="42s" />
     </div>
   );
 }
