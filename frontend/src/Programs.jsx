@@ -70,7 +70,7 @@ function Catalog() {
   return (
     <section className="mx-auto max-w-[1240px] px-5 pt-12 pb-14 lg:pt-20">
       <h1 className="mb-9 flex items-center justify-center gap-5 text-3xl uppercase sm:text-[42px] before:h-px before:w-24 before:bg-[#0056b3] after:h-px after:w-24 after:bg-[#0056b3]">
-        <span><span className="text-[#0056b3]">Pro</span>grams</span>
+        <span><span className="text-[#0056b3]">Str</span>eams</span>
       </h1>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {programs.map(({ id, name, logo, page }, index) => (
@@ -120,7 +120,7 @@ function ProgramDetail({ program }) {
   const stream = streams.find(([number]) => number === page);
   if (!stream && !pathway) {
     return <section className={sectionStyle}>
-      <a href="/programs/" className="mb-6 inline-flex items-center gap-2"><ArrowLeft size={16}/> All programs</a>
+      <a href="/programs/" className="mb-6 inline-flex items-center gap-2"><ArrowLeft size={16}/> All streams</a>
       <h1 className={heading}>{name}</h1>
       <p>{summary}</p>
       <Topics items={page === 8 ? items.slice(2) : items[1].children.filter(item => item.text.includes(": "))} />
@@ -156,7 +156,7 @@ function ProgramDetail({ program }) {
           <article className="rounded-2xl border border-blue-100 p-6 shadow-sm">
             <h2 className={heading}>{title}</h2>
             <p>{overview[id]}</p>
-            <h3 className="mt-7 mb-4 border-l-4 border-[#65b32e] pl-3 text-xl">{stream ? "Project roles" : "Program highlights"}</h3>
+            <h3 className="mt-7 mb-4 border-l-4 border-[#65b32e] pl-3 text-xl">{stream ? "Project roles" : "Pathway highlights"}</h3>
             <ul className="grid gap-4 text-sm sm:grid-cols-2">
               {highlights.map(label => <li key={label} className="flex gap-2"><Check className="size-5 shrink-0 text-green-600"/>{label}</li>)}
             </ul>
@@ -211,9 +211,9 @@ function ProgramFooter() {
           <div>Kaizentrix Global Solutions</div>
           <a href="https://skillmeter.kaizentrixglobal.com" className="text-green-300 hover:underline">Student Portal ↗</a>
         </div>
-        <nav aria-label="Program resources" className="flex flex-col items-start gap-2">
-          <h2 className="uppercase text-green-300">Program resources</h2>
-          <a href="/programs/" className="hover:underline">All programs</a>
+        <nav aria-label="Stream resources" className="flex flex-col items-start gap-2">
+          <h2 className="uppercase text-green-300">Stream resources</h2>
+          <a href="/programs/" className="hover:underline">All streams</a>
           {extras.map(item => <a key={item.id} className="hover:underline" href={"?program=" + item.id}>{item.name} ↗</a>)}
         </nav>
         <address className="flex flex-col gap-2 font-normal not-italic">
