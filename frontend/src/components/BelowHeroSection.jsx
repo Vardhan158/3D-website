@@ -111,10 +111,10 @@ export function BelowHeroSection({ setContactOpen }) {
 
         <div className="relative z-[5] w-full max-w-[1100px] mx-auto flex flex-col items-center text-center">
           <h2 className="text-white font-['Poppins',Arial,sans-serif] text-[clamp(32px,4.2vw,56px)] font-extrabold leading-[1.15] text-center m-0 mb-[16px] tracking-[-0.02em]">
-            Don't hire for potential.
+            Hire Smarter. Train Better.
             <br />
             <span className="text-[#70bf44]">
-              Deploy proven talent.
+              Deploy Faster.
             </span>
           </h2>
           <p className="text-white/90 font-['Poppins',Arial,sans-serif] text-[clamp(14px,1.25vw,18px)] font-normal max-w-[720px] mx-auto mb-[38px] leading-[1.5]">
