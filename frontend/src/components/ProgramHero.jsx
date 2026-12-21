@@ -57,6 +57,12 @@ export default function ProgramHero({ program, title, summary, features }) {
         ctx.fillStyle = color;
         ctx.fillRect(x + (u-x)*t + dx*spread, y + (v-y)*t + dy*spread, step*.94, step*.94);
       }
+      if (program.id === "python" && t > .9) {
+        const side = Math.min(surface.width, surface.height) * .91;
+        ctx.globalAlpha = Math.min(1, (t - .9) * 10);
+        ctx.drawImage(image, (surface.width-side)/2, (surface.height-side)/2, side, side);
+        ctx.globalAlpha = 1;
+      }
     }
 
     function scroll() {
@@ -122,7 +128,8 @@ export default function ProgramHero({ program, title, summary, features }) {
         </div>
         <div className="grid w-full max-w-3xl grid-cols-4 divide-x divide-white/25">
           {features.map(([Icon,label]) => <div key={label} className="flex flex-col items-center gap-2 px-1 text-[10px] sm:text-sm">
-            <Icon className="size-6 text-cyan-300 sm:size-8" aria-hidden="true"/>{label}
+            {label === "Python" ? <img src={"/images/" + program.logo} alt="" className="size-6 sm:size-8"/> :
+              <Icon className="size-6 text-cyan-300 sm:size-8" aria-hidden="true"/>}{label}
           </div>)}
         </div>
         <div className="max-w-3xl text-sm text-balance sm:text-xl">{summary}</div>

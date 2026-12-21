@@ -173,7 +173,11 @@ function ProgramDetail({ program }) {
               <div className="grid grid-cols-3 gap-3 text-center text-xs">
                 {stream ? tools.map((label,i) => {
                   const Icon = toolIcons[i];
-                  return <div key={label} className="wrap-anywhere"><Icon className="mx-auto mb-2 size-10 rounded-lg bg-blue-50 p-2 text-[#0056b3]"/>{label}</div>;
+                  return <div key={label} className="wrap-anywhere">
+                    {label === "Python" ? <img src="/images/python-logo-notext.png" alt="" className="mx-auto mb-2 size-10 rounded-lg bg-blue-50 p-2"/> :
+                      <Icon className="mx-auto mb-2 size-10 rounded-lg bg-blue-50 p-2 text-[#0056b3]"/>}
+                    {label}
+                  </div>;
                 }) : programs.map(item => <a key={item.id} href={"?program="+item.id}><img src={"/images/"+item.logo} alt="" className="mx-auto mb-2 size-10 object-contain"/>{item.name}</a>)}
               </div>
             </div>
