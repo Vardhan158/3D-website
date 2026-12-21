@@ -1,5 +1,6 @@
+import ProgramHero from "./components/ProgramHero";
 import { useRef, useState } from "react";
-import { ArrowUpRight, ArrowRight, ArrowLeft } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ArrowLeft, CodeXml, Globe, Database, Cloud, Coffee, Layers, Network, Brain, Eye, Bot, Shield, Zap, ChartColumn, Users, Rocket, Briefcase, ListChecks, Workflow, Check, ChevronDown } from "lucide-react";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/600.css";
 import "./index.css";
@@ -104,33 +105,98 @@ function Catalog() {
   );
 }
 
+const features = {
+  python: [[CodeXml,"Python"],[Globe,"Django"],[Database,"SQL"],[Cloud,"Cloud"]],
+  java: [[Coffee,"Java"],[Layers,"Spring Boot"],[Network,"Microservices"],[Cloud,"Cloud"]],
+  "ai-ml": [[Brain,"Machine learning"],[Eye,"Vision"],[Bot,"AI agents"],[Shield,"AI security"]],
+  data: [[Database,"SQL"],[Network,"Kafka"],[Zap,"Spark"],[ChartColumn,"Power BI"]],
+  cwdp: [[Users,"KGS teams"],[CodeXml,"Engineering"],[Layers,"Projects"],[Rocket,"Deployment"]],
+  csap: [[Briefcase,"Experience"],[Zap,"Immersion"],[ListChecks,"Readiness"],[Rocket,"Deployment"]],
+};
+
 function ProgramDetail({ program }) {
-  const { page, pathway, name, summary } = program;
-  const { items, title } = guide[page];
+  const { page, pathway, name, summary, id } = program;
+  const { items } = guide[page];
   const stream = streams.find(([number]) => number === page);
-  const path = items[pathway];
-  const topics = stream ? items[1].children : page === 8 ? items.slice(2) :
-    page === 9 ? items[1].children.filter(item => item.text.includes(": ")) : [];
+  if (!stream && !pathway) {
+    return <section className={sectionStyle}>
+      <a href="/programs/" className="mb-6 inline-flex items-center gap-2"><ArrowLeft size={16}/> All programs</a>
+      <h1 className={heading}>{name}</h1>
+      <p>{summary}</p>
+      <Topics items={page === 8 ? items.slice(2) : items[1].children.filter(item => item.text.includes(": "))} />
+      <GuideLink page={page}/>
+    </section>;
+  }
+  const title = pathway ? name + " Program" : name;
+  const topics = stream ? items[1].children : items[pathway].children;
+  const roles = stream ? rolesFor(page) : [];
+  const highlights = stream ? roles : topics.map(item => item.text);
+  const tools = stream ? topics.map(item => item.text.split(": ")[1].split(", ")[0]) : [];
+  const overview = {
+    python: "Create the pages users interact with, store application data in MySQL and automate testing and deployment. Use tools such as Postman to check your APIs.",
+    java: "Connect a React application to Java services through REST APIs. Work with JDBC and MySQL, then package and deploy services with Docker and Kubernetes.",
+    "ai-ml": "Prepare data, compare model performance and build applications with computer vision or language models. Learn how to monitor models and test AI safeguards.",
+    data: "Write Python and SQL queries, set up ingestion from APIs and event streams, and load data into a warehouse. Build reports with Power BI or Tableau.",
+    cwdp: "Work alongside KGS engineering teams on enterprise projects. Follow a project from planning through implementation and delivery.",
+    csap: "KGS hires with prior internship or project experience join an accelerated track focused on applying their skills to delivery work.",
+  };
+  const toolIcons = [CodeXml, Network, Database, Layers, Cloud, Workflow, Bot];
+  const stats = stream ? [[page-3,"Stream"],[topics.length,"Skill areas"],[roles.length,"Project roles"],[15,"Days of deployment prep"]] :
+    [[id.toUpperCase(),"Pathway"],[4,"Technical streams"],[15,"Days of deployment prep"],[2,"Project settings"]];
   return (
     <>
-      <section className="bg-linear-to-br from-[#092957] to-[#0056b3] px-5 py-14 text-center text-white sm:py-20">
-        <a href="/programs/" className="inline-flex items-center gap-2 text-sm hover:underline"><ArrowLeft size={16} /> All programs</a>
-        <h1 className="mx-auto my-6 max-w-4xl text-3xl text-balance sm:text-5xl">
-          {stream ? title.split(" (Stream")[0] : pathway ? name + " Program (" + program.id.toUpperCase() + ")" : name}
-        </h1>
-        <div className="mx-auto max-w-2xl font-normal leading-7">{summary || stream[2]}</div>
-      </section>
-      <section className={sectionStyle}>
-        <h2 className={heading}>{stream ? "Skills and technologies" : pathway ? "Program highlights" : page === 8 ? "Deployment preparation" : "Industry speakers"}</h2>
-        {pathway ? <>
-          <p>Interview · Hire · Train · Deploy</p>
-          <ul className="mt-5 ml-5 list-disc space-y-2 marker:text-[#579b28]">{path.children.map(item => <li key={item.text}>{item.text}</li>)}</ul>
-        </> : <Topics items={topics} />}
-        {stream && <>
-          <h2 className={heading + " mt-10"}>Project roles</h2>
-          <ul className="flex flex-wrap gap-2">{rolesFor(page).map(role => <li className="rounded-lg bg-[#f1f7ff] px-3 py-1.5 text-sm" key={role}>{role}</li>)}</ul>
-        </>}
-        <GuideLink page={page} />
+      <ProgramHero program={program} title={title} summary={summary || stream[2]} features={features[id]} />
+      <section id="overview" className={sectionStyle}>
+        <div className="mb-9 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {stats.map(([value,label]) => <div key={label} className="rounded-xl border border-blue-100 px-2 py-5 text-center text-sm shadow-sm">
+            <div className="text-2xl text-[#0056b3]">{value}</div>{label}
+          </div>)}
+        </div>
+        <div className="grid items-start gap-6 lg:grid-cols-[1.7fr_1fr]">
+          <article className="rounded-2xl border border-blue-100 p-6 shadow-sm">
+            <h2 className={heading}>{title}</h2>
+            <p>{overview[id]}</p>
+            <h3 className="mt-7 mb-4 border-l-4 border-[#65b32e] pl-3 text-xl">{stream ? "Project roles" : "Program highlights"}</h3>
+            <ul className="grid gap-4 text-sm sm:grid-cols-2">
+              {highlights.map(label => <li key={label} className="flex gap-2"><Check className="size-5 shrink-0 text-green-600"/>{label}</li>)}
+            </ul>
+          </article>
+          <aside className="space-y-5">
+            <div className="rounded-2xl border border-blue-100 p-5 shadow-sm">
+              <h3 className="mb-4 text-lg">{stream ? "Skills covered" : "Hiring process"}</h3>
+              <div className="flex flex-wrap gap-2">
+                {(stream ? topics.map(item => item.text.split(": ")[0]) : ["Interview","Hire","Train","Deploy"]).map(label =>
+                  <span key={label} className="rounded-full bg-blue-50 px-3 py-1.5 text-xs text-[#0056b3]">{label}</span>)}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-blue-100 p-5 shadow-sm">
+              <h3 className="mb-4 text-lg">{stream ? "Technologies" : "Technical streams"}</h3>
+              <div className="grid grid-cols-3 gap-3 text-center text-xs">
+                {stream ? tools.map((label,i) => {
+                  const Icon = toolIcons[i];
+                  return <div key={label} className="wrap-anywhere"><Icon className="mx-auto mb-2 size-10 rounded-lg bg-blue-50 p-2 text-[#0056b3]"/>{label}</div>;
+                }) : programs.map(item => <a key={item.id} href={"?program="+item.id}><img src={"/images/"+item.logo} alt="" className="mx-auto mb-2 size-10 object-contain"/>{item.name}</a>)}
+              </div>
+            </div>
+          </aside>
+        </div>
+        <div className="mt-10 grid items-start gap-6 md:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 className="text-2xl">Industry Experience Guide</h2>
+            <GuideLink page={page}/>
+            <a className="mt-4 block w-fit rounded-lg bg-[#0056b3] px-5 py-3 text-sm text-white" href={"/programs/guide-"+page+".jpg"} download>Download guide page</a>
+          </div>
+          <details className="group rounded-xl border border-blue-100 p-5 shadow-md">
+            <summary className="flex cursor-pointer items-center justify-between gap-3 text-lg">
+              {stream ? "View complete curriculum" : "View pathway details"}<ChevronDown className="shrink-0 group-open:rotate-180"/>
+            </summary>
+            {stream ? <Topics items={topics}/> : <>
+              <p className="mt-4">{items[pathway].text} KGS assigns engineers to client or in-house projects.</p>
+              <a className="mt-4 block text-blue-700" href="?program=deployment">15 days to project deployment →</a>
+              <a className="mt-2 block text-blue-700" href="?program=techtalk">KGS TechTalk Friday →</a>
+            </>}
+          </details>
+        </div>
       </section>
     </>
   );
