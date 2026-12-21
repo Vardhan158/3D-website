@@ -1523,7 +1523,7 @@ function App() {
           >
             <nav className="journey-timeline bg-transparent [scrollbar-width:thin] [scrollbar-color:#97afca_transparent] min-w-0 p-[10px_14px_12px] overflow-x-auto overflow-y-hidden" aria-label="Journey checkpoints">
               <div
-                className="journey-timeline__steps [--marker:42px] [--marker-inset:24px] [--step-padding:4px] relative grid grid-cols-[repeat(var(--step-count),_minmax(0,_1fr))] min-w-[calc(var(--step-count)_*_92px)] pt-[var(--marker-inset)]"
+                className="journey-timeline__steps [--marker:36px] [--marker-inset:18px] [--step-padding:3px] relative grid grid-cols-[repeat(var(--step-count),_minmax(0,_1fr))] min-w-[calc(var(--step-count)_*_68px)] pt-[var(--marker-inset)]"
                 style={{ "--step-count": timelineSteps.length }}
               >
                 <div className="journey-timeline__line -translate-y-1/2 [inset-inline:calc(50%/var(--step-count))] absolute top-[calc(var(--marker-inset)_+_var(--step-padding)_+_var(--marker)_/_2)] h-[5px] overflow-hidden rounded-[99px] bg-[#d4e0ee]" aria-hidden="true">
