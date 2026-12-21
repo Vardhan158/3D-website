@@ -1521,7 +1521,7 @@ function App() {
             className="journey-controls [@media(max-width:768px)]:relative [@media(max-width:768px)]:inset-auto [@media(max-width:768px)]:order-3 [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:m-[8px_max(12px,env(safe-area-inset-right))_14px_max(12px,env(safe-area-inset-left))] bg-transparent absolute z-80 inset-[auto_2.5vw_0] h-[var(--navigation-space)] grid grid-cols-[minmax(0,_1fr)_auto] items-center gap-[clamp(12px,_1.5vw,_24px)] pb-[env(safe-area-inset-bottom,_0px)]"
             inert={detailsOpen || contactOpen}
           >
-            <nav className="journey-timeline bg-transparent [scrollbar-width:thin] [scrollbar-color:#97afca_transparent] min-w-0 p-[10px_14px_12px] overflow-x-auto overflow-y-hidden max-w-[760px] mx-auto w-full" aria-label="Journey checkpoints">
+            <nav className="journey-timeline bg-transparent [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden min-w-0 p-[10px_14px_12px] overflow-x-auto overflow-y-hidden max-w-[760px] mx-auto w-full" aria-label="Journey checkpoints">
               <div
                 className="journey-timeline__steps [--marker:36px] [--marker-inset:18px] [--step-padding:3px] relative grid grid-cols-[repeat(var(--step-count),_minmax(0,_1fr))] min-w-[calc(var(--step-count)_*_68px)] pt-[var(--marker-inset)]"
                 style={{ "--step-count": timelineSteps.length }}
