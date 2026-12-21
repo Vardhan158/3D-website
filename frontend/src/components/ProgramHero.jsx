@@ -3,6 +3,13 @@ import { BrainCircuit, BriefcaseBusiness, Coffee, Database, Rocket, CodeXml, Che
 
 const symbols = { python: CodeXml, java: Coffee, "ai-ml": BrainCircuit, data: Database, cwdp: BriefcaseBusiness, csap: Rocket };
 
+const backgrounds = {
+  python: "bg-[radial-gradient(ellipse_at_98%_85%,#916319,transparent_46%),radial-gradient(ellipse_at_0%_20%,#12649e,transparent_60%),linear-gradient(135deg,#081e40,#13264a)]",
+  java: "bg-[radial-gradient(ellipse_at_5%_90%,#b14125,transparent_50%),radial-gradient(ellipse_at_100%_5%,#245584,transparent_55%),linear-gradient(145deg,#351931,#171d42)]",
+  "ai-ml": "bg-[radial-gradient(ellipse_at_100%_80%,#057b80,transparent_48%),radial-gradient(ellipse_at_0%_15%,#6239ac,transparent_55%),linear-gradient(135deg,#211547,#19193f)]",
+  data: "bg-[radial-gradient(ellipse_at_0%_95%,#007771,transparent_54%),radial-gradient(ellipse_at_100%_15%,#154cb0,transparent_58%),linear-gradient(130deg,#082e40,#071d45)]",
+};
+
 // Sample the title and symbol once per layout. Scroll only interpolates the points.
 function sample(ctx, width, height, step) {
   const pixels = ctx.getImageData(0, 0, width, height).data;
@@ -121,7 +128,14 @@ export default function ProgramHero({ program, title, summary, features }) {
 
   return (
     <section ref={section} className="motion-safe:h-[calc(190svh_-_var(--bar-height))]">
-      <div className="sticky top-[var(--bar-height)] flex h-[calc(100svh_-_var(--bar-height))] flex-col items-center justify-evenly overflow-hidden bg-[radial-gradient(ellipse_at_50%_110%,#086795,#092957_50%,#041830)] px-4 text-center text-white max-[540px]:px-2">
+      <div className={`sticky top-[var(--bar-height)] isolate flex h-[calc(100svh_-_var(--bar-height))] flex-col items-center justify-evenly overflow-hidden px-4 text-center text-white max-[540px]:px-2 ${backgrounds[program.id] ?? "bg-[radial-gradient(ellipse_at_50%_110%,#086795,#092957_50%,#041830)]"}`}>
+        {backgrounds[program.id] && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            {["-rotate-8", "-rotate-6", "-rotate-4", "-rotate-2", "rotate-0", "rotate-2", "rotate-4", "rotate-6", "rotate-8"].map(angle => (
+              <div key={angle} className={`absolute -top-[70%] left-1/2 h-[155%] w-[140%] -translate-x-1/2 rounded-[50%] border border-white/10 ${angle}`} />
+            ))}
+          </div>
+        )}
         <div className="relative grid h-[36svh] w-full max-w-6xl place-items-center">
           <h1 className="text-3xl text-balance sm:text-5xl">{title}</h1>
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
