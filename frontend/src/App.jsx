@@ -40,12 +40,9 @@ import "./App.css";
 const HERO_IMAGE = "/images/graduate-journey-hero-corporate.webp";
 
 const navLabels = [
-  "HOME",
   "PROGRAMS",
   "ABOUT US",
-  "ONLINE-LEARNING",
   "SUCCESS STORIES",
-  "NEW BATCHES",
   "NEWS & INSIGHTS",
   "BLOGS",
 ];
@@ -900,7 +897,6 @@ function App() {
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}
           navLabels={navLabels}
-          setContactOpen={setContactOpen}
           detailsOpen={detailsOpen}
           contactOpen={contactOpen}
         />

@@ -5,7 +5,6 @@ export function Navbar({
   menuOpen,
   setMenuOpen,
   navLabels,
-  setContactOpen,
   detailsOpen,
   contactOpen,
 }) {
@@ -51,22 +50,7 @@ export function Navbar({
         ))}
       </nav>
 
-      {/* Action Buttons & Mobile Menu Toggle */}
-      <div className="flex items-center gap-2.5 sm:gap-3">
-        <span
-          className="text-xs sm:text-[13px] font-semibold text-white bg-[#064c9a] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-[#08245c] shadow-sm whitespace-nowrap"
-          onClick={() => setContactOpen(true)}
-        >
-          Contact us
-        </span>
-        <a
-          className="text-xs sm:text-[13px] font-semibold text-white bg-[#65b32e] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg no-underline inline-flex items-center gap-1 whitespace-nowrap transition-all duration-200 hover:bg-[#549824] shadow-sm"
-          href="https://skillmeter.kaizentrixglobal.com"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Student Portal <span aria-hidden="true">↗</span>
-        </a>
+      <div className="xl:hidden">
         <button
           type="button"
           className="site-toggle xl:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#102c56] flex items-center justify-center border-0 cursor-pointer transition-colors ml-1"
