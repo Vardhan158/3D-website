@@ -58,20 +58,23 @@ const clients = [
   "IAPPS",
 ];
 
-function LogoGrid({ title, names }) {
+const companies = partners.flatMap((name, index) =>
+  index < clients.length ? [name, clients[index]] : [name]
+);
+
+function LogoGrid() {
   return (
-    <div className="mt-9">
-      <h3 className="mb-5 text-lg text-[#0056b3]">{title}</h3>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-        {names.map(name => {
+    <div className="mt-7 overflow-x-auto pb-3" role="region" aria-label="Partner networks and clients" tabIndex={0}>
+      <ul className="grid grid-flow-col grid-rows-3 auto-cols-[minmax(92px,1fr)] gap-1.5 xl:auto-cols-fr">
+        {companies.map(name => {
           const slug = name.toLowerCase().replaceAll(" ", "-").replaceAll(".", "");
           return (
-            <li key={name} className="grid h-24 place-items-center rounded-xl border border-slate-200 bg-white px-5 shadow-sm sm:h-28">
+            <li key={name} className="grid h-16 min-w-0 place-items-center rounded-lg border border-slate-200 bg-white px-1.5">
               <img
                 src={`/images/partners/${slug}.png`}
                 alt={name}
                 loading="lazy"
-                className="h-14 w-full max-w-40 object-contain"
+                className="h-10 w-full min-w-0 object-contain"
               />
             </li>
           );
@@ -83,13 +86,12 @@ function LogoGrid({ title, names }) {
 
 export function DeploymentPartnersSection() {
   return (
-    <section aria-labelledby="partners-heading" className="relative z-10 w-full border-t border-slate-200 bg-[#f8fafc] px-[4vw] py-16">
-      <div className="mx-auto max-w-[1200px] text-center">
-        <h2 id="partners-heading" className="text-[clamp(28px,3.8vw,48px)] leading-[1.15] tracking-[0.06em] text-[#0b3470] uppercase">
+    <section aria-labelledby="partners-heading" className="relative z-10 w-full border-t border-slate-200 bg-[#f8fafc] px-[2vw] py-12">
+      <div className="mx-auto max-w-[1800px] text-center">
+        <h2 id="partners-heading" className="whitespace-nowrap text-[min(5.5vw,48px)] leading-[1.15] tracking-[0.04em] text-[#0b3470] uppercase">
           Our Deployment Partners
         </h2>
-        <LogoGrid title="Partner networks" names={partners} />
-        <LogoGrid title="Clients" names={clients} />
+        <LogoGrid />
       </div>
     </section>
   );
