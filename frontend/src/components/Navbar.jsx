@@ -11,7 +11,7 @@ export function Navbar({
 }) {
   return (
     <header
-      className="fixed inset-x-0 top-0 h-[var(--bar-height)] z-50 flex items-center justify-between px-4 sm:px-6 md:px-[2.5vw] bg-white/95 backdrop-blur-md shadow-[0_1px_12px_rgba(9,41,97,0.08)] transition-all duration-200"
+      className="fixed inset-x-0 top-0 h-[var(--bar-height)] z-50 flex items-center justify-between px-4 sm:px-6 md:px-[2.5vw] rounded-b-2xl sm:rounded-b-3xl bg-white/95 backdrop-blur-md shadow-[0_1px_12px_rgba(9,41,97,0.08)] transition-all duration-200"
       inert={detailsOpen || contactOpen ? "" : undefined}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -25,12 +25,12 @@ export function Navbar({
         }
       }}
     >
-      <div className="flex items-center gap-3">
-        <span className="block h-[calc(var(--bar-height)-20px)] sm:h-[calc(var(--bar-height)-22px)] aspect-[600/240] object-cover object-top cursor-pointer">
+      <div className="flex min-w-0 items-center">
+        <span className="block w-[min(28vw,calc((var(--bar-height)-6px)*2.5))] aspect-[600/240] cursor-pointer">
           <img
             src="/images/logo-kgs-transparent.png"
             alt="KGS"
-            className="block h-full aspect-[600/240] object-cover object-top"
+            className="block w-full h-full object-contain scale-125 sm:scale-100"
           />
         </span>
       </div>
