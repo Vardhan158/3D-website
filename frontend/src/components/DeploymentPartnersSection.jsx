@@ -66,9 +66,9 @@ const companies = partners.flatMap((name, index) =>
 
 function MarqueeRow({ items, speed }) {
   return (
-    <div className="relative w-full overflow-hidden py-1.5 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
+    <div className="relative w-full overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
       <div
-        className="flex gap-2.5 w-max animate-[marquee-rtl_var(--speed)_linear_infinite] hover:[animation-play-state:paused]"
+        className="flex gap-4 w-max animate-[marquee-rtl_var(--speed)_linear_infinite] hover:[animation-play-state:paused]"
         style={{ "--speed": speed }}
       >
         {[...items, ...items, ...items].map((name, index) => {
@@ -76,13 +76,13 @@ function MarqueeRow({ items, speed }) {
           return (
             <div
               key={`${name}-${index}`}
-              className="grid h-16 w-[120px] sm:w-[140px] shrink-0 place-items-center rounded-lg border border-slate-200 bg-white px-2 shadow-sm"
+              className="grid h-20 w-[150px] sm:w-[180px] shrink-0 place-items-center rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-all duration-200 hover:border-[#70b62c] hover:shadow-md"
             >
               <img
                 src={`/images/partners/${slug}.png`}
                 alt={name}
                 loading="lazy"
-                className="h-10 w-full object-contain"
+                className="h-12 w-full object-contain"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
                   if (e.currentTarget.nextSibling) {
@@ -109,7 +109,7 @@ function LogoGrid() {
   const row3 = companies.slice(rowSize * 2);
 
   return (
-    <div className="mt-7 flex flex-col gap-2.5 overflow-hidden" role="region" aria-label="Partner networks and clients">
+    <div className="mt-7 flex flex-col gap-3.5 overflow-hidden" role="region" aria-label="Partner networks and clients">
       <MarqueeRow items={row1} speed="38s" />
       <MarqueeRow items={row2} speed="46s" />
       <MarqueeRow items={row3} speed="42s" />
@@ -119,7 +119,7 @@ function LogoGrid() {
 
 export function DeploymentPartnersSection() {
   return (
-    <section aria-labelledby="partners-heading" className="relative z-10 w-full border-t border-slate-200 bg-[#f8fafc] px-[2vw] py-12">
+    <section aria-labelledby="partners-heading" className="relative z-10 w-full border-t border-slate-200 bg-[#f8fafc] px-[2vw] py-14">
       <div className="mx-auto max-w-[1800px] text-center">
         <h2 id="partners-heading" className="whitespace-nowrap text-[min(5.5vw,48px)] leading-[1.15] tracking-[0.04em] text-[#0b3470] uppercase">
           Our Deployment Partners
