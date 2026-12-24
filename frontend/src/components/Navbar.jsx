@@ -1,12 +1,20 @@
 import React from "react";
 import { Menu, X } from "lucide-react";
 
-const navLabels = ["STREAMS", "ABOUT US", "SUCCESS STORIES", "NEWS & INSIGHTS", "BLOGS"];
+const navPaths = {
+  STREAMS: "/programs/",
+  "ABOUT US": "/about-us/",
+  "SUCCESS STORIES": "/success-stories/",
+  "NEWS & INSIGHTS": "/news-insights/",
+  BLOGS: "/blogs/",
+};
+
+const navLabels = Object.keys(navPaths);
 
 export function Navbar({
   menuOpen,
   setMenuOpen,
-  programsActive = false,
+  activePage,
   setContactOpen,
   detailsOpen,
   contactOpen,
@@ -45,8 +53,8 @@ export function Navbar({
       >
         {navLabels.map((label) => (
           <a
-            href={label === "STREAMS" ? "/programs/" : undefined}
-            aria-current={programsActive && label === "STREAMS" ? "page" : undefined}
+            href={navPaths[label]}
+            aria-current={activePage === label ? "page" : undefined}
             key={label}
             className="flex items-center whitespace-nowrap no-underline text-[#102c56] text-[13px] font-medium tracking-[0.02em] aria-[current=page]:border-b-[3px] aria-[current=page]:border-[#65b32e] aria-[current=page]:text-[#0056b3] hover:text-[#0056b3] transition-colors cursor-pointer"
           >
@@ -92,8 +100,8 @@ export function Navbar({
         >
           {navLabels.map((label) => (
             <a
-              href={label === "STREAMS" ? "/programs/" : undefined}
-              aria-current={programsActive && label === "STREAMS" ? "page" : undefined}
+              href={navPaths[label]}
+              aria-current={activePage === label ? "page" : undefined}
               key={label}
               onClick={() => setMenuOpen(false)}
               className="flex items-center text-[#102c56] text-base font-semibold py-3 border-b border-slate-100 last:border-b-0 cursor-pointer aria-[current=page]:border-b-[3px] aria-[current=page]:border-[#65b32e] aria-[current=page]:text-[#0056b3] hover:text-[#0056b3] transition-colors"

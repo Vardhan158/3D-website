@@ -1,10 +1,10 @@
 import { PresenceSection } from "./components/PresenceSection";
 import { SiteFooter } from "./components/SiteFooter";
 import { globalPresence } from "./content/global";
-import InteractiveGlobe from "./InteractiveGlobe";
-import CompanyGroup from "./CompanyGroup";
-import { playWalkthrough } from "./walkthrough";
-import { SceneEffects, cameraStyle } from "./SceneEffects";
+import InteractiveGlobe from "./components/InteractiveGlobe";
+import CompanyGroup from "./components/CompanyGroup";
+import { playWalkthrough } from "./components/walkthrough";
+import { SceneEffects, cameraStyle } from "./components/SceneEffects";
 import { useEffect, useRef, useState } from "react";
 import {
   Award,

@@ -16,26 +16,37 @@ import img13 from "../assets/img13.png";
 import img14 from "../assets/img14.png";
 import img15 from "../assets/img15.png";
 
+const images = [
+  img1,
+  img2,
+  img3,
+  img4,
+  img5,
+  img6,
+  img7,
+  img8,
+  img9,
+  img10,
+  img11,
+  img12,
+  img13,
+  img14,
+  img15,
+];
+
+export function DeploymentStoryCards() {
+  return images.map((imgSrc, index) => (
+    <div
+      key={imgSrc}
+      className="flex-[0_0_calc((100%-48px)/3)] max-lg:flex-[0_0_calc((100%-24px)/2)] max-sm:flex-[0_0_100%] [scroll-snap-align:start] bg-white border border-slate-200 rounded-[14px] overflow-hidden aspect-[1/1.12] shadow-[0_6px_20px_rgba(8,36,92,0.06)] flex items-center justify-center p-[8px]"
+    >
+      <img src={imgSrc} alt={`Deployment Story ${index + 1}`} className="w-full h-full object-contain block rounded-[8px]" />
+    </div>
+  ));
+}
+
 export function DeploymentStoriesSection() {
   const scrollRef = useRef(null);
-
-  const images = [
-    img1,
-    img2,
-    img3,
-    img4,
-    img5,
-    img6,
-    img7,
-    img8,
-    img9,
-    img10,
-    img11,
-    img12,
-    img13,
-    img14,
-    img15,
-  ];
 
   useEffect(() => {
     const track = scrollRef.current;
@@ -100,7 +111,15 @@ export function DeploymentStoriesSection() {
         </div>
       </div>
 
-      <div className="relative w-full max-w-[1240px] mx-auto px-[4vw] pb-[72px] box-border">
+      <div className="mx-auto flex max-w-[1240px] justify-end px-[calc(4vw+4px)] pb-2">
+        <a
+          href="/success-stories/"
+          className="text-sm font-semibold text-black no-underline hover:text-[#0056b3] hover:no-underline focus-visible:outline-2"
+        >
+          View More <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div className="relative w-full max-w-[1240px] mx-auto px-[4vw] mb-16 box-border">
         <button
           type="button"
           onClick={scrollLeft}
@@ -111,14 +130,7 @@ export function DeploymentStoriesSection() {
         </button>
 
         <div className="flex gap-[24px] overflow-x-auto [scroll-snap-type:x_mandatory] [scroll-behavior:smooth] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-[12px] px-[4px]" ref={scrollRef}>
-          {images.map((imgSrc, index) => (
-            <div
-              key={index}
-              className="flex-[0_0_calc((100%-48px)/3)] max-lg:flex-[0_0_calc((100%-24px)/2)] max-sm:flex-[0_0_100%] [scroll-snap-align:start] bg-white border border-slate-200 rounded-[14px] overflow-hidden aspect-[1/1.12] shadow-[0_6px_20px_rgba(8,36,92,0.06)] flex items-center justify-center p-[8px]"
-            >
-              <img src={imgSrc} alt={`Deployment Story ${index + 1}`} className="w-full h-full object-contain block rounded-[8px]" />
-            </div>
-          ))}
+          <DeploymentStoryCards />
         </div>
 
         <button

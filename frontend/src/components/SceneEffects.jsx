@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { sceneMotion } from "./sceneMotion";
+import { sceneMotion } from "../content/sceneMotion";
 
 export function cameraStyle(checkpoint) {
   if (!checkpoint) return {};

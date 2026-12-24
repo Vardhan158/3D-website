@@ -1,5 +1,5 @@
 import React from "react";
-import { SceneEffects, cameraStyle } from "../SceneEffects";
+import { SceneEffects, cameraStyle } from "./SceneEffects";
 
 export function HeroSection({
   activeSceneIndex,

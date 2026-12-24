@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrainCircuit, BriefcaseBusiness, Coffee, Database, Rocket, CodeXml, ChevronDown } from "lucide-react";
 
 const symbols = { python: CodeXml, java: Coffee, "ai-ml": BrainCircuit, data: Database, cwdp: BriefcaseBusiness, csap: Rocket };
@@ -26,11 +26,12 @@ function sample(ctx, width, height, step) {
   return points;
 }
 
-export default function ProgramHero({ program, title, summary, features }) {
+export default function ProgramHero({ program, title, summary, features, endTitle, children, theme = program?.id }) {
+  const [complete, setComplete] = useState(false);
   const section = useRef(null);
   const canvas = useRef(null);
   const icon = useRef(null);
-  const Symbol = symbols[program.id];
+  const Symbol = symbols[program?.id];
 
   useEffect(() => {
     const panel = section.current;
@@ -43,13 +44,15 @@ export default function ProgramHero({ program, title, summary, features }) {
     let particles = [];
     let step = 3;
     let previous = -1;
-    const image = new Image();
-    const source = icon.current.cloneNode(true);
-    source.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    source.setAttribute("stroke", "#000");
-    const logo = features[0][2];
-    image.src = logo ? "/images/" + logo :
-      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(source));
+    const logo = features?.[0][2];
+    const image = endTitle ? null : new Image();
+    if (image) {
+      const source = icon.current.cloneNode(true);
+      source.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      source.setAttribute("stroke", "#000");
+      image.src = logo ? "/images/" + logo :
+        "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(source));
+    }
 
     function paint() {
       frame = 0;
@@ -59,6 +62,9 @@ export default function ProgramHero({ program, title, summary, features }) {
       const start = parseFloat(getComputedStyle(panel.firstElementChild).top);
       const progress = Math.min(1, Math.max(0, ((start - bounds.top) / distance - .06) / .76));
       if (progress === previous) return;
+      if (endTitle && (previous < 0 || (progress === 1) !== (previous === 1))) {
+        setComplete(progress === 1);
+      }
       previous = progress;
       const t = progress * progress * (3 - 2 * progress);
       const spread = Math.sin(t * Math.PI);
@@ -82,7 +88,8 @@ export default function ProgramHero({ program, title, summary, features }) {
     function layout() {
       surface.style.opacity = "0";
       panel.querySelector("h1").style.opacity = "1";
-      if (motion.matches || !image.naturalWidth || !surface.clientWidth) return;
+      if (motion.matches) setComplete(true);
+      if (motion.matches || (image && !image.naturalWidth) || !surface.clientWidth) return;
       const scale = Math.min(2, 1800 / surface.clientWidth);
       const w = surface.width = Math.round(surface.clientWidth * scale);
       const h = surface.height = Math.round(surface.clientHeight * scale);
@@ -90,16 +97,24 @@ export default function ProgramHero({ program, title, summary, features }) {
       const lines = surface.clientWidth < 660 ? title.split(" ") : [title];
       const split = Math.ceil(lines.length / 2);
       const rows = lines.length > 1 ? [lines.slice(0, split).join(" "), lines.slice(split).join(" ")] : lines;
-      ctx.font = "600 100px Poppins";
-      const size = Math.min(h * .36, w * 96 / Math.max(...rows.map(row => ctx.measureText(row).width)));
-      ctx.font = "600 " + size + "px Poppins";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      rows.forEach((row,i) => ctx.fillText(row,w/2,h/2+(i-(rows.length-1)/2)*size*1.18));
+      function drawText(lines) {
+        ctx.font = "600 100px Poppins";
+        const size = Math.min(h * .36, w * 96 / Math.max(...lines.map(line => ctx.measureText(line).width)));
+        ctx.font = "600 " + size + "px Poppins";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        lines.forEach((line,i) => ctx.fillText(line,w/2,h/2+(i-(lines.length-1)/2)*size*1.18));
+      }
+      drawText(rows);
       const letters = sample(ctx,w,h,step);
       ctx.clearRect(0,0,w,h);
-      const side = Math.min(w,h)*.91;
-      ctx.drawImage(image,(w-side)/2,(h-side)/2,side,side);
+      if (endTitle) {
+        const [first, ...rest] = endTitle.split(" ");
+        drawText(surface.clientWidth < 800 ? [first, rest.join(" ")] : [endTitle]);
+      } else {
+        const side = Math.min(w,h)*.91;
+        ctx.drawImage(image,(w-side)/2,(h-side)/2,side,side);
+      }
       const symbol = sample(ctx,w,h,step);
       if (!symbol.length || !letters.length) return;
       const colors = ["#96edff","#42c4ff","#f2fcff","#b4f273"];
@@ -114,7 +129,7 @@ export default function ProgramHero({ program, title, summary, features }) {
     }
 
     const observer = new ResizeObserver(layout);
-    Promise.all([document.fonts.load("600 80px Poppins"), image.decode()]).then(() => {
+    Promise.all([document.fonts.load("600 80px Poppins"), image?.decode()]).then(() => {
       if (!stopped) observer.observe(surface);
     }).catch(() => { /* Keep the HTML heading if the icon cannot load. */ });
     window.addEventListener("scroll", scroll, { passive: true });
@@ -126,12 +141,12 @@ export default function ProgramHero({ program, title, summary, features }) {
       window.removeEventListener("scroll", scroll);
       motion.removeEventListener("change", layout);
     };
-  }, [features, title]);
+  }, [features, title, endTitle]);
 
   return (
     <section ref={section} className="motion-safe:h-[calc(190svh_-_var(--bar-height))]">
-      <div className={`sticky top-[var(--bar-height)] isolate flex h-[calc(100svh_-_var(--bar-height))] flex-col items-center justify-evenly overflow-hidden px-4 text-center text-white max-[540px]:px-2 ${backgrounds[program.id] ?? "bg-[radial-gradient(ellipse_at_50%_110%,#086795,#092957_50%,#041830)]"}`}>
-        {backgrounds[program.id] && (
+      <div className={`sticky top-[var(--bar-height)] isolate flex h-[calc(100svh_-_var(--bar-height))] flex-col items-center justify-evenly overflow-hidden px-4 text-center text-white max-[540px]:px-2 ${backgrounds[theme] ?? "bg-[radial-gradient(ellipse_at_50%_110%,#086795,#092957_50%,#041830)]"}`}>
+        {backgrounds[theme] && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             {["-rotate-8", "-rotate-6", "-rotate-4", "-rotate-2", "rotate-0", "rotate-2", "rotate-4", "rotate-6", "rotate-8"].map(angle => (
               <div key={angle} className={`absolute -top-[70%] left-1/2 h-[155%] w-[140%] -translate-x-1/2 rounded-[50%] border border-white/10 ${angle}`} />
@@ -139,17 +154,22 @@ export default function ProgramHero({ program, title, summary, features }) {
           </div>
         )}
         <div className="relative grid h-[36svh] w-full max-w-6xl place-items-center">
-          <h1 className="text-3xl text-balance sm:text-5xl">{title}</h1>
+          <h1 className="text-3xl text-balance sm:text-5xl">{title}{endTitle && <span className="block">{endTitle}</span>}</h1>
           <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
-          <Symbol ref={icon} aria-hidden="true" size={256} strokeWidth={1.6} className="hidden" />
+          {Symbol && <Symbol ref={icon} aria-hidden="true" size={256} strokeWidth={1.6} className="hidden" />}
         </div>
-        <div className="grid w-full max-w-3xl grid-cols-4 divide-x divide-white/25">
+        {children && (
+          <div className="aspect-video w-full max-w-[min(71svh,720px)]">
+            {complete && children}
+          </div>
+        )}
+        {features && <div className="grid w-full max-w-3xl grid-cols-4 divide-x divide-white/25">
           {features.map(([Icon,label,logo]) => <div key={label} className="flex flex-col items-center gap-2 px-1 text-[10px] sm:text-sm">
             {logo ? <img src={"/images/" + logo} alt="" className="size-10 rounded-xl bg-white object-contain p-1.5 sm:size-12 sm:p-2"/> :
               <Icon className="size-6 text-cyan-300 sm:size-8" aria-hidden="true"/>}{label}
           </div>)}
-        </div>
-        <div className="max-w-3xl text-sm text-balance sm:text-xl">{summary}</div>
+        </div>}
+        {summary && <div className="max-w-3xl text-sm text-balance sm:text-xl">{summary}</div>}
         <a href="#overview" aria-label="Skip to overview"><ChevronDown className="motion-safe:animate-bounce"/></a>
       </div>
     </section>

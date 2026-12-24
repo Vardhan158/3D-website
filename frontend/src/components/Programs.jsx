@@ -1,13 +1,7 @@
-import { SiteFooter } from "./components/SiteFooter";
-import ProgramHero from "./components/ProgramHero";
-import { useRef, useState } from "react";
+import SitePage from "./SitePage";
+import ProgramHero from "./ProgramHero";
 import { ArrowUpRight, ArrowRight, CodeXml, Globe, Database, Cloud, Coffee, Layers, Network, Brain, Eye, Bot, Shield, Zap, ChartColumn, Users, Rocket, Briefcase, ListChecks, Workflow, Check, ChevronDown } from "lucide-react";
-import "@fontsource/poppins/400.css";
-import "@fontsource/poppins/600.css";
-import "./index.css";
-import { Navbar } from "./components/Navbar";
-import { checkpointDetails as guide } from "./content/details";
-import { globalPresence } from "./content/global";
+import { checkpointDetails as guide } from "../content/details";
 
 const sectionStyle = "scroll-mt-[var(--bar-height)] border-b border-[#e1e9f2] px-[max(6vw,calc((100vw_-_1120px)/2))] py-[clamp(32px,5vw,64px)]";
 const heading = "mb-3 text-[clamp(28px,3vw,40px)] leading-[1.2] text-balance";
@@ -257,26 +251,11 @@ function ProgramDetail({ program }) {
 }
 
 export default function Programs() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const contact = useRef(null);
   const selected = new URLSearchParams(window.location.search).get("program");
   const program = [...programs, ...pathways, ...extras].find(item => item.id === selected);
   return (
-    <div className="flex min-h-dvh flex-col [--bar-height:clamp(58px,8.4dvh,80px)]">
-      <Navbar programsActive menuOpen={menuOpen} setMenuOpen={setMenuOpen}
-        setContactOpen={() => { setMenuOpen(false); contact.current.showModal(); }} />
-      <main className="bg-white pt-[var(--bar-height)] text-[#092957] [&_:is(p,li,dd)]:font-normal [&_:is(p,li,dd)]:text-[#354b65] [&_:is(p,li,dd)]:leading-[1.65]">
-        {program ? <ProgramDetail program={program} /> : <Catalog />}
-        <dialog className="m-auto w-[min(90%,460px)] rounded-[18px] p-7 text-inherit backdrop:bg-[#092957]/40 [&_a]:my-3.5 [&_a]:block [&_a]:wrap-anywhere [&_a]:text-[#0056b3]" ref={contact} aria-labelledby="contact-heading">
-          <h2 className={heading} id="contact-heading">Contact KGS</h2>
-          <a href="tel:+919187980031">+91 91879 80031</a>
-          <a href="tel:08023143355">080-2314 3355</a>
-          <a href="mailto:enquiry@kaizentrixglobal.com">enquiry@kaizentrixglobal.com</a>
-          <a href={globalPresence.mapUrl}>{globalPresence.address}</a>
-          <form method="dialog"><button className={action}>Close</button></form>
-        </dialog>
-      </main>
-      <SiteFooter />
-    </div>
+    <SitePage activePage="STREAMS">
+      {program ? <ProgramDetail program={program} /> : <Catalog />}
+    </SitePage>
   );
 }
