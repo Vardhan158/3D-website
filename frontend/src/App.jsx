@@ -512,6 +512,44 @@ function App() {
   const detailsScrimRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const contactCloseTimerRef = useRef(null);
+
+  const handleContactMouseEnter = () => {
+    if (contactCloseTimerRef.current) {
+      clearTimeout(contactCloseTimerRef.current);
+      contactCloseTimerRef.current = null;
+    }
+    setContactOpen(true);
+  };
+
+  const handleContactMouseLeave = () => {
+    contactCloseTimerRef.current = setTimeout(() => {
+      setContactOpen(false);
+    }, 250);
+  };
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (!event.target.closest(".contact-popover-container")) {
+        setContactOpen(false);
+      }
+    };
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setContactOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+      if (contactCloseTimerRef.current) {
+        clearTimeout(contactCloseTimerRef.current);
+      }
+    };
+  }, []);
+
   const [isPlaying, setIsPlaying] = useState(true);
   const detailsOpenRef = useRef(false);
   const reduceMotionRef = useRef(reduceMotion);
@@ -1594,15 +1632,16 @@ function App() {
                 </span>
               </a>
               <div
-                className="relative"
-                onMouseEnter={() => setContactOpen(true)}
-                onMouseLeave={() => setContactOpen(false)}
+                className="contact-popover-container relative"
+                onMouseEnter={handleContactMouseEnter}
+                onMouseLeave={handleContactMouseLeave}
               >
                 <button
                   type="button"
                   className="journey-floating-actions__button group/action border-0 cursor-pointer shadow-[0_8px_22px_rgba(8,36,92,0.2)] transition-[transform,box-shadow] duration-180 ease-[ease] hover:[transform:translateY(-3px)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.26)] focus-visible:outline-3 focus-visible:outline-[#25796e] focus-visible:outline-offset-3 relative grid w-[48px] h-[48px] place-items-center rounded-[50%] text-[#fff] journey-floating-actions__button--contact bg-[#08245c]"
                   ref={contactButtonRef}
                   aria-label="Contact KGS"
+                  onClick={() => setContactOpen((prev) => !prev)}
                 >
                   <MessageCircle size={21} aria-hidden="true" />
                   <span
@@ -1614,7 +1653,7 @@ function App() {
                 </button>
 
                 {contactOpen && (
-                  <div className="absolute bottom-[calc(100%+12px)] right-0 w-[300px] sm:w-[340px] bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 z-90 text-[#08245c] text-left animate-in fade-in zoom-in-95 duration-200">
+                  <div className="absolute bottom-[calc(100%+12px)] right-0 w-[300px] sm:w-[340px] bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 z-[9999] text-[#08245c] text-left animate-in fade-in zoom-in-95 duration-200 pointer-events-auto">
                     <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
                       <span className="text-[10px] font-bold tracking-widest text-[#0056b3] uppercase">
                         KAIZENTRIX GLOBAL SOLUTIONS
