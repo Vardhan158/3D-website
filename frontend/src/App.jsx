@@ -1593,21 +1593,56 @@ function App() {
                   WhatsApp
                 </span>
               </a>
-              <button
-                type="button"
-                className="journey-floating-actions__button group/action border-0 cursor-pointer shadow-[0_8px_22px_rgba(8,36,92,0.2)] transition-[transform,box-shadow] duration-180 ease-[ease] hover:[transform:translateY(-3px)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.26)] focus-visible:outline-3 focus-visible:outline-[#25796e] focus-visible:outline-offset-3 relative grid w-[48px] h-[48px] place-items-center rounded-[50%] text-[#fff] journey-floating-actions__button--contact bg-[#08245c]"
-                ref={contactButtonRef}
-                aria-label="Contact KGS"
-                onClick={() => setContactOpen(true)}
-              >
-                <MessageCircle size={21} aria-hidden="true" />
-                <span
-                  className="journey-floating-actions__label text-[12px] leading-normal [transform:translate(8px,-50%)] transition-[opacity,transform] duration-180 ease-[ease] shadow-[0_6px_18px_rgba(8,36,92,0.2)] group-[:is(:hover,:focus-visible)]/action:opacity-100 group-[:is(:hover,:focus-visible)]/action:[transform:translate(0,-50%)] absolute right-[calc(100%_+_10px)] top-[50%] p-[7px_11px] rounded-[6px] bg-[#fff] text-[#08245c] whitespace-nowrap opacity-0 pointer-events-none"
-                  aria-hidden="true"
+              <div className="relative">
+                <button
+                  type="button"
+                  className="journey-floating-actions__button group/action border-0 cursor-pointer shadow-[0_8px_22px_rgba(8,36,92,0.2)] transition-[transform,box-shadow] duration-180 ease-[ease] hover:[transform:translateY(-3px)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.26)] focus-visible:outline-3 focus-visible:outline-[#25796e] focus-visible:outline-offset-3 relative grid w-[48px] h-[48px] place-items-center rounded-[50%] text-[#fff] journey-floating-actions__button--contact bg-[#08245c]"
+                  ref={contactButtonRef}
+                  aria-label="Contact KGS"
+                  onClick={() => setContactOpen(!contactOpen)}
                 >
-                  Contact
-                </span>
-              </button>
+                  <MessageCircle size={21} aria-hidden="true" />
+                  <span
+                    className="journey-floating-actions__label text-[12px] leading-normal [transform:translate(8px,-50%)] transition-[opacity,transform] duration-180 ease-[ease] shadow-[0_6px_18px_rgba(8,36,92,0.2)] group-[:is(:hover,:focus-visible)]/action:opacity-100 group-[:is(:hover,:focus-visible)]/action:[transform:translate(0,-50%)] absolute right-[calc(100%_+_10px)] top-[50%] p-[7px_11px] rounded-[6px] bg-[#fff] text-[#08245c] whitespace-nowrap opacity-0 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    Contact
+                  </span>
+                </button>
+
+                {contactOpen && (
+                  <div className="absolute bottom-[calc(100%+12px)] right-0 w-[300px] sm:w-[340px] bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 z-90 text-[#08245c] text-left animate-in fade-in zoom-in-95 duration-200">
+                    <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                      <span className="text-[10px] font-bold tracking-widest text-[#0056b3] uppercase">
+                        KAIZENTRIX GLOBAL SOLUTIONS
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setContactOpen(false)}
+                        className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-[#08245c] grid place-items-center border-0 cursor-pointer text-base leading-none"
+                        aria-label="Close"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <h3 className="text-lg font-bold text-[#08245c] m-0 mb-3">Contact KGS</h3>
+                    <div className="grid gap-2.5 text-xs text-[#08245c]/85">
+                      <p className="m-0 flex flex-col">
+                        <span className="text-[10px] font-bold text-[#0056b3] uppercase tracking-wider">Phone</span>
+                        <a href="tel:+919187980031" className="font-semibold text-[#08245c] hover:text-[#0056b3]">+91 91879 80031</a>
+                      </p>
+                      <p className="m-0 flex flex-col">
+                        <span className="text-[10px] font-bold text-[#0056b3] uppercase tracking-wider">Email</span>
+                        <a href="mailto:enquiry@kaizentrixglobal.com" className="font-semibold text-[#08245c] hover:text-[#0056b3]">enquiry@kaizentrixglobal.com</a>
+                      </p>
+                      <p className="m-0 flex flex-col">
+                        <span className="text-[10px] font-bold text-[#0056b3] uppercase tracking-wider">Address</span>
+                        <span className="text-[11px] leading-relaxed text-[#08245c]/80">{globalPresence.address}</span>
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </footer>
 
@@ -1642,75 +1677,6 @@ function App() {
                 >
                   {activeCheckpoint.id === 2 && <CompanyGroup />}
                   <DetailItems items={activeDetails.items} />
-                </div>
-              </aside>
-            </div>
-          )}
-
-          {contactOpen && (
-            <div
-              className={scrimClasses}
-              onMouseDown={(event) => {
-                if (event.target === event.currentTarget) closeContact();
-              }}
-            >
-              <aside
-                className={panelClasses}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="journey-contact-title"
-              >
-                <button
-                  className={closeButtonClasses}
-                  ref={contactCloseRef}
-                  onClick={closeContact}
-                  aria-label="Close contact panel"
-                >
-                  ×
-                </button>
-                <span className="journey-details-panel__eyebrow text-[#0056b3] text-[9px] font-bold tracking-[0.18em]">
-                  KAIZENTRIX GLOBAL SOLUTIONS
-                </span>
-                <h2 id="journey-contact-title">Contact KGS</h2>
-                <div className="journey-contact-list [&_p]:grid [&_p]:gap-[6px] [&_p]:m-0 [&_p]:text-[#08245c]/82 [&_p]:leading-[1.55] [&_p>span:first-child]:text-[#0056b3] [&_p>span:first-child]:text-[13px] [&_p>span:first-child]:tracking-[0.08em] [&_p>span:first-child]:uppercase [&_a]:text-[#08245c] [&_a]:wrap-anywhere [&_a]:decoration-[#0056b3]/35 [&_a]:underline-offset-[3px] [&_a:hover]:text-[#0056b3] grid gap-[18px]">
-                  <p>
-                    <span>Ph</span>
-                    <a href="tel:+919187980031">+91 91879 80031</a>
-                  </p>
-                  <p>
-                    <span>Tel</span>
-                    <a href="tel:08023143355">080-2314 3355</a>
-                  </p>
-                  <p>
-                    <span>Email</span>
-                    <a href="mailto:enquiry@kaizentrixglobal.com">
-                      enquiry@kaizentrixglobal.com
-                    </a>
-                  </p>
-                  <p>
-                    <span>Website</span>
-                    <a
-                      href="https://www.kaizentrixglobal.com"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      www.kaizentrixglobal.com
-                    </a>
-                  </p>
-                  <p className="journey-contact-list__address">
-                    <span>Address</span>
-                    <span>
-                      {globalPresence.address}
-                    </span>
-                  </p>
-                  <a
-                    className="journey-contact-map text-[#0056b3]! inline-flex w-[fit-content] mt-[4px] text-[12px] font-bold"
-                    href={globalPresence.mapUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View address on Google Maps ↗
-                  </a>
                 </div>
               </aside>
             </div>
