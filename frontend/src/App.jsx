@@ -1618,7 +1618,11 @@ function App() {
                       </span>
                       <button
                         type="button"
-                        onClick={() => setContactOpen(false)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          e.preventDefault();
+                          setContactOpen(false);
+                        }}
                         className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-[#08245c] grid place-items-center border-0 cursor-pointer text-base leading-none"
                         aria-label="Close"
                       >
