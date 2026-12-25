@@ -1,12 +1,14 @@
 const companies = [
   {
     name: "InfyStrat",
+    nationality: "South African",
     x: 93,
     logo: "infystrat.png",
     colors: ["#ff315e", "#ff9600", "#54af14"],
   },
   {
     name: "StratNex",
+    nationality: "Indian",
     x: 601,
     logo: "stratnex.svg",
     colors: ["#043dc8", "#043dc8", "#ff9600"],
@@ -19,7 +21,7 @@ export default function CompanyGroup() {
       className="block h-auto w-full rounded-[5px] font-[Poppins,Arial,sans-serif] [.journey-details-section>&]:mb-4"
       viewBox="-48 0 790 309"
       role="img"
-      aria-label="Our group of companies. Kaizentrix Global Solutions, InfyStrat, StratNex and GTV Power."
+      aria-label={`Our group of companies. Kaizentrix Global Solutions. ${companies.map(({ name, nationality }) => `${name}: ${nationality} service-based company.`).join(" ")} GTV Power.`}
     >
       <text
         x="347"
@@ -50,7 +52,7 @@ export default function CompanyGroup() {
           height="100"
         />
       </g>
-      {companies.map(({ name, x, colors, logo }) => (
+      {companies.map(({ name, nationality, x, colors, logo }) => (
         <g key={name} className="group-branch">
           <g transform={`translate(${x} 125)`}>
             <circle r="78" className="fill-white stroke-[#d6dff3] stroke-[6]" />
@@ -70,6 +72,13 @@ export default function CompanyGroup() {
               width="122"
               height="98"
             />
+            <text
+              y="108"
+              className="fill-[#082b78] text-[15px] font-bold [text-anchor:middle]"
+            >
+              <tspan x="0">{nationality}</tspan>
+              <tspan x="0" dy="19">service-based company</tspan>
+            </text>
           </g>
         </g>
       ))}

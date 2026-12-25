@@ -8,6 +8,7 @@ export type CheckpointCaption = {
   caption: string;
   durationSeconds: number;
   highlight?: string;
+  programId?: string;
   technologies?: string[];
 };
 
@@ -44,6 +45,7 @@ export const checkpoints: CheckpointCaption[] = [
   },
   {
     id: 4,
+    programId: "python",
     durationSeconds: 5,
     technologies: ["python", "django", "react", "docker"],
     title: "Stream 1: Python Full Stack",
@@ -55,6 +57,7 @@ export const checkpoints: CheckpointCaption[] = [
   },
   {
     id: 5,
+    programId: "java",
     durationSeconds: 5,
     technologies: ["java", "springboot", "react", "docker"],
     title: "Stream 2: Java Full Stack",
@@ -66,6 +69,7 @@ export const checkpoints: CheckpointCaption[] = [
   },
   {
     id: 6,
+    programId: "ai-ml",
     durationSeconds: 5,
     technologies: ["python", "pytorch", "langchain", "rag"],
     title: "Stream 3: AI & ML",
@@ -77,6 +81,7 @@ export const checkpoints: CheckpointCaption[] = [
   },
   {
     id: 7,
+    programId: "data",
     durationSeconds: 5,
     technologies: ["python", "kafka", "spark", "airflow"],
     title: "Stream 4: Data Engineering",

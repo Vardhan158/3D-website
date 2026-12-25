@@ -13,119 +13,15 @@ export type CheckpointDetails = {
 export const checkpointDetails: Record<number, CheckpointDetails> = {
   "1": {
     title: "Journey Begins",
-    items: [
-      {
-        text: "Kaizentrix Global Solutions",
-      },
-      {
-        text: "Experience the Industry, Shape Your Future",
-      },
-      {
-        text: "Hire | Train | Deploy",
-      },
-      {
-        text: "Continuous Innovation, Global Impact",
-      },
-    ],
+    items: [],
   },
   "2": {
     title: "About KGS",
-    items: [
-      {
-        text: "Kaizentrix Global Solutions (KGS) is a global, technology-driven software and product engineering company delivering innovative technology solutions, product development and digital engineering services.",
-      },
-      {
-        text: "KGS brings together technology professionals, emerging talent and experienced industry experts who work on live customer engagements, product engineering initiatives and enterprise technology projects.",
-      },
-      {
-        text: "Our Group's Age: 11+ years of technology expertise and global industry partnerships.",
-      },
-      {
-        text: "Group of companies:",
-        children: [
-          {
-            text: "InfyStrat: IT Services & Solutions (South Africa): Digital & Technology Services · Global Delivery & Consulting · Business & IT Solutions",
-          },
-          {
-            text: "StratNex: IT Services & Solutions (India): IT Services & Managed Services · Cloud, Infrastructure & Security · Application Development & Support",
-          },
-          {
-            text: "GTV Power Pvt. Ltd.: Power & Energy Business: power infrastructure and data centre solutions, 17+ years across India",
-          },
-        ],
-      },
-      {
-        text: "Core services: Software Development · IT Consulting & Services · Data & Analytics · Cybersecurity · Artificial Intelligence & Machine Learning · Cloud & Infrastructure Solutions",
-      },
-    ],
+    items: [],
   },
   "3": {
     title: "Interview · Hire · Train · Deploy / Outsourcing",
-    items: [
-      {
-        text: "A company-led model to integrate and deploy high-performing technology teams.",
-      },
-      {
-        text: "Flow: How to Start? → Interview → Selected & Hired → Talent Deployments → Client Projects / In-House Projects",
-      },
-      {
-        text: "Top job roles we hire: Forward Deployed Engineer (FDE) · Full Stack Developer (Python / Java) · AI Integration Engineer · Cloud & DevOps Engineer · Data Engineer · Software Engineer · AI/ML Engineer · Applied AI Engineer · + many more roles",
-      },
-      {
-        text: "CWDP: Corporate Workforce Development Program (Structured Development Pathway): a high-intensity, project-immersive engagement to build enterprise engineering capabilities within KGS.",
-        children: [
-          {
-            text: "Integrated with KGS Engineering Teams",
-          },
-          {
-            text: "End-to-End Project Execution",
-          },
-          {
-            text: "Enterprise Engineering Exposure",
-          },
-          {
-            text: "Deployment to Active Engagements",
-          },
-        ],
-      },
-      {
-        text: "CSAP: Corporate Skill Accelerator Program (Intensive Career Accelerator): a focused acceleration engagement for KGS-hired talent with prior internship or project experience to enhance delivery readiness.",
-        children: [
-          {
-            text: "Accelerated Project Immersion",
-          },
-          {
-            text: "Applied Skill Enhancement",
-          },
-          {
-            text: "Delivery Readiness",
-          },
-          {
-            text: "Deployment to KGS & Client Projects",
-          },
-        ],
-      },
-      {
-        text: "Our active products:",
-        children: [
-          {
-            text: "WareHub 360: Inventory and Warehouse Automation https://warehub360.kaizentrixglobal.com",
-          },
-          {
-            text: "Kaizen Care: Teleconsultation, Doctor & Patient Management https://kaizencare.kaizentrixglobal.com",
-          },
-          {
-            text: "Kaizen Defense: Cloud Protection and Cybersecurity https://kaizendefense.kaizentrixglobal.com",
-          },
-          {
-            text: "Kaizen AI Gateway: Centralized AI Model Integration https://kaizenaigateway.kaizentrixglobal.com",
-          },
-          {
-            text: "And many more products…",
-          },
-        ],
-      },
-    ],
+    items: [],
   },
   "4": {
     title: "Python Full Stack (Stream 1 of 4)",
@@ -265,103 +161,19 @@ export const checkpointDetails: Record<number, CheckpointDetails> = {
   },
   "8": {
     title: "15 Days Countdown to Client / KGS Project Deployment",
-    items: [
-      {
-        text: "15 days, many skills. One step closer to your first deputation.",
-      },
-      {
-        text: "Look Ready. Sound Ready. Meet Ready. Work Ready. Grow Ready.",
-      },
-      {
-        text: "A. Body Language: 7-second walk-in: posture, handshake, eye contact, real smile.",
-      },
-      {
-        text: "B. Wardrobe Engineering: 5 pieces, 15 looks: formal vs casual, fit, grooming, rain-ready.",
-      },
-      {
-        text: 'C. Clear Talk & Email: speak clearly, write simple emails, say "No" politely, use Teams properly.',
-      },
-      {
-        text: "D. Outlook & Teams Setup: profile, signature, Out of Office, status and notifications.",
-      },
-      {
-        text: "E. Zoom & Teams Meetings: schedule, agenda, audio check, raise hand, breakouts.",
-      },
-      {
-        text: "F. Looking Good on Camera: eye-level frame, light, right colours, 1-minute update.",
-      },
-      {
-        text: "G. Communities & Network: Teams channels, LinkedIn profile, Bengaluru meetups.",
-      },
-      {
-        text: "H. Stay Safe Online: spot phishing and fake offers, use MFA, never share OTPs.",
-      },
-      {
-        text: "Office Life & Financial Planning Nobody Teaches: CTC vs in-hand, taxation, PF, probation, leave, timesheets, desk manners.",
-      },
-      {
-        text: "Resume Writing & Personal Branding for Your Deployment: Resume Building & ATS Optimization · LinkedIn Profile Optimization · Professional Profile Development · Professional Networking & Visibility · Personal Branding & Career Identity · Career Portfolio & Interview Readiness.",
-      },
-    ],
+    items: [],
   },
   "9": {
     title: "KGS TechTalk Friday & Life at KGS",
-    items: [
-      {
-        text: "KGS TechTalk Friday Insights from Industry: monthly expert-led technology sessions.",
-      },
-      {
-        text: "Speakers:",
-        children: [
-          {
-            text: "Vivek Sridhar: Chief Technology Officer, Microsoft for Startups",
-          },
-          {
-            text: "Emmanuel R Williams: Director – Architecture, American Express",
-          },
-          {
-            text: "Geo Joseph: Partner Sales Account Manager, Red Hat",
-          },
-          {
-            text: "Amith Ajith: Senior Manager, Datacenter & Cloud, AB InBev",
-          },
-          {
-            text: "Tapas Paul: Senior Engineering Manager, A.P. Moller – Maersk",
-          },
-          {
-            text: "Praveen Balasundar: Founder & Director, Finwisdemy",
-          },
-          {
-            text: "+ many more experts",
-          },
-        ],
-      },
-      {
-        text: "Beyond the Workplace: Bengaluru Tech Summit · Diwali Celebration @ KGS · Halloween Celebrations · Friday Tech Talks · + many more",
-      },
-    ],
+    items: [],
   },
   "10": {
     title: "KGS Hall of Fame: Project Deployments",
-    items: [
-      {
-        text: "This gallery honours candidates who have started work on a client or internal KGS project.",
-      },
-      {
-        text: "Profiles appear only with the person's consent and verified details.",
-      },
-    ],
+    items: [],
   },
   "11": {
     title: "Your first project assignment",
-    items: [
-      {
-        text: "In this example, the graduate receives confirmation that he will join a project team.",
-      },
-      {
-        text: "Before starting, confirm your role, start date and reporting contact with the team.",
-      },
-    ],
+    items: [],
   },
   "12": {
     title: "Our Global Presence",

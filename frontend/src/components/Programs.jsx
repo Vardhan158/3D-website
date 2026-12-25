@@ -10,7 +10,7 @@ const action = "cursor-pointer rounded-[9px] bg-[#0754a6] px-4 py-2.5 text-sm te
 const streams = [
   [4, "python-full-stack", "Build a React interface, connect it to a Django REST API and deploy the application in the cloud."],
   [5, "java-full-stack", "Build enterprise applications with Java and Spring Boot, from database queries to microservices."],
-  [6, "ai-ml-lab", "Train and evaluate models, build AI agents and monitor deployed applications."],
+  [6, "ai-ml", "Train and evaluate models, build AI agents and monitor deployed applications."],
   [7, "data-engineering", "Collect data from multiple sources, transform it with Spark and create dashboards for business teams."],
 ];
 
@@ -189,7 +189,7 @@ function ProgramDetail({ program }) {
     [[id.toUpperCase(),"Pathway"],[4,"Technical streams"],[15,"Days of deployment prep"],[2,"Project settings"]];
   return (
     <>
-      <ProgramHero program={program} title={title} summary={summary || stream[2]} features={features[id]} />
+      <ProgramHero program={program} title={title} summary={summary || stream[2]} features={features[id]} checkpointId={stream?.[1]} />
       <section id="overview" className={sectionStyle}>
         <div className="mb-9 grid grid-cols-2 gap-4 md:grid-cols-4">
           {stats.map(([value,label]) => <div key={label} className="rounded-xl border border-blue-100 px-2 py-5 text-center text-sm shadow-sm">

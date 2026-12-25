@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BrainCircuit, BriefcaseBusiness, Coffee, Database, Rocket, CodeXml, ChevronDown } from "lucide-react";
+import { ArrowLeft, BrainCircuit, BriefcaseBusiness, Coffee, Database, Rocket, CodeXml, ChevronDown } from "lucide-react";
 
 const symbols = { python: CodeXml, java: Coffee, "ai-ml": BrainCircuit, data: Database, cwdp: BriefcaseBusiness, csap: Rocket };
 
@@ -26,7 +26,7 @@ function sample(ctx, width, height, step) {
   return points;
 }
 
-export default function ProgramHero({ program, title, summary, features, endTitle, children, theme = program?.id }) {
+export default function ProgramHero({ program, title, summary, features, endTitle, children, checkpointId, theme = program?.id }) {
   const [complete, setComplete] = useState(false);
   const section = useRef(null);
   const canvas = useRef(null);
@@ -146,6 +146,15 @@ export default function ProgramHero({ program, title, summary, features, endTitl
   return (
     <section ref={section} className="motion-safe:h-[calc(190svh_-_var(--bar-height))]">
       <div className={`sticky top-[var(--bar-height)] isolate flex h-[calc(100svh_-_var(--bar-height))] flex-col items-center justify-evenly overflow-hidden px-4 text-center text-white max-[540px]:px-2 ${backgrounds[theme] ?? "bg-[radial-gradient(ellipse_at_50%_110%,#086795,#092957_50%,#041830)]"}`}>
+        {checkpointId && (
+          <a
+            href={`/#${checkpointId}`}
+            aria-label={`Back to the ${program.name} checkpoint`}
+            className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm text-white hover:bg-white/20 focus-visible:outline-2 md:left-8 md:top-6"
+          >
+            <ArrowLeft size={18} aria-hidden="true" /> Back
+          </a>
+        )}
         {backgrounds[theme] && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             {["-rotate-8", "-rotate-6", "-rotate-4", "-rotate-2", "rotate-0", "rotate-2", "rotate-4", "rotate-6", "rotate-8"].map(angle => (

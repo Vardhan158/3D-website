@@ -813,6 +813,9 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] {
   #hall-of-fame.is-current .hall-flash {
     animation: hall-flash 0.48s ease-out 4.35s both;
   }
+  #hall-of-fame.is-current .hall-arrival {
+    animation: hall-arrival 1.4s ease-out 7.28s both;
+  }
   #hall-of-fame.is-current .hall-arc {
     animation: hall-arc 2.85s 4.43s both;
   }
@@ -932,6 +935,19 @@ main.journey-page.is-walking > #arrival > div[class$="__stage"] {
   100% {
     transform: rotate(0deg) skewY(-22deg) scale(0.46, 1);
     filter: none;
+  }
+}
+@keyframes hall-arrival {
+  0% { opacity: 0; }
+  20%, 65% {
+    opacity: 1;
+    stroke: #fff7c2;
+    filter: drop-shadow(0 0 4px #fff1a0) drop-shadow(0 0 12px #ffac16);
+  }
+  100% {
+    opacity: 1;
+    stroke: #ffdb70;
+    filter: drop-shadow(0 0 5px #ffb52b);
   }
 }
 @keyframes hall-light {

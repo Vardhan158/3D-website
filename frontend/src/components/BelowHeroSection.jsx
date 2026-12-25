@@ -186,7 +186,7 @@ export function BelowHeroSection({ setContactOpen }) {
 
           <div className="flex items-center justify-center gap-[16px] flex-wrap">
             <span className="text-white/65 font-['Poppins',Arial,sans-serif] text-[11px] font-bold tracking-[0.14em] uppercase">
-              TRUSTED BY
+              OUR GROUP OF COMPANIES
             </span>
             <div className="flex items-center gap-[12px] text-white font-['Poppins',Arial,sans-serif] text-[14px] font-bold tracking-[0.04em]">
               <span className="trusted-logo">InfyStrat</span>

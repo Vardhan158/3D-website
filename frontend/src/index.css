@@ -462,6 +462,13 @@ main.journey-page > section.journey-scene.is-current {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes calendar-summary-in {
+    from { opacity: 0; transform: translateX(18px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .deployment-scene.is-current .calendar-summary {
+    animation: calendar-summary-in 320ms ease-out both;
+  }
   .deployment-scene.is-current .calendar-marks > g:not(:last-child) text {
     animation: calendar-day 320ms step-end var(--mark-at);
   }

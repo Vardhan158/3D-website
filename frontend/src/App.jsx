@@ -445,6 +445,18 @@ function GlobeRoutes() {
 const buttonBase =
   "journey-start-button [@media(max-width:768px)]:min-h-[48px] [@media(max-width:768px)]:mt-[10px] [@media(max-width:768px)]:text-[15px] inline-flex min-h-[44px] items-center justify-center gap-[13px] mt-[16px] rounded-[8px] text-[14px] font-bold max-w-full py-[10px] px-[18px] no-underline shadow-[0_3px_8px_rgba(8,36,92,0.12)] cursor-pointer [&>span]:text-[17px]";
 const startButtonClasses = `${buttonBase} border-0 text-white bg-[#10487c] hover:bg-[#08245c]`;
+// The graduate's animated snapshot fills the last frame in the upper row.
+const hallPortraits = [
+  [13, 1, 14, 2, 15, 3, 16, 4, 17, 5, 18, null],
+  [19, 6, 20, 7, 21, 8, 22, 9, 23, 10, 24, 11],
+];
+
+const deploymentSummaries = [
+  ["First impressions", "& communication"],
+  ["Workplace skills", "& résumé writing"],
+  ["Personal branding", "& interview prep"],
+];
+
 const detailsLinkClasses =
   "journey-details-link border-0 bg-transparent cursor-pointer [.journey-caption>&]:justify-self-start [.journey-caption>&]:py-[6px] [.journey-caption>&]:px-0 [.is-final_&]:text-[15px] [.is-final_&]:whitespace-normal [.is-final_&]:text-left [@media(max-width:768px)]:min-w-[44px] [@media(max-width:768px)]:min-h-[44px] inline-flex items-center gap-[7px] p-[9px_0_9px_7px] text-[#0056b3] text-[14px] font-bold whitespace-nowrap";
 const scrimClasses =
@@ -494,6 +506,7 @@ function App() {
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  const [calendarRow, setCalendarRow] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [detailsClosing, setDetailsClosing] = useState(false);
   const detailsScrimRef = useRef(null);
@@ -754,6 +767,7 @@ function App() {
 
       activeIndex = nextIndex;
       setActiveSceneIndex(nextIndex);
+      if (nextIndex === 7) setCalendarRow(0);
       main.dataset.activeScene = String(activeIndex);
 
       const reverse = previous.id === "about-kgs" && next.id === "arrival";
@@ -1013,26 +1027,46 @@ function App() {
                 <div className="absolute inset-0" aria-hidden="true">
                   <TrainingIdCard transform="translate(982 649) rotate(-4) scale(1.4)" />
                   {activeSceneIndex === 7 && <SceneEffects checkpoint={8} />}
+                  <svg className="absolute inset-0 size-full" viewBox="0 0 1671 941">
+                    {deploymentSummaries.map(([first, second], row) => (
+                      <g key={row} transform={`translate(1076 ${240 + 60 * row})`}>
+                        {(reduceMotion || row <= calendarRow) && (
+                          <g className="calendar-summary">
+                            <rect y="-28" width="184" height="56" rx="9" fill="#fffdf6" />
+                            <path d="M183 -7L192 0L183 7Z" fill="#fffdf6" />
+                            <text x="92" y="-4" textAnchor="middle" fill="#08245c" fontSize="17" fontWeight="600">
+                              {first}
+                              <tspan x="92" dy="21">{second}</tspan>
+                            </text>
+                          </g>
+                        )}
+                      </g>
+                    ))}
+                  </svg>
                   <svg
                     className="calendar-marks block absolute inset-0 w-full h-full stroke-[#748529] stroke-[4] [stroke-linecap:round] [stroke-dasharray:1] [&_text]:stroke-none [&_text]:fill-white [&_text]:font-bold [&_text]:text-[26px] [&_text]:font-sans"
                     viewBox="0 0 1671 941"
                   >
+                    {/* Replace the printed grid while following the paper's perspective. */}
+                    <defs>
+                      <linearGradient id="calendar-paper">
+                        <stop stopColor="#e9ddd5" />
+                        <stop offset="1" stopColor="#dcd3d3" />
+                      </linearGradient>
+                    </defs>
+                    <g stroke="#afa5a5" strokeWidth="1.5" strokeDasharray="none">
+                      <polygon points="1282,211 1615,173 1615,386 1282,389" fill="url(#calendar-paper)" />
+                      <polyline points="1341,205 1341,388" />
+                      <polyline points="1404,197 1404,388" />
+                      <polyline points="1470,190 1470,387" />
+                      <polyline points="1540,182 1540,387" />
+                      <polyline points="1282,270 1615,244" />
+                      <polyline points="1282,330 1615,315" />
+                    </g>
                     {[
-                      [1303, 233],
-                      [1345, 228],
-                      [1389, 222],
-                      [1435, 218],
-                      [1483, 212],
-                      [1534, 207],
-                      [1587, 201],
-                      [1303, 276],
-                      [1345, 272],
-                      [1389, 269],
-                      [1435, 264],
-                      [1483, 260],
-                      [1534, 255],
-                      [1587, 251],
-                      [1303, 322],
+                      [1312, 238], [1373, 232], [1437, 226], [1505, 219], [1578, 212],
+                      [1312, 298], [1373, 294], [1437, 290], [1505, 286], [1578, 282],
+                      [1312, 359], [1373, 357], [1437, 355], [1505, 353], [1578, 352],
                     ].map(([x, y], i) => (
                       <g key={i} style={{ "--mark-at": `${i * 320}ms` }}>
                         <text
@@ -1043,32 +1077,11 @@ function App() {
                           {15 - i} {i === 14 ? "DAY" : "DAYS"}
                         </text>
                         <g transform={`translate(${x} ${y}) rotate(-4)`}>
-                          {/* Cover the ten crosses baked into the calendar photo. */}
-                          {i < 10 && (
-                            <rect
-                              x="-18"
-                              y="-18"
-                              width="36"
-                              height="36"
-                              rx="2"
-                              stroke="none"
-                              fill={
-                                [
-                                  "#e9ddd4",
-                                  "#e8dcd4",
-                                  "#e6dad3",
-                                  "#e4d9d3",
-                                  "#e2d7d3",
-                                  "#dfd5d3",
-                                  "#dcd3d3",
-                                  "#e9ddd5",
-                                  "#e8dcd5",
-                                  "#e6dad4",
-                                ][i]
-                              }
-                            />
-                          )}
-                          <path pathLength="1" d="M-10 -10L10 10" />
+                          <path
+                            pathLength="1"
+                            d="M-10 -10L10 10"
+                            onAnimationStart={i % 5 === 0 ? () => setCalendarRow(i / 5) : undefined}
+                          />
                           <path pathLength="1" d="M10 -10L-10 10" />
                         </g>
                       </g>
@@ -1245,7 +1258,7 @@ function App() {
                         [top, bottom],
                         [lowerTop, lowerBottom],
                       ].map(([y, end], row) =>
-                        i === 11 && row === 0 ? (
+                        hallPortraits[row][i] === null ? (
                           <path
                             key={y}
                             className="hall-vacancy fill-[#eedfc9]"
@@ -1257,7 +1270,7 @@ function App() {
                             transform={`translate(${x + width / 2} ${y}) skewY(${row ? 0 : i < 6 ? 15 : -17})`}
                           >
                             <image
-                              href={`/images/hall-of-fame/${String(row * 12 + i + 1).padStart(2, "0")}.jpg`}
+                              href={`/images/hall-of-fame/${String(hallPortraits[row][i]).padStart(2, "0")}.jpg`}
                               x={-width / 2}
                               width={width}
                               height={end - y}
@@ -1318,6 +1331,12 @@ function App() {
                           width="64"
                           height="80"
                           preserveAspectRatio="xMidYMid slice"
+                        />
+                        <rect
+                          className="hall-arrival"
+                          x="-35" y="-43" width="70" height="86" rx="2"
+                          fill="none" stroke="#ffdb70" strokeWidth="3"
+                          vectorEffect="non-scaling-stroke"
                         />
                       </g>
                     </g>
@@ -1398,7 +1417,7 @@ function App() {
                   alt="The graduate looks out over a golden-hour skyline as a glowing globe connects India to the world."
                 />
                 {activeSceneIndex === 11 && (
-                  <div className="global-effects absolute inset-0 z-1 has-[[data-rotated]]:before:hidden has-[[data-rotated]]:[&_.globe-routes]:hidden before:content-[''] before:absolute before:z-[3] before:pointer-events-none before:left-[62.7%] before:top-[30%] before:w-[12%] before:aspect-[3/2] before:-translate-x-1/2 before:-translate-y-1/2 before:bg-[url('/images/logo-kgs-transparent.png')] before:bg-center before:bg-contain before:bg-no-repeat before:brightness-0 before:invert before:opacity-24">
+                  <div className="global-effects absolute inset-0 z-1 has-[[data-rotated]]:before:hidden has-[[data-rotated]]:[&_.globe-routes]:hidden before:content-[''] before:absolute before:z-[3] before:pointer-events-none before:left-[62.7%] before:top-[40%] before:w-[6%] before:aspect-[3/2] before:-translate-x-1/2 before:-translate-y-1/2 before:bg-[url('/images/logo-kgs-transparent.png')] before:bg-center before:bg-contain before:bg-no-repeat before:brightness-0 before:invert before:opacity-24">
                     <SceneEffects checkpoint={12} />
                     <GlobeRoutes />
                     <InteractiveGlobe interactive={false} />
@@ -1465,16 +1484,24 @@ function App() {
                   ))}
                 </div>
               )}
-              <button
-                className={detailsLinkClasses}
-                ref={detailsLinkRef}
-                onClick={() => setDetailsOpen(true)}
-              >
-                {nextCheckpoint
-                  ? "Details"
-                  : "View regions and contact details"}{" "}
-                <span aria-hidden="true">→</span>
-              </button>
+              {activeCheckpoint.programId ? (
+                <a
+                  className={detailsLinkClasses}
+                  href={`/programs/?program=${activeCheckpoint.programId}`}
+                  aria-label={`Details for ${activeCheckpoint.title}`}
+                >
+                  Details <span aria-hidden="true">→</span>
+                </a>
+              ) : !nextCheckpoint && (
+                <button
+                  className={detailsLinkClasses}
+                  ref={detailsLinkRef}
+                  onClick={() => setDetailsOpen(true)}
+                >
+                  View regions and contact details{" "}
+                  <span aria-hidden="true">→</span>
+                </button>
+              )}
             </div>
             {nextCheckpoint ? (
               <button
