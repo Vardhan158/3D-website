@@ -1484,7 +1484,7 @@ function App() {
                   ))}
                 </div>
               )}
-              {activeCheckpoint.programId ? (
+              {activeCheckpoint.programId && (
                 <a
                   className={detailsLinkClasses}
                   href={`/programs/?program=${activeCheckpoint.programId}`}
@@ -1492,15 +1492,6 @@ function App() {
                 >
                   Details <span aria-hidden="true">→</span>
                 </a>
-              ) : !nextCheckpoint && (
-                <button
-                  className={detailsLinkClasses}
-                  ref={detailsLinkRef}
-                  onClick={() => setDetailsOpen(true)}
-                >
-                  View regions and contact details{" "}
-                  <span aria-hidden="true">→</span>
-                </button>
               )}
             </div>
             {nextCheckpoint ? (
@@ -1529,17 +1520,6 @@ function App() {
                 >
                   Email KGS Careers <span aria-hidden="true">↗</span>
                 </a>
-                <button
-                  type="button"
-                  className={detailsLinkClasses}
-                  onClick={() => {
-                    setIsPlaying(true);
-                    window.scrollTo(0, 0);
-                    navigateRef.current?.(-activeSceneIndex, true);
-                  }}
-                >
-                  Replay the journey <span aria-hidden="true">↻</span>
-                </button>
               </div>
             )}
           </div>
