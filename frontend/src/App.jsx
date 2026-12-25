@@ -1593,13 +1593,16 @@ function App() {
                   WhatsApp
                 </span>
               </a>
-              <div className="relative">
+              <div
+                className="relative"
+                onMouseEnter={() => setContactOpen(true)}
+                onMouseLeave={() => setContactOpen(false)}
+              >
                 <button
                   type="button"
                   className="journey-floating-actions__button group/action border-0 cursor-pointer shadow-[0_8px_22px_rgba(8,36,92,0.2)] transition-[transform,box-shadow] duration-180 ease-[ease] hover:[transform:translateY(-3px)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.26)] focus-visible:outline-3 focus-visible:outline-[#25796e] focus-visible:outline-offset-3 relative grid w-[48px] h-[48px] place-items-center rounded-[50%] text-[#fff] journey-floating-actions__button--contact bg-[#08245c]"
                   ref={contactButtonRef}
                   aria-label="Contact KGS"
-                  onClick={() => setContactOpen(!contactOpen)}
                 >
                   <MessageCircle size={21} aria-hidden="true" />
                   <span
