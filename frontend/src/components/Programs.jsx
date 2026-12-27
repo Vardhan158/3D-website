@@ -41,7 +41,7 @@ function Topics({ items }) {
 const programs = [
   { id: "python", name: "Python Full Stack", logo: "python-logo-notext.png", page: 4 },
   { id: "java", name: "Java Full Stack", logo: "java-logo.webp", page: 5 },
-  { id: "ai-ml", name: "Artificial Intelligence & Machine Learning", logo: "aiml-logo.jpg", page: 6 },
+  { id: "ai-ml", name: "AI & ML", logo: "aiml-logo.jpg", page: 6 },
   { id: "data", name: "Data Engineering", logo: "data-engineering-logo.webp", page: 7 },
 ];
 
@@ -69,9 +69,11 @@ function Catalog() {
       </h1>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {programs.map(({ id, name, logo, page }, index) => (
-          <article key={id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-[0_5px_20px_#09295712] transition hover:-translate-y-1 hover:shadow-lg sm:p-4">
+          <article key={id} className="group flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-[0_5px_20px_#09295712] transition duration-200 hover:-translate-y-1 hover:border-[#0056b3]/40 hover:shadow-[0_12px_30px_#09295724] sm:p-4">
             <div className="flex min-h-20 items-center gap-2 max-[480px]:flex-col max-[480px]:items-start">
-              <img className="size-14 shrink-0 rounded-lg object-contain" src={"/images/" + logo} alt="" />
+              <div className="grid size-20 shrink-0 place-items-center rounded-xl bg-[#f4f8ff] p-2 transition-transform duration-200 group-hover:scale-105">
+                <img className="size-14 object-contain" src={"/images/" + logo} alt="" />
+              </div>
               <div>
                 <span className="text-xs tracking-wide text-[#0056b3] uppercase">Stream {index + 1}</span>
                 <h2 className="text-base leading-snug">{name}</h2>
@@ -82,7 +84,7 @@ function Catalog() {
               <p className="text-sm">{streams[index][2]}</p>
               <p>{guide[page].items[1].children.length} skill areas · {rolesFor(page).length} project roles</p>
             </div>
-            <a href={"?program=" + id} aria-label={"Explore " + name} className="flex items-center justify-center gap-2 rounded-md border border-[#0056b3] py-2.5 text-xs text-[#0056b3] transition-colors hover:bg-[#0056b3] hover:text-white">
+            <a href={"/programs/?program=" + id} aria-label={"Explore " + name} className="flex items-center justify-center gap-2 rounded-md border border-[#0056b3] py-2.5 text-xs text-[#0056b3] transition-colors duration-200 hover:bg-[#0056b3] hover:text-white">
               Explore <ArrowRight size={16} />
             </a>
           </article>

@@ -110,7 +110,7 @@ export function renderEarth(canvas, locations, india, ready) {
   ctx.fill();
   const pinMap = new THREE.CanvasTexture(pin);
   pinMap.colorSpace = THREE.SRGBColorSpace;
-  const white = new THREE.SpriteMaterial({ map: pinMap, depthWrite: false, depthTest: false });
+  const white = new THREE.SpriteMaterial({ map: pinMap, depthWrite: false, depthTest: true });
   const green = white.clone();
   green.color.setHex(0xacdf67);
   const halo = new THREE.MeshBasicMaterial({ color: 0xacdf67, transparent: true, opacity: 0.36, depthWrite: false });

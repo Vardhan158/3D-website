@@ -43,7 +43,7 @@ function Watermark() {
 
 export function SiteFooter() {
   return (
-    <footer className="relative grow bg-[#03172e] px-[4vw] pt-12 pb-6 text-sm leading-7 text-white">
+    <footer className="relative grow bg-[#03172e] px-[4vw] pt-12 pb-[112px] text-sm leading-7 text-white">
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-8 md:grid-cols-3 [&_a:hover]:underline">
           <div>

@@ -70,7 +70,7 @@ export function BelowHeroSection({ setContactOpen }) {
       aria-label="Hire Train Deploy Model"
     >
       {/* 1. Existing Standalone Banner */}
-      <div className="flex items-center justify-center w-full h-[110px] min-h-[110px] bg-white box-border px-[4vw] m-0 max-sm:h-[80px] max-sm:min-h-[80px] max-sm:px-[16px]">
+      <div className="flex items-center justify-center w-full bg-white box-border px-[4vw] py-4 m-0 max-sm:px-[16px] max-sm:py-3">
         <div className="flex items-center justify-center flex-nowrap whitespace-nowrap gap-[clamp(12px,2.2vw,28px)] text-center max-sm:gap-[8px]">
           <span className="text-[#0b3470] font-['Poppins',Arial,sans-serif] text-[clamp(18px,2.4vw,32px)] font-bold tracking-[0.12em] uppercase leading-none whitespace-nowrap inline-block animate-[word-pulse_3.2s_ease-in-out_infinite] [animation-delay:calc(var(--i,0)*0.4s)] transition-all duration-250 cursor-default hover:-translate-y-[3px] hover:scale-[1.06] hover:drop-shadow-[0_4px_14px_rgba(11,52,112,0.25)] max-sm:text-[clamp(14px,4.5vw,20px)]" style={{ "--i": 0 }}>
             HIRE
@@ -108,6 +108,10 @@ export function BelowHeroSection({ setContactOpen }) {
           decoding="async"
         />
         <div className="absolute inset-0 bg-[#0b2450]/[0.78] z-[2] pointer-events-none" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-10 sm:h-14 bg-[linear-gradient(to_bottom,white,rgba(231,240,252,0.55)_40%,transparent)]"
+        />
 
         <div className="relative z-[5] w-full max-w-[1100px] mx-auto flex flex-col items-center text-center">
           <h2 className="text-white font-['Poppins',Arial,sans-serif] text-[clamp(32px,4.2vw,56px)] font-extrabold leading-[1.15] text-center m-0 mb-[16px] tracking-[-0.02em]">
@@ -122,9 +126,9 @@ export function BelowHeroSection({ setContactOpen }) {
             them ready.
           </p>
 
-          <div className="bg-white rounded-[16px] shadow-[0_16px_40px_rgba(11,36,80,0.28)] flex flex-col md:flex-row items-stretch w-full max-w-[1020px] mx-auto mb-[36px] overflow-hidden max-md:rounded-[16px]">
-            <div className="flex-1 flex items-center justify-center gap-[12px] p-[22px_24px] box-border max-md:p-[16px]">
-              <div className="text-[#0b2450] font-['Poppins',Arial,sans-serif] text-[clamp(28px,3vw,44px)] font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap">
+          <div className="bg-white rounded-[16px] shadow-[0_16px_40px_rgba(11,36,80,0.28)] flex flex-col lg:flex-row items-stretch w-full max-w-[1020px] mx-auto mb-[36px] overflow-hidden max-lg:rounded-[16px]">
+            <div className="flex-1 grid grid-cols-[2.65em_126px] items-center justify-center gap-3 py-4 lg:py-[22px] text-[clamp(28px,3vw,42px)]">
+              <div className="text-[#0b2450] font-['Poppins',Arial,sans-serif] text-right tabular-nums font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap">
                 <CountUpNumber
                   target={200}
                   suffix="+"
@@ -133,16 +137,16 @@ export function BelowHeroSection({ setContactOpen }) {
                   startAnimate={startAnimate}
                 />
               </div>
-              <div className="flex flex-col text-left gap-[2px]">
+              <div className="flex flex-col text-left gap-1">
                 <span className="text-[#70bf44] font-['Poppins',Arial,sans-serif] text-[11px] font-bold tracking-[0.08em] uppercase leading-none">HIRE</span>
                 <span className="text-[#334155] font-['Poppins',Arial,sans-serif] text-[12px] font-medium leading-[1.25] whitespace-nowrap">candidates / month</span>
               </div>
             </div>
 
-            <div className="w-[1px] md:w-[1px] max-md:w-full max-md:h-[1px] bg-[#e2e8f0] shrink-0 my-[12px] max-md:my-0" aria-hidden="true" />
+            <div className="w-[1px] lg:w-[1px] max-lg:w-full max-lg:h-[1px] bg-[#e2e8f0] shrink-0 my-[12px] max-lg:my-0" aria-hidden="true" />
 
-            <div className="flex-1 flex items-center justify-center gap-[12px] p-[22px_24px] box-border max-md:p-[16px]">
-              <div className="text-[#0b2450] font-['Poppins',Arial,sans-serif] text-[clamp(28px,3vw,44px)] font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap">
+            <div className="flex-1 grid grid-cols-[2.65em_126px] items-center justify-center gap-3 py-4 lg:py-[22px] text-[clamp(28px,3vw,42px)]">
+              <div className="text-[#0b2450] font-['Poppins',Arial,sans-serif] text-right tabular-nums font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap">
                 <CountUpNumber
                   target={4}
                   suffix=""
@@ -151,16 +155,16 @@ export function BelowHeroSection({ setContactOpen }) {
                   startAnimate={startAnimate}
                 />
               </div>
-              <div className="flex flex-col text-left gap-[2px]">
+              <div className="flex flex-col text-left gap-1">
                 <span className="text-[#70bf44] font-['Poppins',Arial,sans-serif] text-[11px] font-bold tracking-[0.08em] uppercase leading-none">TRAIN</span>
                 <span className="text-[#334155] font-['Poppins',Arial,sans-serif] text-[12px] font-medium leading-[1.25] whitespace-nowrap">industry streams</span>
               </div>
             </div>
 
-            <div className="w-[1px] md:w-[1px] max-md:w-full max-md:h-[1px] bg-[#e2e8f0] shrink-0 my-[12px] max-md:my-0" aria-hidden="true" />
+            <div className="w-[1px] lg:w-[1px] max-lg:w-full max-lg:h-[1px] bg-[#e2e8f0] shrink-0 my-[12px] max-lg:my-0" aria-hidden="true" />
 
-            <div className="flex-1 flex items-center justify-center gap-[12px] p-[22px_24px] box-border max-md:p-[16px]">
-              <div className="text-[#0b2450] font-['Poppins',Arial,sans-serif] text-[clamp(28px,3vw,44px)] font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap">
+            <div className="flex-1 grid grid-cols-[2.65em_126px] items-center justify-center gap-3 py-4 lg:py-[22px] text-[clamp(28px,3vw,42px)]">
+              <div className="text-[#0b2450] font-['Poppins',Arial,sans-serif] text-right tabular-nums font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap">
                 <CountUpNumber
                   target={900}
                   suffix="+"
@@ -169,7 +173,7 @@ export function BelowHeroSection({ setContactOpen }) {
                   startAnimate={startAnimate}
                 />
               </div>
-              <div className="flex flex-col text-left gap-[2px]">
+              <div className="flex flex-col text-left gap-1">
                 <span className="text-[#70bf44] font-['Poppins',Arial,sans-serif] text-[11px] font-bold tracking-[0.08em] uppercase leading-none">DEPLOY</span>
                 <span className="text-[#334155] font-['Poppins',Arial,sans-serif] text-[12px] font-medium leading-[1.25] whitespace-nowrap">client companies</span>
               </div>
@@ -177,18 +181,18 @@ export function BelowHeroSection({ setContactOpen }) {
 
             <button
               type="button"
-              className="flex-none min-w-[190px] w-full max-w-none md:w-auto bg-[#70BF44] hover:bg-[#5ea835] text-white font-['Poppins',Arial,sans-serif] text-[16px] font-bold flex items-center justify-center gap-[8px] border-0 cursor-pointer px-[28px] py-[16px] md:py-0 transition-all duration-200 no-underline"
+              className="flex-none min-w-[190px] w-full max-w-none lg:w-auto bg-[#32752b] hover:bg-[#265c21] text-white font-['Poppins',Arial,sans-serif] text-[16px] font-bold flex items-center justify-center gap-[8px] border-0 cursor-pointer px-[28px] py-[16px] lg:py-0 transition-all duration-200 no-underline"
               onClick={() => setContactOpen && setContactOpen(true)}
             >
               Hire talent <span aria-hidden="true">→</span>
             </button>
           </div>
 
-          <div className="flex items-center justify-center gap-[16px] flex-wrap">
-            <span className="text-white/65 font-['Poppins',Arial,sans-serif] text-[11px] font-bold tracking-[0.14em] uppercase">
+          <div className="flex items-center justify-center gap-[18px] flex-wrap">
+            <span className="text-white/75 font-['Poppins',Arial,sans-serif] text-[12px] font-bold tracking-[0.14em] uppercase">
               OUR GROUP OF COMPANIES
             </span>
-            <div className="flex items-center gap-[12px] text-white font-['Poppins',Arial,sans-serif] text-[14px] font-bold tracking-[0.04em]">
+            <div className="flex items-center gap-[14px] text-white font-['Poppins',Arial,sans-serif] text-[19px] font-extrabold tracking-[0.025em] drop-shadow-[0_2px_5px_rgba(0,0,0,0.3)]">
               <span className="trusted-logo">InfyStrat</span>
               <span className="text-[#70bf44] text-[12px]">•</span>
               <span className="trusted-logo">StratNex</span>

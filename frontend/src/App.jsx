@@ -6,6 +6,7 @@ import CompanyGroup from "./components/CompanyGroup";
 import { playWalkthrough } from "./components/walkthrough";
 import { SceneEffects, cameraStyle } from "./components/SceneEffects";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { checkpoints } from "./content/checkpoints";
 import { checkpointDetails } from "./content/details";
@@ -1549,11 +1550,11 @@ function App() {
 
           <footer
             className="journey-controls [@media(max-width:768px)]:relative [@media(max-width:768px)]:inset-auto [@media(max-width:768px)]:order-3 [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:m-[8px_max(12px,env(safe-area-inset-right))_14px_max(12px,env(safe-area-inset-left))] bg-transparent absolute z-80 inset-[auto_2.5vw_0] h-[var(--navigation-space)] grid grid-cols-[minmax(0,_1fr)_auto] items-center gap-[clamp(12px,_1.5vw,_24px)] pb-[env(safe-area-inset-bottom,_0px)]"
-            inert={detailsOpen || contactOpen}
+            inert={detailsOpen}
           >
-            <nav className="journey-timeline bg-transparent [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden min-w-0 p-[10px_14px_12px] overflow-x-auto overflow-y-hidden max-w-[760px] mx-auto w-full" aria-label="Journey checkpoints">
+            <nav inert={contactOpen} className="journey-timeline bg-transparent [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden min-w-0 p-[10px_14px_12px] overflow-x-auto overflow-y-hidden max-w-[1012px] mx-auto w-full" aria-label="Journey checkpoints">
               <div
-                className="journey-timeline__steps [--marker:44px] [--marker-inset:22px] [--step-padding:4px] relative grid grid-cols-[repeat(var(--step-count),_minmax(0,_1fr))] min-w-[calc(var(--step-count)_*_82px)] pt-[var(--marker-inset)]"
+                className="journey-timeline__steps [--marker:44px] [--marker-inset:22px] [--step-padding:4px] relative grid grid-cols-[repeat(var(--step-count),_minmax(0,_1fr))] [@media(max-width:768px)]:min-w-[calc(var(--step-count)_*_82px)] pt-[var(--marker-inset)] [&>button]:grid-cols-1"
                 style={{ "--step-count": timelineSteps.length }}
               >
                 <div className="journey-timeline__line -translate-y-1/2 [inset-inline:calc(50%/var(--step-count))] absolute top-[calc(var(--marker-inset)_+_var(--step-padding)_+_var(--marker)_/_2)] h-[5px] overflow-hidden rounded-[99px] bg-[#d4e0ee]" aria-hidden="true">
@@ -1569,12 +1570,13 @@ function App() {
                       className={`journey-timeline__step group/step justify-items-center content-start border-0 bg-transparent cursor-pointer transition-[background] duration-200 ease-[ease] hover:bg-[#0056b3]/4 focus-visible:outline-3 focus-visible:outline-[#0056b3] focus-visible:outline-offset-2 relative grid gap-[6px] min-h-[90px] min-w-[50px] p-[var(--step-padding)_6px] rounded-[12px]${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}`}
                       data-step-index={index}
                       aria-label={`Go to checkpoint ${index + 1}: ${label}`}
+                      title={label}
                       aria-current={isActive ? "step" : undefined}
                       onClick={() =>
                         navigateRef.current?.(index - activeSceneIndex, true)
                       }
                     >
-                      <span className="journey-timeline__icon relative grid size-[var(--marker)] scale-95 place-items-center rounded-full bg-[#e2e8f0] text-[#475569] motion-safe:transition-[scale,translate,background-color,box-shadow,color] motion-safe:duration-300 ease-out group-[.is-done]/step:text-white group-[.is-done]/step:bg-[#0056b3] group-[.is-active]/step:-translate-y-2.5 group-[.is-active]/step:scale-120 group-[.is-active]/step:text-white group-[.is-active]/step:bg-[#08245c] group-[.is-active]/step:shadow-[0_0_0_5px_#ffffff80]">
+                      <span className="journey-timeline__icon relative grid size-[var(--marker)] scale-95 place-items-center rounded-full bg-[#e2e8f0] text-[#475569] motion-safe:transition-[scale,translate,background-color,box-shadow,color] motion-safe:duration-300 ease-out group-[.is-done]/step:text-white group-[.is-done]/step:bg-[#0056b3] group-[.is-active]/step:scale-120 group-[.is-active]/step:text-white group-[.is-active]/step:bg-[#08245c] group-[.is-active]/step:shadow-[0_0_0_5px_#ffffff80]">
                         {crop ? (
                           <svg
                             className="size-[86%] overflow-hidden rounded-full bg-white"
@@ -1587,13 +1589,8 @@ function App() {
                           <img src={image} alt="" className="size-[86%] rounded-full bg-white object-contain p-[3px]" />
                         )}
                       </span>
-                      <span className="journey-timeline__label invisible group-[.is-active]/step:visible -translate-y-1 text-white text-[clamp(12px,0.85vw,14px)] leading-[1.2] text-balance [text-shadow:0_1px_4px_#061930,0_0_8px_#061930] text-center">
-                        <span className="journey-timeline__label-full [@media(max-width:1535px)]:hidden">
-                          {label}
-                        </span>
-                        <span className="journey-timeline__label-short hidden [@media(max-width:1535px)]:inline">
-                          {shortTimelineLabels[index]}
-                        </span>
+                      <span className="journey-timeline__label translate-y-1 text-white text-[clamp(11px,1.2vw,12px)] leading-[1.25] text-balance [text-shadow:0_1px_3px_#061930,0_0_6px_#061930] text-center">
+                        {shortTimelineLabels[index]}
                       </span>
                     </button>
                   );
@@ -1601,10 +1598,10 @@ function App() {
               </div>
             </nav>
 
-            <div
-              className="journey-floating-actions grid gap-[12px]"
+            {createPortal(<div
+              className="journey-floating-actions fixed right-5 bottom-5 z-[1000] grid gap-[12px]"
               role="group"
-              aria-label="Contact KGS"
+              aria-label="Quick contact actions"
             >
               <a
                 className="journey-floating-actions__button group/action border-0 cursor-pointer shadow-[0_8px_22px_rgba(8,36,92,0.2)] transition-[transform,box-shadow] duration-180 ease-[ease] hover:[transform:translateY(-3px)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.26)] focus-visible:outline-3 focus-visible:outline-[#25796e] focus-visible:outline-offset-3 relative grid w-[48px] h-[48px] place-items-center rounded-[50%] text-[#fff] journey-floating-actions__button--whatsapp bg-[#25d366] [&_svg]:size-[25px]"
@@ -1620,35 +1617,41 @@ function App() {
                   />
                 </svg>
                 <span
-                  className="journey-floating-actions__label text-[12px] leading-normal [transform:translate(8px,-50%)] transition-[opacity,transform] duration-180 ease-[ease] shadow-[0_6px_18px_rgba(8,36,92,0.2)] group-[:is(:hover,:focus-visible)]/action:opacity-100 group-[:is(:hover,:focus-visible)]/action:[transform:translate(0,-50%)] absolute right-[calc(100%_+_10px)] top-[50%] p-[7px_11px] rounded-[6px] bg-[#fff] text-[#08245c] whitespace-nowrap opacity-0 pointer-events-none"
+                  className="journey-floating-actions__label"
                   aria-hidden="true"
                 >
-                  WhatsApp
+                  Chat on WhatsApp
                 </span>
               </a>
               <div
                 className="contact-popover-container relative"
-                onMouseEnter={handleContactMouseEnter}
-                onMouseLeave={handleContactMouseLeave}
+                onPointerEnter={event => {
+                  if (event.pointerType === "mouse") handleContactMouseEnter();
+                }}
+                onPointerLeave={event => {
+                  if (event.pointerType === "mouse") handleContactMouseLeave();
+                }}
               >
                 <button
                   type="button"
-                  className="journey-floating-actions__button group/action border-0 cursor-pointer shadow-[0_8px_22px_rgba(8,36,92,0.2)] transition-[transform,box-shadow] duration-180 ease-[ease] hover:[transform:translateY(-3px)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.26)] focus-visible:outline-3 focus-visible:outline-[#25796e] focus-visible:outline-offset-3 relative grid w-[48px] h-[48px] place-items-center rounded-[50%] text-[#fff] journey-floating-actions__button--contact bg-[#08245c]"
+                  className="journey-floating-actions__button group/action border-2 border-white/70 cursor-pointer cursor-pointer shadow-[0_8px_22px_rgba(8,36,92,0.2)] transition-[transform,box-shadow] duration-180 ease-[ease] hover:[transform:translateY(-3px)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.26)] focus-visible:outline-3 focus-visible:outline-[#25796e] focus-visible:outline-offset-3 relative grid w-[48px] h-[48px] place-items-center rounded-[50%] text-[#fff] journey-floating-actions__button--contact bg-[#08245c]"
                   ref={contactButtonRef}
                   aria-label="Contact KGS"
-                  onClick={() => setContactOpen((prev) => !prev)}
+                  aria-expanded={contactOpen}
+                  onClick={() => setContactOpen(true)}
                 >
                   <MessageCircle size={21} aria-hidden="true" />
                   <span
-                    className="journey-floating-actions__label text-[12px] leading-normal [transform:translate(8px,-50%)] transition-[opacity,transform] duration-180 ease-[ease] shadow-[0_6px_18px_rgba(8,36,92,0.2)] group-[:is(:hover,:focus-visible)]/action:opacity-100 group-[:is(:hover,:focus-visible)]/action:[transform:translate(0,-50%)] absolute right-[calc(100%_+_10px)] top-[50%] p-[7px_11px] rounded-[6px] bg-[#fff] text-[#08245c] whitespace-nowrap opacity-0 pointer-events-none"
+                    className="journey-floating-actions__label"
+                    hidden={contactOpen}
                     aria-hidden="true"
                   >
-                    Contact
+                    Contact KGS
                   </span>
                 </button>
 
                 {contactOpen && (
-                  <div className="absolute bottom-[calc(100%+12px)] right-0 w-[300px] sm:w-[340px] bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 z-[9999] text-[#08245c] text-left animate-in fade-in zoom-in-95 duration-200 pointer-events-auto">
+                  <div className="absolute bottom-[calc(100%+12px)] right-0 sm:bottom-0 sm:right-[calc(100%+12px)] w-[min(300px,90vw)] sm:w-[340px] bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 z-[9999] text-[#08245c] text-left animate-in fade-in zoom-in-95 duration-200 pointer-events-auto">
                     <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
                       <span className="text-[10px] font-bold tracking-widest text-[#0056b3] uppercase">
                         KAIZENTRIX GLOBAL SOLUTIONS
@@ -1684,7 +1687,7 @@ function App() {
                   </div>
                 )}
               </div>
-            </div>
+            </div>, document.body)}
           </footer>
 
           {detailsOpen && (

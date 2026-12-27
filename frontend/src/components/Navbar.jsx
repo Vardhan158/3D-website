@@ -21,7 +21,7 @@ export function Navbar({
 }) {
   return (
     <header
-      className="fixed inset-x-0 top-0 h-[var(--bar-height)] z-50 flex items-center justify-between px-4 sm:px-6 md:px-[2.5vw] rounded-b-2xl sm:rounded-b-3xl bg-white shadow-[0_1px_12px_rgba(9,41,97,0.08)] transition-all duration-200"
+      className="fixed inset-x-0 top-0 h-[var(--bar-height)] z-50 flex items-center justify-between xl:justify-center xl:gap-[clamp(32px,4vw,72px)] px-4 sm:px-6 md:px-[2.5vw] rounded-b-2xl sm:rounded-b-3xl bg-white shadow-[0_1px_12px_rgba(9,41,97,0.08)] transition-all duration-200"
       inert={detailsOpen || contactOpen ? "" : undefined}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -35,7 +35,7 @@ export function Navbar({
         }
       }}
     >
-      <a href="/" aria-label="Kaizentrix Global Solutions home" className="mr-2 block min-w-0 w-[min(310px,calc((var(--bar-height)-12px)*6.4))] xl:max-w-[23vw]">
+      <a href="/" aria-label="Kaizentrix Global Solutions home" className="mr-2 xl:mr-0 block min-w-0 w-[min(310px,calc((var(--bar-height)-12px)*6.4))] xl:max-w-[23vw]">
         <svg viewBox="0 0 800 124" className="block w-full" aria-hidden="true">
           <svg width="202" height="124" viewBox="98 0 404 240" overflow="hidden">
             <image href="/images/logo-kgs-transparent.png" width="600" height="400" />
@@ -51,7 +51,7 @@ export function Navbar({
       <nav
         id="site-links"
         aria-label="Primary"
-        className="hidden xl:flex absolute left-1/2 -translate-x-1/2 items-center gap-6 h-full"
+        className="hidden xl:flex items-center gap-6 h-full"
       >
         {navLabels.map((label) => (
           <a

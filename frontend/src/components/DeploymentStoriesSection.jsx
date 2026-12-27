@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import img1 from "../assets/img1.png";
 import img2 from "../assets/img2.png";
 import img3 from "../assets/img3.png";
@@ -34,19 +34,22 @@ const images = [
   img15,
 ];
 
-export function DeploymentStoryCards() {
+export function DeploymentStoryCards({ onSelect }) {
   return images.map((imgSrc, index) => (
-    <div
+    <button
+      type="button"
       key={imgSrc}
-      className="flex-[0_0_calc((100%-48px)/3)] max-lg:flex-[0_0_calc((100%-24px)/2)] max-sm:flex-[0_0_100%] [scroll-snap-align:start] bg-white border border-slate-200 rounded-[14px] overflow-hidden aspect-[1/1.12] shadow-[0_6px_20px_rgba(8,36,92,0.06)] flex items-center justify-center p-[8px]"
+      onClick={() => onSelect(imgSrc, index)}
+      className="flex-[0_0_calc((100%-48px)/3)] max-lg:flex-[0_0_calc((100%-24px)/2)] max-sm:flex-[0_0_100%] [scroll-snap-align:start] bg-white border border-slate-200 rounded-[14px] overflow-hidden aspect-[1/1.12] shadow-[0_6px_20px_rgba(8,36,92,0.06)] flex items-center justify-center p-[8px] cursor-zoom-in"
     >
       <img src={imgSrc} alt={`Deployment Story ${index + 1}`} className="w-full h-full object-contain block rounded-[8px]" />
-    </div>
+    </button>
   ));
 }
 
 export function DeploymentStoriesSection() {
   const scrollRef = useRef(null);
+  const [selectedStory, setSelectedStory] = React.useState(null);
 
   useEffect(() => {
     const track = scrollRef.current;
@@ -97,7 +100,7 @@ export function DeploymentStoriesSection() {
 
   return (
     <section className="relative z-10 w-full bg-white border-t border-slate-200" aria-label="Our Deployment Stories">
-      <div className="flex items-center justify-center w-full min-h-[220px] py-[60px] px-[4vw] bg-white box-border">
+      <div className="flex items-center justify-center w-full min-h-[170px] py-[34px] px-[4vw] bg-white box-border">
         <div className="flex flex-col items-center text-center max-w-[800px]">
           <span className="text-[#70b62c] font-['Poppins',Arial,sans-serif] text-[12px] font-bold tracking-[0.14em] uppercase mb-[8px]">
             KGS SUCCESS METRICS
@@ -114,7 +117,7 @@ export function DeploymentStoriesSection() {
       <div className="mx-auto flex max-w-[1240px] justify-end px-[calc(4vw+4px)] pb-2">
         <a
           href="/success-stories/"
-          className="text-sm font-semibold text-black no-underline hover:text-[#0056b3] hover:no-underline focus-visible:outline-2"
+          className="text-sm font-semibold text-[#0056b3] no-underline hover:text-[#08245c] hover:no-underline focus-visible:outline-2"
         >
           View More <span aria-hidden="true">&rarr;</span>
         </a>
@@ -130,7 +133,7 @@ export function DeploymentStoriesSection() {
         </button>
 
         <div className="flex gap-[24px] overflow-x-auto [scroll-snap-type:x_mandatory] [scroll-behavior:smooth] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-[12px] px-[4px]" ref={scrollRef}>
-          <DeploymentStoryCards />
+          <DeploymentStoryCards onSelect={(src, index) => setSelectedStory({ src, index })} />
         </div>
 
         <button
@@ -142,6 +145,14 @@ export function DeploymentStoriesSection() {
           <ChevronRight size={24} />
         </button>
       </div>
+      {selectedStory && (
+        <div className="fixed inset-0 z-[1100] grid place-items-center bg-[#061930]/80 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" onClick={() => setSelectedStory(null)}>
+          <button type="button" aria-label="Close enlarged story" onClick={() => setSelectedStory(null)} className="absolute right-5 top-5 grid size-11 place-items-center rounded-full border-0 bg-white text-[#08245c] shadow-lg">
+            <X size={22} />
+          </button>
+          <img src={selectedStory.src} alt="Enlarged deployment story" className="max-h-[92vh] max-w-[94vw] object-contain" onClick={(event) => event.stopPropagation()} />
+        </div>
+      )}
     </section>
   );
 }
