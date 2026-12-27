@@ -35,15 +35,17 @@ export function Navbar({
         }
       }}
     >
-      <div className="flex min-w-0 items-center">
-        <a href="/" aria-label="KGS home" className="block w-[min(28vw,calc((var(--bar-height)-6px)*2.5))] aspect-[600/240] cursor-pointer">
-          <img
-            src="/images/logo-kgs-transparent.png"
-            alt="KGS"
-            className="block w-full h-full object-contain scale-125 sm:scale-100"
-          />
-        </a>
-      </div>
+      <a href="/" aria-label="Kaizentrix Global Solutions home" className="mr-2 block min-w-0 w-[min(310px,calc((var(--bar-height)-12px)*6.4))] xl:max-w-[23vw]">
+        <svg viewBox="0 0 800 124" className="block w-full" aria-hidden="true">
+          <svg width="202" height="124" viewBox="98 0 404 240" overflow="hidden">
+            <image href="/images/logo-kgs-transparent.png" width="600" height="400" />
+          </svg>
+          <path d="M221 10V114" stroke="#bdc9d4" strokeWidth="2" />
+          <svg x="240" y="12" width="560" height="100" viewBox="19 285 560 100" overflow="hidden">
+            <image href="/images/logo-kgs-transparent.png" width="600" height="400" />
+          </svg>
+        </svg>
+      </a>
 
       {/* Desktop Navigation */}
       <nav
@@ -64,7 +66,7 @@ export function Navbar({
       </nav>
 
       {/* Action Buttons & Mobile Menu Toggle */}
-      <div className="flex items-center gap-2.5 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-2.5 sm:gap-3 max-[540px]:gap-1 max-[540px]:[&>a]:px-1.5 max-[540px]:[&>button:first-child]:px-1.5 max-[540px]:[&>a]:text-[10px] max-[540px]:[&>button:first-child]:text-[10px]">
         <button type="button"
           className="text-xs sm:text-[13px] font-semibold text-white bg-[#064c9a] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-[#08245c] shadow-sm whitespace-nowrap"
           onClick={() => setContactOpen(true)}

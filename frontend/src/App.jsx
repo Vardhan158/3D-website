@@ -6,23 +6,7 @@ import CompanyGroup from "./components/CompanyGroup";
 import { playWalkthrough } from "./components/walkthrough";
 import { SceneEffects, cameraStyle } from "./components/SceneEffects";
 import { useEffect, useRef, useState } from "react";
-import {
-  Award,
-  BrainCircuit,
-  Building2,
-  CalendarCheck,
-  Code2,
-  Compass,
-  Database,
-  Globe,
-  Handshake,
-  Menu,
-  X,
-  Mic,
-  MessageCircle,
-  Server,
-  Trophy,
-} from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
 import { checkpoints } from "./content/checkpoints";
 import { checkpointDetails } from "./content/details";
 import { checkpointTransitions } from "./content/transitions";
@@ -42,18 +26,19 @@ const HERO_IMAGE = "/images/graduate-journey-hero-corporate.webp";
 
 
 const timelineSteps = [
-  { label: "Journey Begins", Icon: Compass },
-  { label: "Interview · Hire · Train · Deploy", Icon: Handshake },
-  { label: "About KGS", Icon: Building2 },
-  { label: "Python Full Stack", Icon: Code2 },
-  { label: "Java Full Stack", Icon: Server },
-  { label: "AI & ML", Icon: BrainCircuit },
-  { label: "Data Engineering", Icon: Database },
-  { label: "15 Days to Deploy", Icon: CalendarCheck },
-  { label: "TechTalk & Life at KGS", Icon: Mic },
-  { label: "Hall of Fame", Icon: Trophy },
-  { label: "Talent Achievements", Icon: Award },
-  { label: "Global Presence", Icon: Globe },
+  // Scene crops use a shared 300 × 169 coordinate system.
+  { label: "Journey Begins", image: HERO_IMAGE, crop: "148 57 68 68" },
+  { label: "Interview · Hire · Train · Deploy", image: "/images/hire-train-deploy-interview-corporate.webp", crop: "112 17 150 150" },
+  { label: "About KGS", image: "/images/logo-kgs-transparent.png", crop: "67 -36 166 166" },
+  { label: "Python Full Stack", image: "/images/python-logo-notext.png" },
+  { label: "Java Full Stack", image: "/images/java-original.svg" },
+  { label: "AI & ML", image: "/images/aiml-logo.jpg" },
+  { label: "Data Engineering", image: "/images/data-engineering-logo.webp" },
+  { label: "15 Days to Deploy", image: "/images/deployment-readiness-corporate.webp", crop: "224 10 74 74" },
+  { label: "TechTalk & Life at KGS", image: "/images/techtalk-friday-corporate.webp", crop: "230 24 55 55" },
+  { label: "Hall of Fame", image: "/images/hall-graduate.png" },
+  { label: "Talent Achievements", image: "/images/deployment-confirmation-corporate.webp", crop: "118 2 82 82" },
+  { label: "Global Presence", image: "/images/global-presence-corporate.webp", crop: "134 0 108 108" },
 ];
 const shortTimelineLabels = [
   "Start",
@@ -1574,7 +1559,7 @@ function App() {
                 <div className="journey-timeline__line -translate-y-1/2 [inset-inline:calc(50%/var(--step-count))] absolute top-[calc(var(--marker-inset)_+_var(--step-padding)_+_var(--marker)_/_2)] h-[5px] overflow-hidden rounded-[99px] bg-[#d4e0ee]" aria-hidden="true">
                   <span className="block size-full origin-left bg-[linear-gradient(90deg,#0056b3,#65b32e)] transition-transform duration-850 ease-[cubic-bezier(0.25,1,0.5,1)]" style={{ transform: `scaleX(${timelineProgress})` }} />
                 </div>
-                {timelineSteps.map(({ label, Icon }, index) => {
+                {timelineSteps.map(({ label, image, crop }, index) => {
                   const isActive = index === activeSceneIndex;
                   const isDone = index < activeSceneIndex;
                   return (
@@ -1590,7 +1575,17 @@ function App() {
                       }
                     >
                       <span className="journey-timeline__icon relative grid size-[var(--marker)] scale-95 place-items-center rounded-full bg-[#e2e8f0] text-[#475569] motion-safe:transition-[scale,translate,background-color,box-shadow,color] motion-safe:duration-300 ease-out group-[.is-done]/step:text-white group-[.is-done]/step:bg-[#0056b3] group-[.is-active]/step:-translate-y-2.5 group-[.is-active]/step:scale-120 group-[.is-active]/step:text-white group-[.is-active]/step:bg-[#08245c] group-[.is-active]/step:shadow-[0_0_0_5px_#ffffff80]">
-                        <Icon size={22} strokeWidth={1.9} aria-hidden="true" />
+                        {crop ? (
+                          <svg
+                            className="size-[86%] overflow-hidden rounded-full bg-white"
+                            viewBox={crop}
+                            aria-hidden="true"
+                          >
+                            <image href={image} width="300" height="169" preserveAspectRatio="xMidYMid slice" />
+                          </svg>
+                        ) : (
+                          <img src={image} alt="" className="size-[86%] rounded-full bg-white object-contain p-[3px]" />
+                        )}
                       </span>
                       <span className="journey-timeline__label invisible group-[.is-active]/step:visible -translate-y-1 text-white text-[clamp(12px,0.85vw,14px)] leading-[1.2] text-balance [text-shadow:0_1px_4px_#061930,0_0_8px_#061930] text-center">
                         <span className="journey-timeline__label-full [@media(max-width:1535px)]:hidden">

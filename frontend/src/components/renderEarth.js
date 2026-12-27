@@ -92,27 +92,84 @@ export function renderEarth(canvas, locations, india, ready) {
   atmosphere.renderOrder = 2;
   earth.add(atmosphere);
 
-  const pin = new THREE.SphereGeometry(1, 16, 12);
-  const white = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const green = new THREE.MeshBasicMaterial({ color: 0xacdf67 });
-  const halo = new THREE.MeshBasicMaterial({ color: 0xacdf67, transparent: true, opacity: 0.36 });
-  locations.forEach(([longitude, latitude], index) => {
-    const marker = new THREE.Mesh(pin, index === 0 ? green : white);
-    marker.position.setFromSphericalCoords(1.012, THREE.MathUtils.degToRad(90 - latitude),
+  // A sprite keeps the pin upright while its tip follows the rotating surface.
+  const pin = document.createElement("canvas");
+  pin.width = pin.height = 64;
+  const ctx = pin.getContext("2d");
+  ctx.beginPath();
+  ctx.moveTo(32, 61);
+  ctx.bezierCurveTo(-40, -16, 104, -16, 32, 61);
+  ctx.fillStyle = "white";
+  ctx.fill();
+  ctx.strokeStyle = "#092957";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(32, 24, 8, 0, 2 * Math.PI);
+  ctx.fillStyle = "#092957";
+  ctx.fill();
+  const pinMap = new THREE.CanvasTexture(pin);
+  pinMap.colorSpace = THREE.SRGBColorSpace;
+  const white = new THREE.SpriteMaterial({ map: pinMap, depthWrite: false, depthTest: false });
+  const green = white.clone();
+  green.color.setHex(0xacdf67);
+  const halo = new THREE.MeshBasicMaterial({ color: 0xacdf67, transparent: true, opacity: 0.36, depthWrite: false });
+  const glowGeometry = new THREE.SphereGeometry(1, 12, 8);
+  const markers = locations.map(([longitude, latitude], index) => {
+    const marker = new THREE.Sprite(index === 0 ? green : white);
+    marker.center.set(0.5, 0);
+    marker.renderOrder = 4;
+    marker.position.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - latitude),
       THREE.MathUtils.degToRad(90 + longitude));
-    marker.scale.setScalar(index === 0 ? 0.026 : 0.015);
+    marker.scale.setScalar(index === 0 ? 0.135 : 0.1);
     earth.add(marker);
-    if (index === 0) {
-      const glow = new THREE.Mesh(pin, halo);
-      glow.renderOrder = 3;
-      glow.scale.setScalar(2.1);
-      marker.add(glow);
-    }
+    const glow = new THREE.Mesh(glowGeometry, halo);
+    glow.renderOrder = 3;
+    glow.scale.setScalar(0.36);
+    marker.add(glow);
+    return marker;
   });
+
+  // Cull by the pin's anchor, so the globe never clips part of a visible icon.
+  const anchor = new THREE.Vector3();
+  function updateMarkers() {
+    for (const marker of markers) {
+      marker.visible = anchor.copy(marker.position).applyQuaternion(earth.quaternion).z >= 0;
+    }
+  }
+  updateMarkers();
 
   function draw() {
     if (loaded && !disposed) renderer.render(scene, camera);
   }
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame;
+  let visible = false;
+  function pulse(time) {
+    const brightness = (1 + Math.cos(time * Math.PI / 900)) / 2;
+    highlight.material.opacity = 0.3 + 0.7 * brightness;
+    white.opacity = green.opacity = 0.8 + 0.2 * brightness;
+    halo.opacity = 0.7 * brightness;
+    draw();
+    frame = requestAnimationFrame(pulse);
+  }
+  function updatePulse() {
+    cancelAnimationFrame(frame);
+    if (visible && !motion.matches) {
+      frame = requestAnimationFrame(pulse);
+    } else {
+      highlight.material.opacity = 1;
+      white.opacity = green.opacity = 1;
+      halo.opacity = 0.36;
+      draw();
+    }
+  }
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePulse();
+  });
+  visibility.observe(canvas);
+  motion.addEventListener("change", updatePulse);
   const resize = new ResizeObserver(() => {
     const size = Math.min(1080, Math.round(canvas.clientWidth * devicePixelRatio));
     if (size) renderer.setSize(size, size, false);
@@ -133,12 +190,16 @@ export function renderEarth(canvas, locations, india, ready) {
     rotate(dx, dy) {
       earth.rotation.y += dx;
       earth.rotation.x = THREE.MathUtils.clamp(earth.rotation.x + dy, -Math.PI / 2, Math.PI / 2);
+      updateMarkers();
       draw();
     },
     dispose() {
       disposed = true;
+      visibility.disconnect();
+      motion.removeEventListener("change", updatePulse);
+      cancelAnimationFrame(frame);
       resize.disconnect();
-      for (const resource of [surface, ocean, clouds, ground, vapor, air, white, green, halo, sphere, pin]) {
+      for (const resource of [surface, ocean, clouds, ground, vapor, air, white, green, halo, sphere, pinMap, glowGeometry]) {
         resource.dispose();
       }
       highlight.material.map.dispose();
