@@ -1,5 +1,5 @@
 import ProgramHero from "./ProgramHero";
-﻿import { useEffect } from "react";
+import { useEffect } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { collections } from "../content/articles";
 import SitePage from "./SitePage";
@@ -48,14 +48,18 @@ export default function Articles({ collection }) {
 
   return (
     <SitePage activePage={title.toUpperCase()}>
-      {!selected && <ProgramHero theme="cwdp" title={title} endTitle="Kaizentrix Global Solutions" />}
-      <div id="overview" className="mx-auto scroll-mt-[var(--bar-height)] max-w-[1240px] px-5 py-12 lg:py-20">
+      {!selected && (
+        <div className="[&>section]:h-[calc(120svh_-_var(--bar-height))]">
+          <ProgramHero theme="cwdp" title={title} endTitle="Kaizentrix Global Solutions" />
+        </div>
+      )}
+      <div id="overview" className="mx-auto scroll-mt-[var(--bar-height)] max-w-[1240px] px-5 py-10 lg:py-14">
         {selected ? <Article post={selected} title={title} /> : (
           <>
-            <p className="mx-auto mt-4 mb-10 max-w-2xl text-center text-balance">{intro}</p>
+            <p className="mx-auto mt-2 mb-8 max-w-2xl text-center text-balance">{intro}</p>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map(post => (
-                <a key={post.slug} href={`?article=${post.slug}`} className="group flex flex-col rounded-2xl border border-slate-200 p-3 text-inherit shadow-sm transition-shadow hover:shadow-lg">
+                <a key={post.slug} href={`?article=${post.slug}`} className="group flex flex-col rounded-2xl border border-slate-200 p-3 text-inherit shadow-sm transition-shadow hover:shadow-lg bg-white">
                   <Cover post={post} />
                   <div className="flex flex-1 flex-col px-3 pt-6 pb-3">
                     <span className="text-xs uppercase tracking-widest text-[#0056b3]">{post.category}</span>
