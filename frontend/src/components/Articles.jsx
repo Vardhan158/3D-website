@@ -15,13 +15,15 @@ function Cover({ post }) {
   );
 }
 
-function Article({ post, title }) {
+function Article({ post, title, allPosts }) {
+  const relatedPosts = allPosts.filter(p => p.slug !== post.slug).slice(0, 2);
+
   return (
-    <article className="mx-auto max-w-3xl">
-      <a href={window.location.pathname} className="inline-flex items-center gap-2 text-sm font-semibold text-[#0056b3] hover:underline">
+    <article className="mx-auto max-w-[800px] px-4 sm:px-0">
+      <a href={window.location.pathname} className="inline-flex items-center gap-2 text-sm font-semibold text-[#0056b3] hover:underline mb-4">
         <ArrowLeft size={16} /> All {title}
       </a>
-      <div className="mt-8 flex items-center gap-3 text-xs font-semibold text-slate-500">
+      <div className="mt-4 flex items-center gap-3 text-xs font-semibold text-slate-500">
         <span className="uppercase tracking-wider text-[#0056b3] bg-blue-50 px-2.5 py-1 rounded-md">{post.category}</span>
         <span>•</span>
         <span className="flex items-center gap-1.5"><Calendar size={14} className="text-[#0056b3]" /> {post.date}</span>
@@ -30,7 +32,9 @@ function Article({ post, title }) {
       </div>
       <h1 className="mt-4 text-3xl leading-tight text-balance md:text-5xl font-bold text-[#08245c]">{post.title}</h1>
       <p className="my-6 text-lg text-slate-700 leading-relaxed">{post.summary}</p>
-      <Cover post={post} />
+      <div className="mb-10">
+        <Cover post={post} />
+      </div>
       {post.sections.map(([heading, body]) => (
         <section key={heading} className="mt-10">
           <h2 className="mb-3 text-2xl font-bold text-[#08245c]">{heading}</h2>
@@ -38,6 +42,24 @@ function Article({ post, title }) {
         </section>
       ))}
       {post.link && <a className="mt-8 inline-block text-[#0056b3] font-semibold hover:underline" href={post.link[0]}>{post.link[1]} &rarr;</a>}
+
+      {/* Related Articles Section */}
+      {relatedPosts.length > 0 && (
+        <div className="mt-16 pt-10 border-t border-slate-200">
+          <h3 className="text-xl font-bold text-[#0b3470] mb-6">Related {title}</h3>
+          <div className="grid gap-6 sm:grid-cols-2">
+            {relatedPosts.map(rel => (
+              <a key={rel.slug} href={`?article=${rel.slug}`} className="group flex flex-col rounded-2xl border border-slate-200 p-3 bg-white shadow-sm hover:shadow-md transition-all">
+                <div className="relative bg-slate-100 aspect-video rounded-xl overflow-hidden mb-3">
+                  <Cover post={rel} />
+                </div>
+                <h4 className="text-base font-bold text-[#0b3470] group-hover:text-[#0056b3] transition-colors line-clamp-2">{rel.title}</h4>
+                <span className="mt-3 text-xs font-semibold text-[#0056b3] flex items-center gap-1">Read article <ArrowRight size={14} /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </article>
   );
 }
@@ -70,7 +92,7 @@ export default function Articles({ collection }) {
         </div>
       )}
       <div id="overview" className="mx-auto scroll-mt-[var(--bar-height)] max-w-[1240px] px-5 py-10 lg:py-14">
-        {selected ? <Article post={selected} title={title} /> : (
+        {selected ? <Article post={selected} title={title} allPosts={posts} /> : (
           <>
             <div className="text-center mb-10">
               <h1 className="text-3xl md:text-5xl font-extrabold text-[#0b3470] uppercase tracking-tight">{title}</h1>
