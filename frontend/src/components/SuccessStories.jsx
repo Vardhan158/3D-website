@@ -141,6 +141,7 @@ export default function SuccessStories() {
                 </div>
               </div>
             ))}
+            <p className="col-span-full mt-2 text-center text-xl font-semibold text-[#0056b3]">Many more…</p>
           </div>
         )}
       </section>

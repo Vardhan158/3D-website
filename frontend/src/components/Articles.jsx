@@ -4,18 +4,61 @@ import { ArrowLeft, ArrowRight, Calendar, Clock, Filter } from "lucide-react";
 import { collections } from "../content/articles";
 import SitePage from "./SitePage";
 
-function Cover({ post }) {
+function Cover({ post, card = false }) {
   return (
     <img
       src={`/images/${post.image}-corporate.webp`}
       alt=""
       loading="lazy"
-      className="aspect-video w-full rounded-xl object-cover shadow-sm"
+      className={`block aspect-video w-full bg-slate-100 object-cover ${card ? "" : "rounded-xl shadow-sm"}`}
     />
   );
 }
 
-function Article({ post, title, allPosts, onBack }) {
+function Metadata({ post }) {
+  if (post.link || (!post.date && !post.readTime)) return null;
+  return (
+    <span className="flex flex-wrap items-center gap-3 text-[13px] font-normal text-slate-600">
+      {post.date && <span className="inline-flex items-center gap-1.5"><Calendar aria-hidden="true" size={15} />{post.date}</span>}
+      {post.readTime && <span className="inline-flex items-center gap-1.5"><Clock aria-hidden="true" size={15} />{post.readTime}</span>}
+    </span>
+  );
+}
+
+function ArticleCard({ post, onSelect, related = false }) {
+  const [href, action] = post.link ?? [`?article=${post.slug}`, "Read article"];
+  const Heading = related ? "h4" : "h2";
+  return (
+    <a
+      href={href}
+      onClick={event => onSelect(event, post)}
+      className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#dbe5f1] bg-white shadow-[0_4px_16px_rgba(8,36,92,0.06)] hover:border-blue-200 hover:shadow-[0_10px_26px_rgba(8,36,92,0.12)] motion-safe:transition-[translate,box-shadow,border-color] motion-safe:duration-200 motion-safe:hover:-translate-y-[4px] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#0056b3]"
+    >
+      <Cover post={post} card />
+      <div className="flex flex-1 flex-col p-5 xl:p-6">
+        {!related && (
+          <span className="mb-3 self-start rounded-full bg-[#eaf3ff] px-3 py-1 text-xs font-semibold leading-5 text-[#064c9a]">
+            {post.category}
+          </span>
+        )}
+        <Heading className="text-lg font-semibold leading-[1.35] text-[#08245c] group-hover:text-[#0056b3] md:min-h-[2.7em] xl:text-xl">
+          {post.title}
+        </Heading>
+        {!related && <p className="mt-2 text-[15px]">{post.summary}</p>}
+        <div className="mt-auto pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4">
+            {!related && <Metadata post={post} />}
+            <span className="ml-auto inline-flex items-center gap-2 text-sm font-semibold text-[#0056b3] underline-offset-4 group-hover:underline group-focus-visible:underline">
+              {action} <ArrowRight size={17} aria-hidden="true" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </a>
+  );
+}
+
+function Article({ post, title, allPosts, onBack, onSelect }) {
   const relatedPosts = allPosts.filter(p => p.slug !== post.slug).slice(0, 2);
 
   return (
@@ -29,10 +72,7 @@ function Article({ post, title, allPosts, onBack }) {
       </button>
       <div className="mt-4 flex items-center gap-3 text-xs font-semibold text-slate-500">
         <span className="uppercase tracking-wider text-[#0056b3] bg-blue-50 px-2.5 py-1 rounded-md">{post.category}</span>
-        <span>•</span>
-        <span className="flex items-center gap-1.5"><Calendar size={14} className="text-[#0056b3]" /> {post.date}</span>
-        <span>•</span>
-        <span className="flex items-center gap-1.5"><Clock size={14} className="text-[#0056b3]" /> {post.readTime}</span>
+        <Metadata post={post} />
       </div>
       <h1 className="mt-4 text-3xl leading-tight text-balance md:text-5xl font-bold text-[#08245c]">{post.title}</h1>
       <p className="my-6 text-lg text-slate-700 leading-relaxed">{post.summary}</p>
@@ -53,23 +93,7 @@ function Article({ post, title, allPosts, onBack }) {
           <h3 className="text-xl font-bold text-[#0b3470] mb-6">Related {title}</h3>
           <div className="grid gap-6 sm:grid-cols-2">
             {relatedPosts.map(rel => (
-              <a
-                key={rel.slug}
-                href={`?article=${rel.slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  sessionStorage.setItem(`kgs_${title}_scroll`, String(window.scrollY));
-                  window.history.pushState({ article: rel.slug }, "", `?article=${rel.slug}`);
-                  window.dispatchEvent(new PopStateEvent("popstate"));
-                }}
-                className="group flex flex-col rounded-2xl border border-slate-200 p-3 bg-white shadow-sm hover:shadow-md transition-all"
-              >
-                <div className="relative bg-slate-100 aspect-video rounded-xl overflow-hidden mb-3">
-                  <Cover post={rel} />
-                </div>
-                <h4 className="text-base font-bold text-[#0b3470] group-hover:text-[#0056b3] transition-colors line-clamp-2">{rel.title}</h4>
-                <span className="mt-3 text-xs font-semibold text-[#0056b3] flex items-center gap-1">Read article <ArrowRight size={14} /></span>
-              </a>
+              <ArticleCard key={rel.slug} post={rel} onSelect={onSelect} related />
             ))}
           </div>
         </div>
@@ -107,9 +131,11 @@ export default function Articles({ collection }) {
     return ["All", ...new Set(posts.map(p => p.category))];
   }, [posts]);
 
+  const showFilters = collection !== "news" && categories.length > 2;
   const filteredPosts = useMemo(() => {
+    if (!showFilters) return posts;
     return posts.filter(post => selectedCategory === "All" || post.category === selectedCategory);
-  }, [posts, selectedCategory]);
+  }, [posts, selectedCategory, showFilters]);
 
   useEffect(() => {
     sessionStorage.setItem(`kgs_${title}_category`, selectedCategory);
@@ -128,16 +154,18 @@ export default function Articles({ collection }) {
     }
   }, [selected, title]);
 
-  const handleSelectArticle = (e, articleSlug) => {
+  const handleSelectArticle = (e, post) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (!selected) sessionStorage.setItem(`kgs_${title}_scroll`, String(window.scrollY));
+    if (post.link) return;
     e.preventDefault();
-    sessionStorage.setItem(`kgs_${title}_scroll`, String(window.scrollY));
+    const articleSlug = post.slug;
     window.history.pushState({ article: articleSlug }, "", `?article=${articleSlug}`);
     setSlug(articleSlug);
     window.scrollTo(0, 0);
   };
 
   const handleBackToList = () => {
-    sessionStorage.setItem(`kgs_${title}_scroll`, String(window.scrollY));
     window.history.pushState({}, "", window.location.pathname);
     setSlug(null);
     setTimeout(() => {
@@ -156,7 +184,7 @@ export default function Articles({ collection }) {
         </div>
       )}
       <div id="overview" className="mx-auto scroll-mt-[var(--bar-height)] max-w-[1240px] px-5 py-10 lg:py-14">
-        {selected ? <Article post={selected} title={title} allPosts={posts} onBack={handleBackToList} /> : (
+        {selected ? <Article post={selected} title={title} allPosts={posts} onBack={handleBackToList} onSelect={handleSelectArticle} /> : (
           <>
             <div className="text-center mb-10">
               <h1 className="text-3xl md:text-5xl font-extrabold text-[#0b3470] uppercase tracking-tight">{title}</h1>
@@ -164,15 +192,16 @@ export default function Articles({ collection }) {
             </div>
 
             {/* Category Filter Tabs */}
-            {categories.length > 2 && (
-              <div className="mb-10 flex items-center justify-center gap-2 overflow-x-auto pb-2">
+            {showFilters && (
+              <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
                 <Filter size={16} className="text-slate-500 shrink-0 ml-1 mr-1" />
                 {categories.map(cat => (
                   <button
                     key={cat}
                     type="button"
+                    aria-pressed={selectedCategory === cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+                    className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0056b3] ${
                       selectedCategory === cat
                         ? "bg-[#0b3470] text-white border-[#0b3470] shadow-sm"
                         : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
@@ -184,30 +213,9 @@ export default function Articles({ collection }) {
               </div>
             )}
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 md:auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
               {filteredPosts.map(post => (
-                <a
-                  key={post.slug}
-                  href={`?article=${post.slug}`}
-                  onClick={(e) => handleSelectArticle(e, post.slug)}
-                  className="group flex flex-col rounded-2xl border border-slate-200 p-3 text-inherit shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-white"
-                >
-                  <div className="relative bg-slate-100 aspect-video rounded-xl overflow-hidden">
-                    <Cover post={post} />
-                  </div>
-                  <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
-                    <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
-                      <span className="uppercase tracking-widest text-[#0056b3] font-semibold">{post.category}</span>
-                      <span className="flex items-center gap-1 text-[11px]"><Clock size={12} className="text-[#0056b3]" /> {post.readTime}</span>
-                    </div>
-                    <h2 className="my-2 text-xl font-bold text-[#0b3470] leading-snug group-hover:text-[#0056b3] transition-colors line-clamp-2">{post.title}</h2>
-                    <p className="mb-4 text-sm text-slate-600 line-clamp-2 leading-relaxed">{post.summary}</p>
-                    <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                      <span className="flex items-center gap-1.5"><Calendar size={13} className="text-[#0056b3]" /> {post.date}</span>
-                      <span className="flex items-center gap-1 font-semibold text-[#0056b3] group-hover:translate-x-1 transition-transform">Read article <ArrowRight size={14} /></span>
-                    </div>
-                  </div>
-                </a>
+                <ArticleCard key={post.slug} post={post} onSelect={handleSelectArticle} />
               ))}
             </div>
           </>
