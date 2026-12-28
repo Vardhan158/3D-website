@@ -49,14 +49,17 @@ export default function Articles({ collection }) {
   return (
     <SitePage activePage={title.toUpperCase()}>
       {!selected && (
-        <div className="[&>section]:h-[calc(120svh_-_var(--bar-height))]">
+        <div className="[&>section]:h-[calc(110svh_-_var(--bar-height))]">
           <ProgramHero theme="cwdp" title={title} endTitle="Kaizentrix Global Solutions" />
         </div>
       )}
       <div id="overview" className="mx-auto scroll-mt-[var(--bar-height)] max-w-[1240px] px-5 py-10 lg:py-14">
         {selected ? <Article post={selected} title={title} /> : (
           <>
-            <p className="mx-auto mt-2 mb-8 max-w-2xl text-center text-balance">{intro}</p>
+            <div className="text-center mb-10">
+              <h1 className="text-3xl md:text-5xl font-extrabold text-[#0b3470] uppercase tracking-tight">{title}</h1>
+              <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600 text-base md:text-lg text-balance">{intro}</p>
+            </div>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map(post => (
                 <a key={post.slug} href={`?article=${post.slug}`} className="group flex flex-col rounded-2xl border border-slate-200 p-3 text-inherit shadow-sm transition-shadow hover:shadow-lg bg-white">
