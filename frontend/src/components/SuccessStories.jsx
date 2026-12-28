@@ -2,12 +2,13 @@ import React, { useState, useMemo, useEffect } from "react";
 import ProgramHero from "./ProgramHero";
 import SitePage from "./SitePage";
 import { successStoriesData } from "../content/successStoriesMeta";
-import { Search, Filter, X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
+import { Search, Filter, X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 
 export default function SuccessStories() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStream, setSelectedStream] = useState("All");
-  const [previewIndex, setPreviewIndex] = useState(null);
+  const [previewId, setPreviewId] = useState(null);
+  const [zoomScale, setZoomScale] = useState(1);
 
   const streams = ["All", "Python Full Stack", "Java Full Stack", "AI & ML", "Data Engineering"];
 
@@ -23,25 +24,47 @@ export default function SuccessStories() {
     });
   }, [searchQuery, selectedStream]);
 
+  const currentPreviewIndex = useMemo(() => {
+    if (!previewId) return -1;
+    return filteredStories.findIndex((s) => s.id === previewId);
+  }, [previewId, filteredStories]);
+
+  const activeStory = currentPreviewIndex >= 0 ? filteredStories[currentPreviewIndex] : null;
+
+  // Lock body scroll and reset zoom when preview modal opens/closes or changes
+  useEffect(() => {
+    if (previewId !== null) {
+      document.body.style.overflow = "hidden";
+      setZoomScale(1);
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [previewId]);
+
   // Keyboard navigation for preview modal
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (previewIndex === null) return;
-      if (e.key === "Escape") setPreviewIndex(null);
+      if (previewId === null || filteredStories.length === 0) return;
+      if (e.key === "Escape") setPreviewId(null);
       if (e.key === "ArrowRight") {
-        setPreviewIndex((prev) => (prev + 1) % filteredStories.length);
+        const nextIdx = (currentPreviewIndex + 1) % filteredStories.length;
+        setPreviewId(filteredStories[nextIdx].id);
       }
       if (e.key === "ArrowLeft") {
-        setPreviewIndex((prev) => (prev - 1 + filteredStories.length) % filteredStories.length);
+        const prevIdx = (currentPreviewIndex - 1 + filteredStories.length) % filteredStories.length;
+        setPreviewId(filteredStories[prevIdx].id);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [previewIndex, filteredStories.length]);
+  }, [previewId, currentPreviewIndex, filteredStories]);
 
   return (
     <SitePage activePage="SUCCESS STORIES">
-      <div className="[&>section]:h-[calc(130svh_-_var(--bar-height))]">
+      <div className="[&>section]:h-[calc(120svh_-_var(--bar-height))]">
         <ProgramHero theme="cwdp" title="Success Stories" endTitle="Kaizentrix Global Solutions" summary="Explore verified deployment success stories of our graduate engineers." />
       </div>
 
@@ -95,10 +118,7 @@ export default function SuccessStories() {
             {filteredStories.map((story) => (
               <div
                 key={story.id}
-                onClick={() => {
-                  const originalIndex = filteredStories.findIndex((s) => s.id === story.id);
-                  setPreviewIndex(originalIndex);
-                }}
+                onClick={() => setPreviewId(story.id)}
                 className="group relative bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-[0_4px_16px_rgba(8,36,92,0.06)] hover:shadow-[0_12px_28px_rgba(8,36,92,0.12)] transition-all duration-300 cursor-pointer flex flex-col"
               >
                 <div className="relative bg-slate-100 aspect-[1/1.12] overflow-hidden flex items-center justify-center p-3">
@@ -126,52 +146,95 @@ export default function SuccessStories() {
       </section>
 
       {/* Full-Resolution Image Preview Modal */}
-      {previewIndex !== null && filteredStories[previewIndex] && (
+      {activeStory && (
         <div
-          className="fixed inset-0 z-[1200] grid place-items-center bg-[#061930]/85 p-4 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-[1200] grid place-items-center bg-[#061930]/90 p-4 sm:p-8 backdrop-blur-md animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
-          onClick={() => setPreviewIndex(null)}
+          onClick={() => setPreviewId(null)}
         >
           <div className="relative max-w-5xl w-full max-h-[92vh] flex flex-col items-center justify-center" onClick={(e) => e.stopPropagation()}>
+            {/* Close Button positioned safely inside visible viewport */}
             <button
               type="button"
-              onClick={() => setPreviewIndex(null)}
-              className="absolute -top-12 right-0 sm:right-4 z-10 grid size-10 place-items-center rounded-full bg-white text-[#08245c] shadow-lg hover:bg-slate-100 transition-colors border-0 cursor-pointer"
+              onClick={() => setPreviewId(null)}
+              className="absolute -top-4 right-0 sm:top-2 sm:right-2 z-20 grid size-11 place-items-center rounded-full bg-white text-[#08245c] shadow-xl hover:bg-slate-100 transition-colors border-0 cursor-pointer"
               aria-label="Close preview"
             >
-              <X size={20} />
+              <X size={22} />
             </button>
 
-            <div className="relative bg-white rounded-2xl overflow-hidden shadow-2xl max-h-[82vh] flex items-center justify-center p-4">
-              <img
-                src={filteredStories[previewIndex].src}
-                alt={filteredStories[previewIndex].name}
-                className="max-h-[75vh] max-w-[90vw] object-contain rounded-lg"
-              />
+            {/* Image Container with Zoom Controls */}
+            <div className="relative bg-[#041224] rounded-2xl overflow-hidden shadow-2xl max-h-[74vh] w-full flex items-center justify-center p-4 border border-white/10">
+              <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 bg-black/65 backdrop-blur-sm rounded-lg p-1 text-white shadow-md">
+                <button
+                  type="button"
+                  onClick={() => setZoomScale((prev) => Math.min(prev + 0.25, 2.5))}
+                  className="p-1.5 hover:bg-white/20 rounded-md transition-colors border-0 bg-transparent text-white cursor-pointer"
+                  aria-label="Zoom in"
+                  title="Zoom in"
+                >
+                  <ZoomIn size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomScale((prev) => Math.max(prev - 0.25, 0.75))}
+                  className="p-1.5 hover:bg-white/20 rounded-md transition-colors border-0 bg-transparent text-white cursor-pointer"
+                  aria-label="Zoom out"
+                  title="Zoom out"
+                >
+                  <ZoomOut size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomScale(1)}
+                  className="p-1.5 hover:bg-white/20 rounded-md transition-colors border-0 bg-transparent text-white cursor-pointer"
+                  aria-label="Reset zoom"
+                  title="Reset zoom"
+                >
+                  <RotateCcw size={16} />
+                </button>
+              </div>
+
+              <div className="overflow-auto max-h-[68vh] max-w-full flex items-center justify-center p-2">
+                <img
+                  src={activeStory.src}
+                  alt={activeStory.name}
+                  style={{ transform: `scale(${zoomScale})`, transformOrigin: "center center" }}
+                  className="max-h-[64vh] max-w-[85vw] object-contain rounded-lg transition-transform duration-150 ease-out"
+                />
+              </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-between w-full px-4 text-white">
-              <div>
-                <h4 className="text-lg font-bold m-0">{filteredStories[previewIndex].name}</h4>
-                <p className="text-xs text-blue-200 m-0">{filteredStories[previewIndex].designation} • {filteredStories[previewIndex].college}</p>
+            {/* Candidate Info & Navigation Container */}
+            <div className="mt-4 flex flex-col sm:flex-row items-center justify-between w-full px-4 text-white gap-4 bg-[#0a2246] border border-white/10 rounded-2xl p-4 shadow-xl">
+              <div className="text-center sm:text-left">
+                <h4 className="text-lg font-bold text-white m-0">{activeStory.name}</h4>
+                <p className="text-xs font-semibold text-[#a2e4c2] mt-0.5 mb-1">{activeStory.designation}</p>
+                <p className="text-[11px] text-blue-100/90 m-0">{activeStory.college}</p>
               </div>
 
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setPreviewIndex((prev) => (prev - 1 + filteredStories.length) % filteredStories.length)}
-                  className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center gap-1 border-0 cursor-pointer"
+                  onClick={() => {
+                    const prevIdx = (currentPreviewIndex - 1 + filteredStories.length) % filteredStories.length;
+                    setPreviewId(filteredStories[prevIdx].id);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/25 text-white text-xs font-semibold transition-colors flex items-center gap-1 border-0 cursor-pointer shadow-sm"
                 >
                   <ChevronLeft size={16} /> Prev
                 </button>
-                <span className="text-xs text-slate-300">
-                  {previewIndex + 1} / {filteredStories.length}
+                <span className="text-xs font-medium text-slate-300 px-2">
+                  {currentPreviewIndex + 1} of {filteredStories.length}
                 </span>
                 <button
                   type="button"
-                  onClick={() => setPreviewIndex((prev) => (prev + 1) % filteredStories.length)}
-                  className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center gap-1 border-0 cursor-pointer"
+                  onClick={() => {
+                    const nextIdx = (currentPreviewIndex + 1) % filteredStories.length;
+                    setPreviewId(filteredStories[nextIdx].id);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/25 text-white text-xs font-semibold transition-colors flex items-center gap-1 border-0 cursor-pointer shadow-sm"
                 >
                   Next <ChevronRight size={16} />
                 </button>
