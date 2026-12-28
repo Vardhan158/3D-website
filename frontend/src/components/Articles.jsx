@@ -15,14 +15,18 @@ function Cover({ post }) {
   );
 }
 
-function Article({ post, title, allPosts }) {
+function Article({ post, title, allPosts, onBack }) {
   const relatedPosts = allPosts.filter(p => p.slug !== post.slug).slice(0, 2);
 
   return (
     <article className="mx-auto max-w-[800px] px-4 sm:px-0">
-      <a href={window.location.pathname} className="inline-flex items-center gap-2 text-sm font-semibold text-[#0056b3] hover:underline mb-4">
+      <button
+        type="button"
+        onClick={onBack}
+        className="inline-flex items-center gap-2 text-sm font-semibold text-[#0056b3] hover:underline mb-4 bg-transparent border-0 cursor-pointer p-0"
+      >
         <ArrowLeft size={16} /> All {title}
-      </a>
+      </button>
       <div className="mt-4 flex items-center gap-3 text-xs font-semibold text-slate-500">
         <span className="uppercase tracking-wider text-[#0056b3] bg-blue-50 px-2.5 py-1 rounded-md">{post.category}</span>
         <span>•</span>
@@ -49,7 +53,17 @@ function Article({ post, title, allPosts }) {
           <h3 className="text-xl font-bold text-[#0b3470] mb-6">Related {title}</h3>
           <div className="grid gap-6 sm:grid-cols-2">
             {relatedPosts.map(rel => (
-              <a key={rel.slug} href={`?article=${rel.slug}`} className="group flex flex-col rounded-2xl border border-slate-200 p-3 bg-white shadow-sm hover:shadow-md transition-all">
+              <a
+                key={rel.slug}
+                href={`?article=${rel.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  sessionStorage.setItem(`kgs_${title}_scroll`, String(window.scrollY));
+                  window.history.pushState({ article: rel.slug }, "", `?article=${rel.slug}`);
+                  window.dispatchEvent(new PopStateEvent("popstate"));
+                }}
+                className="group flex flex-col rounded-2xl border border-slate-200 p-3 bg-white shadow-sm hover:shadow-md transition-all"
+              >
                 <div className="relative bg-slate-100 aspect-video rounded-xl overflow-hidden mb-3">
                   <Cover post={rel} />
                 </div>
@@ -66,9 +80,28 @@ function Article({ post, title, allPosts }) {
 
 export default function Articles({ collection }) {
   const { title, intro, posts } = collections[collection];
-  const slug = new URLSearchParams(window.location.search).get("article");
+  const [slug, setSlug] = useState(() => new URLSearchParams(window.location.search).get("article"));
   const selected = posts.find(post => post.slug === slug);
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState(() => {
+    return sessionStorage.getItem(`kgs_${title}_category`) || "All";
+  });
+
+  useEffect(() => {
+    const onPopState = () => {
+      const currentSlug = new URLSearchParams(window.location.search).get("article");
+      setSlug(currentSlug);
+      if (!currentSlug) {
+        const savedScroll = sessionStorage.getItem(`kgs_${title}_scroll`);
+        if (savedScroll) {
+          setTimeout(() => {
+            window.scrollTo({ top: Number(savedScroll), behavior: "instant" });
+          }, 50);
+        }
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [title]);
 
   const categories = useMemo(() => {
     return ["All", ...new Set(posts.map(p => p.category))];
@@ -79,10 +112,41 @@ export default function Articles({ collection }) {
   }, [posts, selectedCategory]);
 
   useEffect(() => {
-    if (!selected) return;
-    document.title = selected.title + " | KGS";
-    document.querySelector('meta[name="description"]').content = selected.summary;
-  }, [selected]);
+    sessionStorage.setItem(`kgs_${title}_category`, selectedCategory);
+  }, [selectedCategory, title]);
+
+  useEffect(() => {
+    if (selected) {
+      document.title = selected.title + " | KGS";
+      document.querySelector('meta[name="description"]').content = selected.summary;
+      window.scrollTo(0, 0);
+    } else {
+      const savedScroll = sessionStorage.getItem(`kgs_${title}_scroll`);
+      if (savedScroll) {
+        window.scrollTo({ top: Number(savedScroll), behavior: "instant" });
+      }
+    }
+  }, [selected, title]);
+
+  const handleSelectArticle = (e, articleSlug) => {
+    e.preventDefault();
+    sessionStorage.setItem(`kgs_${title}_scroll`, String(window.scrollY));
+    window.history.pushState({ article: articleSlug }, "", `?article=${articleSlug}`);
+    setSlug(articleSlug);
+    window.scrollTo(0, 0);
+  };
+
+  const handleBackToList = () => {
+    sessionStorage.setItem(`kgs_${title}_scroll`, String(window.scrollY));
+    window.history.pushState({}, "", window.location.pathname);
+    setSlug(null);
+    setTimeout(() => {
+      const savedScroll = sessionStorage.getItem(`kgs_${title}_scroll`);
+      if (savedScroll) {
+        window.scrollTo({ top: Number(savedScroll), behavior: "instant" });
+      }
+    }, 50);
+  };
 
   return (
     <SitePage activePage={title.toUpperCase()}>
@@ -92,7 +156,7 @@ export default function Articles({ collection }) {
         </div>
       )}
       <div id="overview" className="mx-auto scroll-mt-[var(--bar-height)] max-w-[1240px] px-5 py-10 lg:py-14">
-        {selected ? <Article post={selected} title={title} allPosts={posts} /> : (
+        {selected ? <Article post={selected} title={title} allPosts={posts} onBack={handleBackToList} /> : (
           <>
             <div className="text-center mb-10">
               <h1 className="text-3xl md:text-5xl font-extrabold text-[#0b3470] uppercase tracking-tight">{title}</h1>
@@ -122,7 +186,12 @@ export default function Articles({ collection }) {
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredPosts.map(post => (
-                <a key={post.slug} href={`?article=${post.slug}`} className="group flex flex-col rounded-2xl border border-slate-200 p-3 text-inherit shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-white">
+                <a
+                  key={post.slug}
+                  href={`?article=${post.slug}`}
+                  onClick={(e) => handleSelectArticle(e, post.slug)}
+                  className="group flex flex-col rounded-2xl border border-slate-200 p-3 text-inherit shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-white"
+                >
                   <div className="relative bg-slate-100 aspect-video rounded-xl overflow-hidden">
                     <Cover post={post} />
                   </div>
