@@ -209,9 +209,15 @@ export default function SuccessStories() {
             {/* Candidate Info & Navigation Container */}
             <div className="mt-4 flex flex-col sm:flex-row items-center justify-between w-full px-4 text-white gap-4 bg-[#0a2246] border border-white/10 rounded-2xl p-4 shadow-xl">
               <div className="text-center sm:text-left">
-                <h4 className="text-lg font-bold text-[#FFFFFF] m-0">{activeStory.name}</h4>
-                <p className="text-xs font-semibold text-[#E2E8F0] mt-0.5 mb-1">{activeStory.designation}</p>
-                <p className="text-[11px] text-[#CBD5E1] m-0">{activeStory.college}</p>
+                <h4 style={{ color: "#FFFFFF", opacity: 1, fontSize: "18px", fontWeight: "bold", margin: 0 }}>
+                  {activeStory.name}
+                </h4>
+                <p style={{ color: "#E2E8F0", opacity: 1, fontSize: "14px", fontWeight: 600, margin: "4px 0 2px" }}>
+                  {activeStory.designation}
+                </p>
+                <p style={{ color: "#CBD5E1", opacity: 1, fontSize: "13px", fontWeight: 400, margin: 0 }}>
+                  {activeStory.college}
+                </p>
               </div>
 
               <div className="flex items-center gap-3">
