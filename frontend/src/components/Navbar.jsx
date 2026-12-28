@@ -21,7 +21,7 @@ export function Navbar({
 }) {
   return (
     <header
-      className="fixed inset-x-0 top-0 h-[var(--bar-height)] z-50 flex items-center justify-between xl:justify-center xl:gap-[clamp(32px,4vw,72px)] px-4 sm:px-6 md:px-[2.5vw] rounded-b-2xl sm:rounded-b-3xl bg-white shadow-[0_1px_12px_rgba(9,41,97,0.08)] transition-all duration-200"
+      className="fixed inset-x-0 top-0 h-[var(--bar-height)] z-50 flex items-center justify-between px-4 sm:px-6 md:px-[2.5vw] rounded-b-2xl sm:rounded-b-3xl bg-white shadow-[0_1px_12px_rgba(9,41,97,0.08)] transition-all duration-200"
       inert={detailsOpen || contactOpen ? "" : undefined}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -35,7 +35,8 @@ export function Navbar({
         }
       }}
     >
-      <a href="/" aria-label="Kaizentrix Global Solutions home" className="mr-2 xl:mr-0 block min-w-0 w-[min(310px,calc((var(--bar-height)-12px)*6.4))] xl:max-w-[23vw]">
+      {/* Logo on Left Edge */}
+      <a href="/" aria-label="Kaizentrix Global Solutions home" className="block min-w-0 w-[min(260px,calc((var(--bar-height)-12px)*6.4))] shrink-0">
         <svg viewBox="0 0 800 124" className="block w-full" aria-hidden="true">
           <svg width="202" height="124" viewBox="98 0 404 240" overflow="hidden">
             <image href="/images/logo-kgs-transparent.png" width="600" height="400" />
@@ -47,11 +48,11 @@ export function Navbar({
         </svg>
       </a>
 
-      {/* Desktop Navigation */}
+      {/* Desktop Navigation in the Middle */}
       <nav
         id="site-links"
         aria-label="Primary"
-        className="hidden xl:flex items-center gap-6 h-full"
+        className="hidden xl:flex items-center justify-center gap-6 absolute left-1/2 -translate-x-1/2 h-full"
       >
         {navLabels.map((label) => (
           <a
@@ -65,7 +66,7 @@ export function Navbar({
         ))}
       </nav>
 
-      {/* Action Buttons & Mobile Menu Toggle */}
+      {/* Action Buttons & Mobile Menu Toggle on Right Edge */}
       <div className="flex shrink-0 items-center gap-2.5 sm:gap-3 max-[540px]:gap-1 max-[540px]:[&>a]:px-1.5 max-[540px]:[&>button:first-child]:px-1.5 max-[540px]:[&>a]:text-[10px] max-[540px]:[&>button:first-child]:text-[10px]">
         <button type="button"
           className="text-xs sm:text-[13px] font-semibold text-white bg-[#064c9a] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-[#08245c] shadow-sm whitespace-nowrap"
