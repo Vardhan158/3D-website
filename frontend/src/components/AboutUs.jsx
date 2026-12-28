@@ -81,7 +81,8 @@ export default function AboutUs() {
         </div>
 
         <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <img className="mx-auto w-full max-w-4xl object-contain" src="/images/about-group.png" alt="KGS, InfyStrat, StratNex and GTV Power Ecosystem" loading="lazy" />
+          {/* Clip only the stray border below InfyStrat, clear of the center label. */}
+          <img className="mx-auto w-full max-w-4xl object-contain" style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 34.5% 100%, 34.5% 97%, 0 97%)" }} src="/images/about-group.png" alt="KGS, InfyStrat, StratNex and GTV Power Ecosystem" loading="lazy" />
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -123,17 +124,17 @@ export default function AboutUs() {
 
       <section className="bg-[#0b205a] px-6 py-14 text-white">
         <div className="mx-auto max-w-5xl">
-          <span className="text-xs font-bold tracking-widest text-[#74c23b] uppercase block mb-2">EXPERTISE</span>
+          <span className="text-xs font-bold tracking-widest text-[#b5ef82] uppercase block mb-2">EXPERTISE</span>
           <h2 className="mb-8 text-3xl md:text-4xl font-bold">Our Core Services</h2>
           <ul className="grid gap-4 md:grid-cols-2">
             {services.map((service, index) => {
               const Icon = serviceIcons[index];
               return (
-                <li className="flex items-center gap-4 rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-white transition-all hover:bg-white/10 hover:border-white/30" key={service}>
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#74c23b]">
+                <li className="flex items-center gap-4 rounded-xl border border-blue-100 bg-white px-5 py-4 text-[#0b205a] transition-colors hover:bg-blue-50 hover:border-blue-300" key={service}>
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#e4f0ff] text-[#064c9a]">
                     <Icon size={22} aria-hidden="true" />
                   </div>
-                  <span className="font-semibold text-base">{service}</span>
+                  <span className="font-semibold text-base text-[#0b205a]">{service}</span>
                 </li>
               );
             })}

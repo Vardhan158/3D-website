@@ -787,6 +787,9 @@ main.journey-page[data-active-scene="0"] .journey-caption {
     :is(.about-screen, .group-branch) {
     animation: group-reveal 550ms ease-out var(--reveal, 0s) backwards;
   }
+  #about-kgs.is-current .reception-board[data-playing="true"] .kgs-highlight {
+    animation: kgs-blink 1.5s ease-in-out infinite;
+  }
   .reception-board .group-branch {
     --reveal: 550ms;
   }
@@ -800,6 +803,12 @@ main.journey-page[data-active-scene="0"] .journey-caption {
     .reception-board[data-playing="false"]
     :is(.about-screen, .group-branch) {
     animation-play-state: paused !important;
+  }
+}
+@keyframes kgs-blink {
+  50% {
+    fill: #a3ee46;
+    filter: drop-shadow(0 0 6px #72ce16);
   }
 }
 @keyframes group-reveal {

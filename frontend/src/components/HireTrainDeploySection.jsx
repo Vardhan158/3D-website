@@ -81,8 +81,20 @@ export function HireTrainDeploySection({ autoplayActive }) {
             <div className="roadmap-step roadmap-step--training absolute -translate-x-1/2 -translate-y-full p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-white shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-[#08245c] text-[0.78cqw] font-[650] leading-[1.2] text-center whitespace-nowrap left-[79.72%] top-[15.25%]">
               <span>Train</span>
             </div>
-            <div className="roadmap-step roadmap-step--projects absolute -translate-x-1/2 translate-y-0 p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-white shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-[#08245c] text-[0.78cqw] font-[650] leading-[1.2] text-center w-[8.6cqw] whitespace-normal [text-wrap:balance] left-[87.05%] top-[19.3%]">
+            <div className="roadmap-step roadmap-step--projects absolute -translate-x-1/2 translate-y-0 p-[0.3cqw_0.48cqw] rounded-[0.3cqw] bg-[#00784c] shadow-[0_2px_6px_rgba(8,36,92,0.2)] text-white text-[0.78cqw] font-bold leading-[1.2] text-center w-[8.6cqw] whitespace-normal [text-wrap:balance] left-[87.05%] top-[19.3%]">
               <span>Deploy</span>
+              {Array.from({ length: 24 }, (_, i) => (
+                <i
+                  key={i}
+                  aria-hidden="true"
+                  className="deploy-confetti"
+                  style={{
+                    "--angle": `${i * 15}deg`,
+                    "--distance": `${4.8 + (i % 5) * 0.65}cqw`,
+                    backgroundColor: ["#ffbf24", "#00875a", "#1677ff", "#ff527b"][i % 4],
+                  }}
+                />
+              ))}
             </div>
             <div
               className="roadmap-step roadmap-step--complete absolute -translate-x-1/2 -translate-y-1/2 grid place-items-center w-[1.86cqw] aspect-square p-0 rounded-full bg-[#25796e] text-white left-[87.05%] top-[13.6%]"

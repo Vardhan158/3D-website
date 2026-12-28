@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import SitePage from "./SitePage";
 import ProgramHero from "./ProgramHero";
 import { ArrowUpRight, ArrowRight, CodeXml, Globe, Database, Cloud, Coffee, Layers, Network, Brain, Eye, Bot, Shield, Zap, ChartColumn, Users, Rocket, Briefcase, ListChecks, Workflow, Check, ChevronDown } from "lucide-react";
@@ -14,9 +15,58 @@ const streams = [
   [7, "data-engineering", "Collect data from multiple sources, transform it with Spark and create dashboards for business teams."],
 ];
 
-function GuideLink({ page }) {
+async function prepareGuide(src) {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(image, 0, 0);
+  // Follow the rounded badge on the 1500 × 2122 guide template.
+  // A rectangular crop would cut into the partner logos on pages 5 and 7.
+  ctx.scale(canvas.width / 1500, canvas.height / 2122);
+  ctx.fillStyle = "white";
+  ctx.arc(1465, 2085, 38, Math.PI, 2 * Math.PI);
+  ctx.fill();
+  ctx.fillRect(1427, 2084, 73, 38);
+  return new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.98));
+}
+
+function GuideActions({ page, stream }) {
+  const src = `/programs/guide-${page}.jpg`;
+  const [href, setHref] = useState(stream ? undefined : src);
+
+  useEffect(() => {
+    if (!stream) return;
+    let cancelled = false;
+    let url;
+    prepareGuide(src).then(blob => {
+      if (cancelled) return;
+      if (blob) url = URL.createObjectURL(blob);
+      setHref(url || src);
+    }).catch(() => {
+      if (!cancelled) setHref(src);
+    });
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [src, stream]);
+
+  if (!href) return <p role="status">Preparing guide…</p>;
   return (
-    <a className="mt-[22px] inline-flex items-center gap-1 text-[#0056b3] hover:underline" href={`/programs/guide-${page}.jpg`} target="_blank" rel="noreferrer">
+    <>
+      <GuideLink page={page} href={href} />
+      <a className="mt-4 block w-fit rounded-lg bg-[#0056b3] px-5 py-3 text-sm text-white" href={href} download={`guide-${page}.jpg`}>Download guide page</a>
+    </>
+  );
+}
+
+function GuideLink({ page, href }) {
+  return (
+    <a className="mt-[22px] inline-flex items-center gap-1 text-[#0056b3] hover:underline" href={href ?? `/programs/guide-${page}.jpg`} target="_blank" rel="noreferrer">
       View guide page {page} <ArrowUpRight size={16} />
     </a>
   );
@@ -242,15 +292,14 @@ function ProgramDetail({ program }) {
         <div className="mt-10 grid items-start gap-6 md:grid-cols-[1fr_2fr]">
           <div>
             <h2 className="text-2xl">Industry Experience Guide</h2>
-            <GuideLink page={page}/>
-            <a className="mt-4 block w-fit rounded-lg bg-[#0056b3] px-5 py-3 text-sm text-white" href={"/programs/guide-"+page+".jpg"} download>Download guide page</a>
+            <GuideActions key={page} page={page} stream={Boolean(stream)} />
           </div>
           <details className="group rounded-xl border border-blue-100 p-5 shadow-md">
             <summary className="flex cursor-pointer items-center justify-between gap-3 text-lg">
               {stream ? "View complete curriculum" : "View pathway details"}<ChevronDown className="shrink-0 group-open:rotate-180"/>
             </summary>
             {stream ? <Topics items={topics}/> : <>
-              <p className="mt-4">{items[pathway].text} KGS assigns engineers to client or in-house projects.</p>
+              <p className="mt-4">{items[pathway]?.text || summary} KGS assigns engineers to client or in-house projects.</p>
               <a className="mt-4 block text-blue-700" href="?program=deployment">15 days to project deployment →</a>
               <a className="mt-2 block text-blue-700" href="?program=techtalk">KGS TechTalk Friday →</a>
             </>}

@@ -7,7 +7,7 @@ import { playWalkthrough } from "./components/walkthrough";
 import { SceneEffects, cameraStyle } from "./components/SceneEffects";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Menu, X, MessageCircle } from "lucide-react";
+import { Menu, X, MessageCircle, ChevronLeft, ChevronRight } from "lucide-react";
 import { checkpoints } from "./content/checkpoints";
 import { checkpointDetails } from "./content/details";
 import { checkpointTransitions } from "./content/transitions";
@@ -30,7 +30,7 @@ const timelineSteps = [
   // Scene crops use a shared 300 × 169 coordinate system.
   { label: "Journey Begins", image: HERO_IMAGE, crop: "148 57 68 68" },
   { label: "Interview · Hire · Train · Deploy", image: "/images/hire-train-deploy-interview-corporate.webp", crop: "112 17 150 150" },
-  { label: "About KGS", image: "/images/logo-kgs-transparent.png", crop: "67 -36 166 166" },
+  { label: "About KGS", image: "/images/logo-kgs-transparent.png", crop: "25 -65 250 250", imageHeight: 120 },
   { label: "Python Full Stack", image: "/images/python-logo-notext.png" },
   { label: "Java Full Stack", image: "/images/java-original.svg" },
   { label: "AI & ML", image: "/images/aiml-logo.jpg" },
@@ -66,6 +66,24 @@ function DetailItems({ items }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function HallIdCard({ portrait, width, height }) {
+  const src = portrait == null
+    ? "/images/hall-graduate.png"
+    : `/images/hall-of-fame/${String(portrait).padStart(2, "0")}.jpg`;
+  return (
+    <svg x={-width / 2} y={height * 0.61} width={width} height={height * 0.39}
+      viewBox="0 0 100 78" preserveAspectRatio="none">
+      <path d="M23 0L50 39L77 0" fill="none" stroke="#0953aa" strokeWidth="6" />
+      <path d="M46 34h8v10h-8z" fill="#b6c7d8" />
+      <path d="M25 41h50v33H25z" fill="white" stroke="#15315a" strokeWidth="1.5" />
+      <path d="M25 41h50v6H25z" fill="#0754a6" />
+      <image href={src} x="28" y="49" width="16" height="21" preserveAspectRatio="xMidYMin slice" />
+      <image href="/images/LOGO.webp" x="47" y="48" width="25" height="18" />
+      <path d="M48 69h23" stroke="#66b639" strokeWidth="3" />
+    </svg>
   );
 }
 
@@ -438,9 +456,9 @@ const hallPortraits = [
 ];
 
 const deploymentSummaries = [
-  ["First impressions", "& communication"],
-  ["Workplace skills", "& résumé writing"],
-  ["Personal branding", "& interview prep"],
+  ["Introduce yourself", "with confidence"],
+  ["Build work skills", "and write a resume"],
+  ["Pitch your strengths", "in interviews"],
 ];
 
 const detailsLinkClasses =
@@ -610,14 +628,27 @@ function App() {
 
     autoplayStartedAtRef.current = performance.now();
 
-    const timer = window.setTimeout(() => {
+    let idleAt = 0;
+    const onPointerMove = () => {
+      idleAt = performance.now() + 3000;
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+
+    const advanceWhenIdle = () => {
+      const wait = idleAt - performance.now();
+      if (wait > 0) {
+        timer = window.setTimeout(advanceWhenIdle, wait);
+        return;
+      }
       const nextIndex = (activeSceneIndex + 1) % checkpoints.length;
       autoplayRemainingRef.current = 0;
       autoplayStartedAtRef.current = 0;
       navigateRef.current?.(nextIndex - activeSceneIndex, true);
-    }, delay);
+    };
+    let timer = window.setTimeout(advanceWhenIdle, delay);
 
     return () => {
+      window.removeEventListener("pointermove", onPointerMove);
       window.clearTimeout(timer);
       if (autoplayStartedAtRef.current) {
         const elapsed = performance.now() - autoplayStartedAtRef.current;
@@ -1051,24 +1082,18 @@ function App() {
                 <div className="absolute inset-0" aria-hidden="true">
                   <TrainingIdCard transform="translate(982 649) rotate(-4) scale(1.4)" />
                   {activeSceneIndex === 7 && <SceneEffects checkpoint={8} />}
-                  <svg className="absolute inset-0 size-full" viewBox="0 0 1671 941">
-                    {deploymentSummaries.map(([first, second], row) => (
-                      <g key={row} transform={`translate(1076 ${240 + 60 * row})`}>
-                        {(reduceMotion || row <= calendarRow) && (
-                          <g className="calendar-summary">
-                            <rect y="-28" width="184" height="56" rx="9" fill="#fffdf6" />
-                            <path d="M183 -7L192 0L183 7Z" fill="#fffdf6" />
-                            <text x="92" y="-4" textAnchor="middle" fill="#08245c" fontSize="17" fontWeight="600">
-                              {first}
-                              <tspan x="92" dy="21">{second}</tspan>
-                            </text>
-                          </g>
-                        )}
-                      </g>
-                    ))}
-                  </svg>
+                  <div className="calendar-summaries">
+                    {deploymentSummaries.map(([first, second], row) =>
+                      (reduceMotion || row <= calendarRow) && (
+                        <div className="calendar-summary" key={first}>
+                          <span>{first}</span>
+                          <span>{second}</span>
+                        </div>
+                      )
+                    )}
+                  </div>
                   <svg
-                    className="calendar-marks block absolute inset-0 w-full h-full stroke-[#748529] stroke-[4] [stroke-linecap:round] [stroke-dasharray:1] [&_text]:stroke-none [&_text]:fill-white [&_text]:font-bold [&_text]:text-[26px] [&_text]:font-sans"
+                    className="calendar-marks block absolute inset-0 w-full h-full stroke-[#748529] stroke-[4] [stroke-linecap:round] [stroke-dasharray:1] [&_text]:stroke-none [&_text]:fill-white [&_text]:font-semibold [&_text]:text-[26px] [&_text]:font-[Poppins,Arial,sans-serif] [&_text]:tabular-nums"
                     viewBox="0 0 1671 941"
                   >
                     {/* Replace the printed grid while following the paper's perspective. */}
@@ -1103,10 +1128,10 @@ function App() {
                         <g transform={`translate(${x} ${y}) rotate(-4)`}>
                           <path
                             pathLength="1"
-                            d="M-10 -10L10 10"
+                            d="M-12 0L-4 8"
                             onAnimationStart={i % 5 === 0 ? () => setCalendarRow(i / 5) : undefined}
                           />
-                          <path pathLength="1" d="M10 -10L-10 10" />
+                          <path pathLength="1" d="M-4 8L13 -10" />
                         </g>
                       </g>
                     ))}
@@ -1300,6 +1325,7 @@ function App() {
                               height={end - y}
                               preserveAspectRatio="xMidYMin slice"
                             />
+                            <HallIdCard portrait={hallPortraits[row][i]} width={width} height={end - y} />
                             <rect
                               x={-width / 2}
                               width={width}
@@ -1356,6 +1382,7 @@ function App() {
                           height="80"
                           preserveAspectRatio="xMidYMid slice"
                         />
+                        <g transform="translate(0 -40)"><HallIdCard width={64} height={80} /></g>
                         <rect
                           className="hall-arrival"
                           x="-35" y="-43" width="70" height="86" rx="2"
@@ -1404,6 +1431,19 @@ function App() {
               </div>
               <div className="achievement-confirmation motion-safe:[.is-current_&]:animate-[checkpoint-caption-in_450ms_ease-out_1s_both] [@media(max-width:768px)]:top-[42%] [@media(max-width:768px)]:right-[5%] [@media(max-width:768px)]:w-auto [@media(max-width:768px)]:p-[8px] [@media(max-width:768px)]:bg-[#102e54] [@media(max-width:768px)]:rounded-[10px] absolute top-[44%] right-[2%] w-[30%] text-center text-white">
                 <div className="assignment-seal relative w-[fit-content] m-auto" aria-hidden="true">
+                  {activeSceneIndex === 10 && !reduceMotion && Array.from({ length: 48 }, (_, i) => (
+                    <i
+                      key={i}
+                      className="confirmation-confetti"
+                      style={{
+                        "--drift": `${(i % 2 ? 1 : -1) * (5 + (i * 13) % 30)}vmin`,
+                        "--rise": `-${14 + (i * 17) % 25}vmin`,
+                        "--flight": `${1750 + (i * 137) % 900}ms`,
+                        animationDelay: `${1940 + (i * 43) % 280}ms`,
+                        backgroundColor: ["#ffcc45", "#47e5ba", "#ff7388", "#fff", "#65bbff"][i % 5],
+                      }}
+                    />
+                  ))}
                   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <circle
                       cx="24" cy="24" r="20" pathLength="1"
@@ -1548,6 +1588,26 @@ function App() {
             )}
           </div>
 
+          {!detailsOpen && !contactOpen && !menuOpen && (
+            <div className="pointer-events-none fixed inset-x-1 top-1/2 z-40 flex -translate-y-1/2 justify-between lg:inset-x-2">
+              {[-1, 1].map((direction) => {
+                const Icon = direction < 0 ? ChevronLeft : ChevronRight;
+                const target = (activeSceneIndex + direction + checkpoints.length) % checkpoints.length;
+                return (
+                  <button
+                    key={direction}
+                    type="button"
+                    aria-label={direction < 0 ? "Previous checkpoint" : "Next checkpoint"}
+                    onClick={() => navigateRef.current?.(target - activeSceneIndex, true)}
+                    className="pointer-events-auto grid size-8 cursor-pointer place-items-center rounded-full border border-white/60 bg-white/25 text-[#08245c] shadow-[inset_0_1px_1px_#ffffff80,0_2px_8px_#08245c24] backdrop-blur-md backdrop-saturate-150 transition-colors hover:bg-white/50 focus-visible:outline-2 focus-visible:outline-[#0056b3] lg:size-10"
+                  >
+                    <Icon size={21} strokeWidth={2.5} aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <footer
             className="journey-controls [@media(max-width:768px)]:relative [@media(max-width:768px)]:inset-auto [@media(max-width:768px)]:order-3 [@media(max-width:768px)]:h-auto [@media(max-width:768px)]:m-[8px_max(12px,env(safe-area-inset-right))_14px_max(12px,env(safe-area-inset-left))] bg-transparent absolute z-80 inset-[auto_2.5vw_0] h-[var(--navigation-space)] grid grid-cols-[minmax(0,_1fr)_auto] items-center gap-[clamp(12px,_1.5vw,_24px)] pb-[env(safe-area-inset-bottom,_0px)]"
             inert={detailsOpen}
@@ -1560,7 +1620,7 @@ function App() {
                 <div className="journey-timeline__line -translate-y-1/2 [inset-inline:calc(50%/var(--step-count))] absolute top-[calc(var(--marker-inset)_+_var(--step-padding)_+_var(--marker)_/_2)] h-[5px] overflow-hidden rounded-[99px] bg-[#d4e0ee]" aria-hidden="true">
                   <span className="block size-full origin-left bg-[linear-gradient(90deg,#0056b3,#65b32e)] transition-transform duration-850 ease-[cubic-bezier(0.25,1,0.5,1)]" style={{ transform: `scaleX(${timelineProgress})` }} />
                 </div>
-                {timelineSteps.map(({ label, image, crop }, index) => {
+                {timelineSteps.map(({ label, image, crop, imageHeight }, index) => {
                   const isActive = index === activeSceneIndex;
                   const isDone = index < activeSceneIndex;
                   return (
@@ -1583,7 +1643,7 @@ function App() {
                             viewBox={crop}
                             aria-hidden="true"
                           >
-                            <image href={image} width="300" height="169" preserveAspectRatio="xMidYMid slice" />
+                            <image href={image} width="300" height={imageHeight ?? 169} preserveAspectRatio={imageHeight ? "xMidYMin slice" : "xMidYMid slice"} overflow={imageHeight ? "hidden" : undefined} />
                           </svg>
                         ) : (
                           <img src={image} alt="" className="size-[86%] rounded-full bg-white object-contain p-[3px]" />

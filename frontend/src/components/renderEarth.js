@@ -1,4 +1,4 @@
-﻿import * as THREE from "three";
+import * as THREE from "three";
 import { geoPath } from "d3-geo";
 
 // Match a small equirectangular texture to the same longitude/latitude patch on Earth.
@@ -11,7 +11,7 @@ function indiaOverlay(india) {
   ctx.setTransform(scale, 0, 0, -scale, -west * scale, north * scale);
   ctx.beginPath();
   geoPath(null, ctx)(india);
-  ctx.fillStyle = "rgba(255, 165, 30, 0.78)";
+  ctx.fillStyle = "#ffad32";
   ctx.fill();
   ctx.strokeStyle = "#fff2b9";
   ctx.lineWidth = 0.46;
@@ -39,7 +39,9 @@ function indiaOverlay(india) {
 export function renderEarth(canvas, locations, india, ready) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-1.08, 1.08, 1.08, -1.08, 0.1, 10);
+  // Leave room above the pole for the tallest pin (0.135 * 61 / 64).
+  const extent = 1.15;
+  const camera = new THREE.OrthographicCamera(-extent, extent, extent, -extent, 0.1, 10);
   camera.position.z = 4;
   const earth = new THREE.Group();
   scene.add(earth);
@@ -93,48 +95,65 @@ export function renderEarth(canvas, locations, india, ready) {
   earth.add(atmosphere);
 
   // A sprite keeps the pin upright while its tip follows the rotating surface.
-  const pin = document.createElement("canvas");
-  pin.width = pin.height = 64;
-  const ctx = pin.getContext("2d");
-  ctx.beginPath();
-  ctx.moveTo(32, 61);
-  ctx.bezierCurveTo(-40, -16, 104, -16, 32, 61);
-  ctx.fillStyle = "white";
-  ctx.fill();
-  ctx.strokeStyle = "#092957";
-  ctx.lineWidth = 4;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(32, 24, 8, 0, 2 * Math.PI);
-  ctx.fillStyle = "#092957";
-  ctx.fill();
-  const pinMap = new THREE.CanvasTexture(pin);
-  pinMap.colorSpace = THREE.SRGBColorSpace;
-  const white = new THREE.SpriteMaterial({ map: pinMap, depthWrite: false, depthTest: true });
-  const green = white.clone();
-  green.color.setHex(0xacdf67);
-  const halo = new THREE.MeshBasicMaterial({ color: 0xacdf67, transparent: true, opacity: 0.36, depthWrite: false });
-  const glowGeometry = new THREE.SphereGeometry(1, 12, 8);
+  const tipY = 61;
+  function createPin(baseColor) {
+    const pin = document.createElement("canvas");
+    // Paint the base and tip at the same pixel so they rotate as one sprite.
+    pin.width = 64;
+    pin.height = 80;
+    const ctx = pin.getContext("2d");
+    ctx.beginPath();
+    ctx.arc(32, tipY, 15, 0, 2 * Math.PI);
+    ctx.fillStyle = baseColor;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(32, tipY);
+    ctx.bezierCurveTo(-40, -16, 104, -16, 32, tipY);
+    ctx.fillStyle = "white";
+    ctx.fill();
+    ctx.strokeStyle = "#092957";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(32, 24, 8, 0, 2 * Math.PI);
+    ctx.fillStyle = "#092957";
+    ctx.fill();
+    const pinMap = new THREE.CanvasTexture(pin);
+    pinMap.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.SpriteMaterial({ map: pinMap, depthWrite: false, depthTest: false });
+  }
+  const white = createPin("rgba(172, 223, 103, 0.8)");
+  const bengaluru = createPin("#ffad32");
   const markers = locations.map(([longitude, latitude], index) => {
-    const marker = new THREE.Sprite(index === 0 ? green : white);
-    marker.center.set(0.5, 0);
-    marker.renderOrder = 4;
+    const marker = new THREE.Sprite(index === 0 ? bengaluru : white);
+    marker.center.set(0.5, 1 - tipY / marker.material.map.image.height);
+    marker.renderOrder = index === 0 ? 5 : 4;
     marker.position.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - latitude),
       THREE.MathUtils.degToRad(90 + longitude));
-    marker.scale.setScalar(index === 0 ? 0.135 : 0.1);
     earth.add(marker);
-    const glow = new THREE.Mesh(glowGeometry, halo);
-    glow.renderOrder = 3;
-    glow.scale.setScalar(0.36);
-    marker.add(glow);
     return marker;
   });
 
-  // Cull by the pin's anchor, so the globe never clips part of a visible icon.
-  const anchor = new THREE.Vector3();
+  // Keep every sprite upright. Fit nearby icons to their projected spacing
+  // using the painted bounds of the pin and its base, with a small gutter.
   function updateMarkers() {
+    const visible = [];
     for (const marker of markers) {
-      marker.visible = anchor.copy(marker.position).applyQuaternion(earth.quaternion).z >= 0;
+      const tip = marker.position.clone().applyQuaternion(earth.quaternion);
+      marker.visible = tip.z >= 0;
+      if (marker.visible) visible.push({ marker, tip });
+    }
+    for (const { marker, tip } of visible) {
+      let width = marker === markers[0] ? 0.135 : 0.1;
+      for (const other of visible) {
+        if (marker === other.marker) continue;
+        const fit = Math.max(
+          Math.abs(tip.x - other.tip.x) / 0.8,
+          Math.abs(tip.y - other.tip.y) / 1.3,
+        );
+        width = Math.min(width, Math.max(0.045, fit));
+      }
+      marker.scale.set(width, width * marker.material.map.image.height / marker.material.map.image.width, 1);
     }
   }
   updateMarkers();
@@ -147,9 +166,7 @@ export function renderEarth(canvas, locations, india, ready) {
   let visible = false;
   function pulse(time) {
     const brightness = (1 + Math.cos(time * Math.PI / 900)) / 2;
-    highlight.material.opacity = 0.3 + 0.7 * brightness;
-    white.opacity = green.opacity = 0.8 + 0.2 * brightness;
-    halo.opacity = 0.7 * brightness;
+    white.opacity = bengaluru.opacity = 0.8 + 0.2 * brightness;
     draw();
     frame = requestAnimationFrame(pulse);
   }
@@ -158,9 +175,7 @@ export function renderEarth(canvas, locations, india, ready) {
     if (visible && !motion.matches) {
       frame = requestAnimationFrame(pulse);
     } else {
-      highlight.material.opacity = 1;
-      white.opacity = green.opacity = 1;
-      halo.opacity = 0.36;
+      white.opacity = bengaluru.opacity = 1;
       draw();
     }
   }
@@ -199,7 +214,7 @@ export function renderEarth(canvas, locations, india, ready) {
       motion.removeEventListener("change", updatePulse);
       cancelAnimationFrame(frame);
       resize.disconnect();
-      for (const resource of [surface, ocean, clouds, ground, vapor, air, white, green, halo, sphere, pinMap, glowGeometry]) {
+      for (const resource of [surface, ocean, clouds, ground, vapor, air, white, bengaluru, sphere, white.map, bengaluru.map]) {
         resource.dispose();
       }
       highlight.material.map.dispose();

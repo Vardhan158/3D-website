@@ -2,6 +2,7 @@ import React from "react";
 import { Menu, X } from "lucide-react";
 
 const navPaths = {
+  HOME: "/",
   STREAMS: "/programs/",
   "ABOUT US": "/about-us/",
   "SUCCESS STORIES": "/success-stories/",
@@ -14,7 +15,7 @@ const navLabels = Object.keys(navPaths);
 export function Navbar({
   menuOpen,
   setMenuOpen,
-  activePage,
+  activePage = "HOME",
   setContactOpen,
   detailsOpen,
   contactOpen,
@@ -36,7 +37,7 @@ export function Navbar({
       }}
     >
       {/* Logo on Left Edge */}
-      <a href="/" aria-label="Kaizentrix Global Solutions home" className="block min-w-0 w-[min(260px,calc((var(--bar-height)-12px)*6.4))] shrink-0">
+      <a href="/" aria-label="Kaizentrix Global Solutions home" className="block min-w-0 w-[min(360px,calc((var(--bar-height)-8px)*6.4))] mr-3 shrink">
         <svg viewBox="0 0 800 124" className="block w-full" aria-hidden="true">
           <svg width="202" height="124" viewBox="98 0 404 240" overflow="hidden">
             <image href="/images/logo-kgs-transparent.png" width="600" height="400" />
@@ -52,7 +53,7 @@ export function Navbar({
       <nav
         id="site-links"
         aria-label="Primary"
-        className="hidden xl:flex items-center justify-center gap-6 absolute left-1/2 -translate-x-1/2 h-full"
+        className="hidden xl:flex items-center justify-center gap-4 min-[1400px]:gap-6 mr-3 h-full shrink-0"
       >
         {navLabels.map((label) => (
           <a

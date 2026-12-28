@@ -1,8 +1,15 @@
 import { useRef } from "react";
 import { globalPresence } from "../content/global";
 
-const watermark = "KAIZENTRIX GLOBAL SOLOUTIONS";
+const watermark = "KAIZENTRIX GLOBAL SOLUTIONS";
 const year = new Date().getFullYear();
+
+const channels = [
+  ["Website", "https://www.kaizentrixglobal.com/"],
+  ["LinkedIn", "https://www.linkedin.com/company/kaizentrix-global-solutions-pvt-ltd/"],
+  ["Instagram", "https://www.instagram.com/kaizentrix_global_solutions?utm_source=qr"],
+  ["Location", "https://maps.app.goo.gl/ofG2SV8T3tu3EQze7"],
+];
 
 function Watermark() {
   const glow = useRef(null);
@@ -60,9 +67,34 @@ export function SiteFooter() {
           <address className="flex flex-col gap-2 not-italic">
             <h2 className="text-[#acdf67] uppercase">Contact KGS</h2>
             <a href={globalPresence.mapUrl}>{globalPresence.address}</a>
-            <a href="tel:+919187980031">+91 91879 80031</a>
+            <a href="tel:+919187980031">Mobile: +91 91879 80031</a>
+            <a href="tel:+918023143355">Landline: 080-23143355</a>
+            <a href={channels[0][1]}>www.kaizentrixglobal.com</a>
             <a className="wrap-anywhere" href="mailto:enquiry@kaizentrixglobal.com">enquiry@kaizentrixglobal.com</a>
           </address>
+        </div>
+        <div className="mt-8 grid gap-8 border-t border-white/15 pt-8 lg:grid-cols-2">
+          <section>
+            <h2 className="mb-3 uppercase text-[#acdf67]">Our global presence</h2>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-blue-50">
+              {["India", ...globalPresence.regions].map(region => (
+                <span key={region} className="whitespace-nowrap">{region}</span>
+              ))}
+            </div>
+          </section>
+          <nav aria-label="KGS links and QR codes" className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {channels.map(([label, url]) => (
+              <a key={label} href={url} className="group flex flex-col items-center gap-2 text-white">
+                <img
+                  src={`/images/kgs-qr-${label.toLowerCase()}.png`}
+                  alt=""
+                  loading="lazy"
+                  className="aspect-square w-full max-w-32 rounded-lg bg-white object-contain p-2"
+                />
+                <span className="group-hover:underline">{label}</span>
+              </a>
+            ))}
+          </nav>
         </div>
         <Watermark />
         <div className="flex flex-wrap justify-between gap-3 border-t border-white/15 pt-5 text-xs text-blue-100">

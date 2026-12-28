@@ -1,4 +1,4 @@
-﻿import { geoMercator, geoNaturalEarth1, geoPath } from "d3-geo";
+import { geoMercator, geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature, merge } from "topojson-client";
 import atlas from "world-atlas/land-110m.json";
 import indiaAtlas from "../content/india-states.json";
@@ -18,7 +18,7 @@ const points = {
   "United Kingdom": [-3, 55], "European Union": [10, 50], Greece: [22, 39],
   Egypt: [30, 27], Nigeria: [8, 9], Kenya: [38, 0], "South Africa": [25, -30],
   Qatar: [51, 25], UAE: [55, 24], "Saudi Arabia": [44, 23],
-  Japan: [138, 36], Philippines: [122, 13], Singapore: [104, 1], Australia: [134, -25],
+  Japan: [138, 36], Philippines: [121.05, 16.3], Singapore: [103.82, 1.35], Australia: [134, -25],
 };
 const bengaluru = [77.59, 12.97];
 const [x, y] = projection(bengaluru);
@@ -135,7 +135,7 @@ function PresenceGlobe({ regions, openIndia, closeIndia, indiaOpen }) {
           ref={canvas}
           role="img"
           aria-label="Globe highlighting India, Bengaluru and global regions"
-          className="absolute inset-0 size-full touch-auto cursor-grab rounded-full drop-shadow-[0_0_22px_#449bff55] active:cursor-grabbing"
+          className="absolute inset-0 size-full touch-auto cursor-grab drop-shadow-[0_0_22px_#449bff55] active:cursor-grabbing"
           onPointerDown={event => {
             if (!ready || event.pointerType !== "mouse" || !event.isPrimary || event.button !== 0) return;
             event.currentTarget.setPointerCapture(event.pointerId);
