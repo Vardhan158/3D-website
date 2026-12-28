@@ -58,7 +58,12 @@ const extras = [
 ];
 
 function rolesFor(page) {
-  return guide[page].items[0].text.split(": ")[1].split(" · ");
+  const guideItem = guide[page];
+  if (!guideItem || !guideItem.items || !guideItem.items[0] || !guideItem.items[0].text) {
+    return [];
+  }
+  const parts = guideItem.items[0].text.split(": ");
+  return parts[1] ? parts[1].split(" · ") : [];
 }
 
 function Catalog() {
@@ -82,7 +87,7 @@ function Catalog() {
             <div className="mt-auto mb-5 space-y-3 pt-3 text-xs">
               <div className="h-0.5 w-5 bg-[#0056b3]" />
               <p className="text-sm">{streams[index][2]}</p>
-              <p>{guide[page].items[1].children.length} skill areas · {rolesFor(page).length} project roles</p>
+              <p>{guide[page]?.items?.[1]?.children?.length || 0} skill areas · {rolesFor(page).length} project roles</p>
             </div>
             <a href={"/programs/?program=" + id} aria-label={"Explore " + name} className="flex items-center justify-center gap-2 rounded-md border border-[#0056b3] py-2.5 text-xs text-[#0056b3] transition-colors duration-200 hover:bg-[#0056b3] hover:text-white">
               Explore <ArrowRight size={16} />
@@ -163,21 +168,25 @@ const technologyLogos = {
 
 function ProgramDetail({ program }) {
   const { page, pathway, name, summary, id } = program;
-  const { items } = guide[page];
+  const guideItem = guide[page] || {};
+  const items = guideItem.items || [];
   const stream = streams.find(([number]) => number === page);
   if (!stream && !pathway) {
+    const topicItems = page === 8
+      ? items.slice(2)
+      : (items[1]?.children ? items[1].children.filter(item => item.text.includes(": ")) : []);
     return <section className={sectionStyle}>
       <h1 className={heading}>{name}</h1>
       <p>{summary}</p>
-      <Topics items={page === 8 ? items.slice(2) : items[1].children.filter(item => item.text.includes(": "))} />
+      <Topics items={topicItems} />
       <GuideLink page={page}/>
     </section>;
   }
   const title = pathway ? name + " Program" : name;
-  const topics = stream ? items[1].children : items[pathway].children;
+  const topics = stream ? (items[1]?.children || []) : (items[pathway]?.children || []);
   const roles = stream ? rolesFor(page) : [];
   const highlights = stream ? roles : topics.map(item => item.text);
-  const tools = stream ? topics.map(item => item.text.split(": ")[1].split(", ")[0]) : [];
+  const tools = stream ? topics.map(item => item.text.includes(": ") ? item.text.split(": ")[1].split(", ")[0] : "") : [];
   const overview = {
     python: "Create the pages users interact with, store application data in MySQL and automate testing and deployment. Use tools such as Postman to check your APIs.",
     java: "Connect a React application to Java services through REST APIs. Work with JDBC and MySQL, then package and deploy services with Docker and Kubernetes.",
